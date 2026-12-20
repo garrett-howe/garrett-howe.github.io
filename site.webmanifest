@@ -8,22 +8,22 @@
   "theme_color": "#141210",
   "icons": [
     {
-      "src": "/favicon-32.png",
+      "src": "/favicon-32.png?v=2",
       "sizes": "32x32",
       "type": "image/png"
     },
     {
-      "src": "/favicon-64.png",
+      "src": "/favicon-64.png?v=2",
       "sizes": "64x64",
       "type": "image/png"
     },
     {
-      "src": "/apple-touch-icon.png",
+      "src": "/apple-touch-icon.png?v=2",
       "sizes": "180x180",
       "type": "image/png"
     },
     {
-      "src": "/gh-favicon-512.png",
+      "src": "/gh-favicon-512.png?v=2",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
