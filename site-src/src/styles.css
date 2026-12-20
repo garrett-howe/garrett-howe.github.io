@@ -172,15 +172,11 @@ body.is-links-view .site-header {
 }
 
 .brand-mark {
-  width: 42px;
-  height: 42px;
-  display: grid;
-  place-items: center;
-  border: 1px solid var(--gold);
-  color: var(--gold);
-  font-family: var(--serif);
-  font-size: 15px;
-  letter-spacing: 0.04em;
+  display: block;
+  width: auto;
+  height: 48px;
+  object-fit: contain;
+  flex-shrink: 0;
 }
 
 .brand-text {
@@ -315,9 +311,26 @@ body.is-links-view .btn-ghost {
   backdrop-filter: blur(12px);
 }
 
+.hub-title-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.hub-logo {
+  display: block;
+  width: auto;
+  height: clamp(72px, 16vw, 118px);
+  object-fit: contain;
+  flex-shrink: 0;
+  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.45));
+}
+
 .hub h1 {
-  font-size: clamp(48px, 12vw, 92px);
+  font-size: clamp(42px, 11vw, 84px);
   max-width: 8ch;
+  min-width: 0;
 }
 
 .portrait-frame,
@@ -445,6 +458,14 @@ body.is-links-view .btn-ghost {
   margin-top: 26px;
 }
 
+.hub-identity .hub-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 8px;
+}
+
 .hub-identity .hub-actions .btn {
   flex: 0 0 auto;
   white-space: nowrap;
@@ -462,11 +483,17 @@ body.is-links-view .btn-ghost {
   color: var(--ink);
 }
 
-.btn-gold {
+.btn-gold,
+a.btn-gold,
+.resume-block a.btn-gold {
   background: var(--gold);
   border-color: var(--gold);
   color: #161410;
   font-weight: 600;
+}
+
+.resume-block a.btn-ghost {
+  color: var(--ink);
 }
 
 .btn-ghost:hover,
@@ -1151,6 +1178,18 @@ body.is-links-view .mobile-dock {
 }
 
 @media (max-width: 859px) {
+  .brand-mark {
+    height: 42px;
+  }
+
+  .hub-title-row {
+    gap: 12px;
+  }
+
+  .hub-logo {
+    height: clamp(68px, 18vw, 92px);
+  }
+
   body.is-links-view .page-hero-bg img {
     object-position: center 18%;
   }
@@ -1278,8 +1317,23 @@ body.is-links-view .mobile-dock {
   }
 
   body.is-links-view .hub-identity {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
     padding: 22px 22px 20px;
     border-radius: 26px;
+  }
+
+  .hub-title-row {
+    gap: 16px;
+  }
+
+  .hub-logo {
+    height: 112px;
+  }
+
+  .hub h1 {
+    font-size: clamp(52px, 5.4vw, 80px);
   }
 
   body.is-links-view .page-hero-bg img {
@@ -1350,16 +1404,6 @@ body.is-links-view .mobile-dock {
   }
 }
 
-@media (min-width: 1180px) {
-  .hub-identity .hub-actions {
-    display: grid;
-    grid-template-columns: repeat(3, max-content);
-    justify-content: start;
-    justify-items: start;
-    gap: 10px;
-  }
-}
-
 @media (min-width: 1024px) {
   body.is-links-view .hub {
     gap: 32px;
@@ -1376,6 +1420,10 @@ body.is-links-view .mobile-dock {
 
   body.is-links-view .hub-identity {
     padding: 24px 26px 22px;
+  }
+
+  .hub-logo {
+    height: 124px;
   }
 }
 
