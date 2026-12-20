@@ -34,7 +34,19 @@ function setView(view, { updateHash = true } = {}) {
 }
 
 function readHash() {
+  if (!document.querySelector("[data-view-panel]")) {
+    return;
+  }
+
+  const params = new URLSearchParams(location.search);
+  const tab = params.get("tab");
   const raw = location.hash.replace("#", "");
+
+  if (!raw && tab && views.includes(tab)) {
+    setView(tab, { updateHash: true });
+    return;
+  }
+
   if (!raw) {
     setView("links", { updateHash: false });
     return;
@@ -74,10 +86,12 @@ document.querySelectorAll("[data-view-link]").forEach((link) => {
   });
 });
 
-printButton.addEventListener("click", () => {
-  setView("more");
-  window.print();
-});
+if (printButton) {
+  printButton.addEventListener("click", () => {
+    setView("more");
+    window.print();
+  });
+}
 
 window.addEventListener("hashchange", readHash);
 
