@@ -19,6 +19,7 @@ function setView(view, { updateHash = true } = {}) {
   }
 
   currentView = view;
+  document.body.classList.toggle("is-links-view", view === "links");
 
   document.querySelectorAll("[data-view-panel]").forEach((panel) => {
     const active = panel.dataset.viewPanel === view;
