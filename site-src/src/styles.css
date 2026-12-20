@@ -561,6 +561,12 @@ body.is-links-view .btn-ghost {
   border-color: rgba(255, 255, 255, 0.18);
 }
 
+.link-icon-apply {
+  color: #161410;
+  background: var(--gold);
+  border-color: rgba(196, 164, 106, 0.7);
+}
+
 .link-icon-urbangate {
   background: #0a0908;
   border-color: rgba(196, 164, 106, 0.45);
