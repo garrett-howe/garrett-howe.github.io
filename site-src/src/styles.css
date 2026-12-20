@@ -228,6 +228,14 @@ body.is-links-view .site-header {
   color: #161410;
 }
 
+a.view-tab,
+a.dock-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
 .view {
   display: none;
 }
@@ -1440,6 +1448,226 @@ body.is-links-view .mobile-dock {
   .app-icon:focus-visible .app-icon-tile,
   .app-icon:active .app-icon-tile {
     transform: none;
+  }
+}
+
+.page-subnav {
+  position: relative;
+  z-index: 1;
+  border-bottom: 1px solid var(--line);
+  background: rgba(20, 18, 16, 0.72);
+}
+
+.page-subnav-inner {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.page-subnav .text-link,
+.lending-page a:not(.btn) {
+  color: var(--gold);
+}
+
+.lending-page {
+  width: min(1080px, calc(100% - 40px));
+}
+
+.lending-hero-copy {
+  margin: 16px 0 0;
+  max-width: 62ch;
+  color: var(--ink-soft);
+  font-size: 18px;
+}
+
+.lending-page .hub-actions {
+  margin-top: 22px;
+}
+
+.stat-strip,
+.market-grid,
+.deal-grid,
+.program-grid {
+  display: grid;
+  gap: 12px;
+}
+
+.stat-strip {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.stat-card,
+.market-card,
+.deal-card,
+.program-card,
+.apply-note,
+.faq-item {
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.02);
+  padding: 16px;
+}
+
+.stat-value {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(28px, 4vw, 36px);
+  color: var(--gold);
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+.stat-label,
+.stat-note,
+.deal-meta,
+.deal-date,
+.step-kicker {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.stat-note {
+  margin-top: 12px;
+}
+
+.market-grid,
+.program-grid {
+  grid-template-columns: minmax(0, 1fr);
+  margin-top: 16px;
+}
+
+.market-card h3,
+.program-card h3,
+.apply-note h3,
+.step-list h3 {
+  font-size: 20px;
+  margin: 0 0 8px;
+}
+
+.market-card p,
+.program-card p,
+.apply-note p,
+.step-list p,
+.faq-item p {
+  margin: 0;
+}
+
+.resume .chip-list,
+.chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 14px 0 0;
+}
+
+.chip-list li,
+.resume .chip-list li,
+.resume .chip-list li + li {
+  margin: 0;
+  border: 1px solid var(--line);
+  padding: 5px 9px;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--ink-soft);
+}
+
+.deal-grid {
+  grid-template-columns: minmax(0, 1fr);
+  margin-top: 16px;
+}
+
+.deal-place {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 20px;
+  color: var(--ink);
+}
+
+.deal-amount {
+  margin: 10px 0 0;
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.step-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.step-list li {
+  margin: 0;
+  border: 1px solid var(--line);
+  padding: 16px;
+}
+
+.step-kicker {
+  margin: 0 0 8px;
+  font-family: var(--condensed);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.apply-note {
+  margin-top: 16px;
+}
+
+.term-list,
+.contact-list {
+  margin: 16px 0 0;
+}
+
+.faq-list {
+  display: grid;
+  gap: 10px;
+}
+
+.faq-item {
+  padding: 0;
+}
+
+.faq-item summary {
+  cursor: pointer;
+  padding: 14px 16px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.faq-item p {
+  padding: 0 16px 16px;
+  color: var(--ink-soft);
+}
+
+.lending-cta .hub-actions {
+  margin-top: 18px;
+}
+
+@media (min-width: 700px) {
+  .deal-grid,
+  .program-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .market-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 860px) {
+  .stat-strip {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .deal-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
