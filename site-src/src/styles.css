@@ -584,6 +584,12 @@ body.is-links-view .btn-ghost {
   border-color: rgba(255, 255, 255, 0.18);
 }
 
+.link-icon-run {
+  color: #161410;
+  background: var(--gold);
+  border-color: rgba(196, 164, 106, 0.7);
+}
+
 .link-icon-email {
   color: #161410;
   background: var(--ink);
