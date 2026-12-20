@@ -34,7 +34,7 @@ function setView(view, { updateHash = true } = {}) {
   });
 
   if (updateHash) {
-    const hash = view === "pitch" ? `#media-kit/${currentSlide + 1}` : `#${view}`;
+    const hash = view === "pitch" ? `#more/${currentSlide + 1}` : `#${view}`;
     if (location.hash !== hash) {
       history.replaceState(null, "", hash);
     }
@@ -72,7 +72,7 @@ function setSlide(index, { updateHash = true } = {}) {
   deckCount.textContent = `${pad(currentSlide + 1)} / ${pad(slides.length)}`;
 
   if (updateHash && currentView === "pitch") {
-    history.replaceState(null, "", `#media-kit/${currentSlide + 1}`);
+    history.replaceState(null, "", `#more/${currentSlide + 1}`);
   }
 
   if (currentView === "pitch" && window.matchMedia("(max-width: 859px)").matches) {
@@ -92,7 +92,7 @@ function readHash() {
   }
 
   const [view, slidePart] = raw.split("/");
-  if (view === "pitch" || view === "media-kit") {
+  if (view === "pitch" || view === "media-kit" || view === "more") {
     const slideNumber = Number.parseInt(slidePart || "1", 10);
     setView("pitch", { updateHash: false });
     setSlide(Number.isFinite(slideNumber) ? slideNumber - 1 : 0, { updateHash: false });

@@ -1,6 +1,6 @@
 # Garrett Howe
 
-Personal brand site for Garrett Howe in Knoxville, TN. It works as a link hub, a resume, and a media kit.
+Personal brand site for Garrett Howe in Knoxville, TN. It works as a link hub, a resume, and a More section.
 
 ## Run locally
 
