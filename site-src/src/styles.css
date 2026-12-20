@@ -220,7 +220,7 @@ body.is-links-view .site-header {
   border: 0;
   background: transparent;
   color: var(--muted);
-  padding: 8px 14px;
+  padding: 8px 12px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   font-family: var(--condensed);
@@ -561,6 +561,12 @@ body.is-links-view .btn-ghost {
   border-color: rgba(255, 255, 255, 0.18);
 }
 
+.link-icon-apply {
+  color: #161410;
+  background: var(--gold);
+  border-color: rgba(196, 164, 106, 0.7);
+}
+
 .link-icon-urbangate {
   background: #0a0908;
   border-color: rgba(196, 164, 106, 0.45);
@@ -649,6 +655,14 @@ body.is-links-view .cta-card .link-note {
 
 .resume h1 {
   font-size: clamp(36px, 7vw, 56px);
+}
+
+.resume > .eyebrow {
+  margin-bottom: 10px;
+}
+
+.resume > h1 + .resume-role {
+  margin-bottom: 8px;
 }
 
 .resume-role {
@@ -951,9 +965,9 @@ body.is-links-view .site-footer a {
   right: 0;
   bottom: 0;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 6px;
-  padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+  padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
   background: rgba(20, 18, 16, 0.94);
   border-top: 1px solid var(--line);
   z-index: 12;
@@ -971,8 +985,10 @@ body.is-links-view .mobile-dock {
   background: transparent;
   color: var(--muted);
   font-family: var(--condensed);
-  letter-spacing: 0.12em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
+  font-size: 12px;
+  padding: 0 2px;
 }
 
 .dock-tab.is-active {
@@ -1126,12 +1142,12 @@ body.is-links-view .mobile-dock {
   .mobile-dock,
   .cta-band,
   .no-print,
-  .view:not([data-view-panel="resume"]),
+  .view:not([data-view-panel="more"]),
   .skip-link {
     display: none !important;
   }
 
-  .view[data-view-panel="resume"] {
+  .view[data-view-panel="more"] {
     display: block !important;
   }
 
