@@ -412,12 +412,25 @@ body.is-links-view .btn-ghost {
 }
 
 .meta-row li {
+  flex: 0 0 auto;
   border: 1px solid var(--line);
   padding: 6px 10px;
   font-size: 12px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+  white-space: nowrap;
   color: var(--ink-soft);
+}
+
+.meta-row-break {
+  display: none;
+  flex-basis: 100%;
+  width: 100%;
+  height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
 }
 
 .hub-actions,
@@ -430,6 +443,11 @@ body.is-links-view .btn-ghost {
 
 .hub-actions {
   margin-top: 26px;
+}
+
+.hub-identity .hub-actions .btn {
+  flex: 0 0 auto;
+  white-space: nowrap;
 }
 
 .btn {
@@ -1118,6 +1136,20 @@ body.is-links-view .mobile-dock {
   border-color: var(--ink);
 }
 
+@media (max-width: 426px) {
+  .hub-identity .meta-row-break {
+    display: block;
+    margin-top: -8px;
+  }
+}
+
+@media (min-width: 427px) and (max-width: 859px) {
+  body.is-links-view .hub-identity {
+    padding-left: 11px;
+    padding-right: 11px;
+  }
+}
+
 @media (max-width: 859px) {
   body.is-links-view .page-hero-bg img {
     object-position: center 18%;
@@ -1308,6 +1340,23 @@ body.is-links-view .mobile-dock {
   .collab-grid,
   .cta-grid {
     grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 860px) and (max-width: 959px) {
+  body.is-links-view .hub-identity {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+}
+
+@media (min-width: 1180px) {
+  .hub-identity .hub-actions {
+    display: grid;
+    grid-template-columns: repeat(3, max-content);
+    justify-content: start;
+    justify-items: start;
+    gap: 10px;
   }
 }
 
