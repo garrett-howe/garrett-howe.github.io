@@ -1819,6 +1819,16 @@ body.is-urbangate-page .dock-tab {
   color: var(--ink);
 }
 
+.strava-track .stat-value,
+.strava-track .best-effort-value {
+  color: var(--gold);
+}
+
+.strava-track .stat-label,
+.strava-track .best-effort-label {
+  color: var(--muted);
+}
+
 .strava-stat-strip .stat-value {
   overflow-wrap: anywhere;
 }
@@ -1828,6 +1838,11 @@ body.is-urbangate-page .dock-tab {
   color: var(--ink-soft);
   font-size: 13px;
   line-height: 1.35;
+}
+
+.strava-track-link:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
 }
 
 .best-effort-kicker {
@@ -1891,6 +1906,11 @@ body.is-urbangate-page .dock-tab {
   .strava-track-head {
     flex-wrap: wrap;
     align-items: flex-end;
+  }
+
+  .strava-stat-strip .stat-value {
+    font-size: 24px;
+    white-space: nowrap;
   }
 }
 
