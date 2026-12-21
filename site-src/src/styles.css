@@ -1468,15 +1468,18 @@ body.is-links-view .mobile-dock {
 }
 
 .page-subnav .text-link,
-.lending-page a:not(.btn) {
+.lending-page a:not(.btn),
+.investing-page a:not(.btn) {
   color: var(--gold);
 }
 
-.lending-page {
+.lending-page,
+.investing-page {
   width: min(1080px, calc(100% - 40px));
 }
 
-.lending-hero-copy {
+.lending-hero-copy,
+.investing-hero-copy {
   margin: 16px 0 0;
   max-width: 62ch;
   color: var(--ink-soft);
@@ -1646,8 +1649,115 @@ body.is-links-view .mobile-dock {
   color: var(--ink-soft);
 }
 
-.lending-cta .hub-actions {
+.lending-cta .hub-actions,
+.investing-cta .hub-actions {
   margin-top: 18px;
+}
+
+.flip-card,
+.buybox-card,
+.project-card,
+.community-card {
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.02);
+  padding: 16px;
+}
+
+.flip-card {
+  border-left: 3px solid var(--gold);
+  padding: 20px 18px 18px;
+}
+
+.flip-kicker,
+.buybox-kicker,
+.investing-page .flip-kicker,
+.investing-page .buybox-kicker {
+  margin: 0 0 8px;
+  font-family: var(--condensed);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-size: 13px;
+}
+
+.flip-card h3,
+.project-card h3,
+.community-card h3 {
+  font-size: 20px;
+  margin: 0 0 8px;
+}
+
+.flip-partner,
+.investing-page .flip-partner {
+  margin: 0 0 12px;
+  color: var(--gold);
+}
+
+.flip-highlight,
+.investing-page .flip-highlight {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(32px, 4.4vw, 42px);
+  color: var(--gold);
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+.flip-highlight-label,
+.investing-page .flip-highlight-label {
+  margin: 8px 0 14px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.investing-cta a[href^="tel:"] {
+  white-space: nowrap;
+}
+
+.flip-card p:last-child,
+.buybox-card p:last-child,
+.project-card p,
+.community-card p {
+  margin: 0;
+}
+
+.buybox-grid,
+.project-grid,
+.community-grid {
+  display: grid;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.buybox-grid,
+.project-grid,
+.community-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.community-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+
+.community-card .hub-actions {
+  margin-top: auto;
+  padding-top: 18px;
+}
+
+@media (min-width: 700px) {
+  .buybox-grid,
+  .project-grid,
+  .community-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 860px) {
+  .project-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 @media (min-width: 700px) {
