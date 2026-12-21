@@ -93,6 +93,78 @@ if (printButton) {
   });
 }
 
+function clampPercent(value) {
+  return Math.min(100, Math.max(0, value));
+}
+
+function readSliderPercent(slider) {
+  const raw = slider.style.getPropertyValue("--pos") || "50%";
+  const parsed = Number.parseFloat(raw);
+  return Number.isFinite(parsed) ? clampPercent(parsed) : 50;
+}
+
+function setSliderPercent(slider, value) {
+  const percent = clampPercent(value);
+  slider.style.setProperty("--pos", `${percent}%`);
+  slider.setAttribute("aria-valuenow", String(Math.round(percent)));
+}
+
+function percentFromPointer(slider, clientX) {
+  const rect = slider.getBoundingClientRect();
+  if (!rect.width) {
+    return readSliderPercent(slider);
+  }
+  return ((clientX - rect.left) / rect.width) * 100;
+}
+
+function initBeforeAfterSliders() {
+  document.querySelectorAll(".ba-slider").forEach((slider) => {
+    setSliderPercent(slider, readSliderPercent(slider));
+
+    slider.addEventListener("pointerdown", (event) => {
+      if (event.pointerType === "mouse" && event.button !== 0) {
+        return;
+      }
+      slider.setPointerCapture(event.pointerId);
+      setSliderPercent(slider, percentFromPointer(slider, event.clientX));
+    });
+
+    slider.addEventListener("pointermove", (event) => {
+      if (!slider.hasPointerCapture(event.pointerId)) {
+        return;
+      }
+      setSliderPercent(slider, percentFromPointer(slider, event.clientX));
+    });
+
+    const endDrag = (event) => {
+      if (slider.hasPointerCapture(event.pointerId)) {
+        slider.releasePointerCapture(event.pointerId);
+      }
+    };
+
+    slider.addEventListener("pointerup", endDrag);
+    slider.addEventListener("pointercancel", endDrag);
+
+    slider.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        setSliderPercent(slider, readSliderPercent(slider) - 5);
+      } else if (event.key === "ArrowRight") {
+        event.preventDefault();
+        setSliderPercent(slider, readSliderPercent(slider) + 5);
+      } else if (event.key === "Home") {
+        event.preventDefault();
+        setSliderPercent(slider, 0);
+      } else if (event.key === "End") {
+        event.preventDefault();
+        setSliderPercent(slider, 100);
+      }
+    });
+  });
+}
+
+initBeforeAfterSliders();
+
 window.addEventListener("hashchange", readHash);
 
 readHash();
