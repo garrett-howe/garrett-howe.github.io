@@ -1790,6 +1790,130 @@ body.is-urbangate-page .dock-tab {
   }
 }
 
+.strava-track-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px 16px;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+
+.strava-track-head h2 {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.strava-track-link {
+  flex-shrink: 0;
+  color: var(--gold);
+  font-size: 14px;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.strava-track-link:hover {
+  color: var(--ink);
+}
+
+.strava-track .stat-value,
+.strava-track .best-effort-value {
+  color: var(--gold);
+}
+
+.strava-track .stat-label,
+.strava-track .best-effort-label {
+  color: var(--muted);
+}
+
+.strava-stat-strip .stat-value {
+  overflow-wrap: anywhere;
+}
+
+.stat-ytd {
+  margin: 10px 0 0;
+  color: var(--ink-soft);
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.strava-track-link:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.best-effort-kicker {
+  margin: 18px 0 10px;
+  font-family: var(--condensed);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-size: 13px;
+}
+
+.best-effort-strip {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.best-effort-card {
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.02);
+  padding: 12px 12px 14px;
+  min-width: 0;
+}
+
+.best-effort-value {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(22px, 3.2vw, 28px);
+  color: var(--gold);
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+.best-effort-label {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+@media (min-width: 700px) {
+  .best-effort-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 860px) {
+  .best-effort-strip {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .best-effort-card {
+    padding: 14px 10px 16px;
+  }
+
+  .best-effort-value {
+    font-size: 24px;
+  }
+}
+
+@media (max-width: 520px) {
+  .strava-track-head {
+    flex-wrap: wrap;
+    align-items: flex-end;
+  }
+
+  .strava-stat-strip .stat-value {
+    font-size: 24px;
+    white-space: nowrap;
+  }
+}
+
 .ba-helper {
   margin: 0 0 16px;
   color: var(--ink-soft);
