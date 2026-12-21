@@ -489,6 +489,8 @@ body.is-links-view .btn-ghost {
   text-decoration: none;
   background: transparent;
   color: var(--ink);
+  font: inherit;
+  cursor: pointer;
 }
 
 .btn-gold,
@@ -2412,6 +2414,10 @@ body.is-urbangate-page .dock-tab {
     border-color: #ccc;
   }
 
+  .email-modal {
+    display: none !important;
+  }
+
   .portrait-frame,
   .photo-frame {
     border-color: #ccc;
@@ -2420,5 +2426,144 @@ body.is-urbangate-page .dock-tab {
 
   .resume-portrait {
     width: 120px;
+  }
+}
+
+body.email-modal-open {
+  overflow: hidden;
+}
+
+.email-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  padding: 20px 16px calc(20px + env(safe-area-inset-bottom));
+}
+
+.email-modal[hidden] {
+  display: none;
+}
+
+.email-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(8, 7, 6, 0.72);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.email-modal-dialog {
+  position: relative;
+  z-index: 1;
+  width: min(560px, 100%);
+  max-height: min(88vh, 760px);
+  overflow: auto;
+  padding: 28px 24px 22px;
+  border: 1px solid rgba(196, 164, 106, 0.38);
+  border-radius: var(--radius);
+  background:
+    radial-gradient(420px 180px at 0% 0%, rgba(196, 164, 106, 0.16), transparent 60%),
+    var(--bg-card);
+  box-shadow: var(--shadow);
+  color: var(--ink);
+}
+
+.email-modal-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.email-modal-dialog h2 {
+  margin: 4px 36px 8px 0;
+  font-family: var(--serif);
+  font-size: 32px;
+  font-weight: 600;
+}
+
+.email-modal-lead {
+  margin: 0 0 18px;
+  color: var(--ink-soft);
+}
+
+.email-modal-field {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 14px;
+  color: var(--muted);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.email-modal-field input,
+.email-modal-field textarea {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #161310;
+  color: var(--ink);
+  font: inherit;
+  letter-spacing: 0;
+  text-transform: none;
+  padding: 12px 14px;
+}
+
+.email-modal-field textarea {
+  resize: vertical;
+  min-height: 180px;
+  line-height: 1.5;
+}
+
+.email-modal-field input:focus,
+.email-modal-field textarea:focus,
+.email-modal-close:focus-visible,
+.email-copy-btn:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.email-modal-to-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+}
+
+.email-copy-btn {
+  min-width: 88px;
+}
+
+.email-modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.email-modal-actions .btn {
+  flex: 1 1 140px;
+}
+
+@media (max-width: 520px) {
+  .email-modal-dialog {
+    padding: 24px 16px 18px;
+  }
+
+  .email-modal-dialog h2 {
+    font-size: 28px;
+  }
+
+  .email-modal-to-row {
+    grid-template-columns: 1fr;
   }
 }

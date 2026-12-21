@@ -165,6 +165,189 @@ function initBeforeAfterSliders() {
 
 initBeforeAfterSliders();
 
+const EMAIL_TO = "garrett@urbangatecapital.com";
+const DEFAULT_EMAIL_SUBJECT = "Message for Garrett Howe";
+const DEFAULT_EMAIL_BODY = [
+  "Hi Garrett,",
+  "",
+  "I wanted to reach out and connect. Here are a few details:",
+  "",
+  "Looking forward to hearing from you!",
+].join("\n");
+
+const emailModal = document.getElementById("email-modal");
+const emailToInput = document.getElementById("email-modal-to");
+const emailSubjectInput = document.getElementById("email-modal-subject");
+const emailBodyInput = document.getElementById("email-modal-body");
+const emailCopyToButton = document.getElementById("email-copy-to");
+const emailCopyDraftButton = document.getElementById("email-copy-draft");
+const emailOpenGmailButton = document.getElementById("email-open-gmail");
+const emailOpenMailButton = document.getElementById("email-open-mail");
+
+let emailModalTrigger = null;
+let copyResetTimers = new WeakMap();
+
+function encodeMailValue(value) {
+  return encodeURIComponent(value).replace(/[!'()*]/g, (char) => {
+    return `%${char.charCodeAt(0).toString(16).toUpperCase()}`;
+  });
+}
+
+function parseMailto(href) {
+  const raw = String(href || "").replace(/^mailto:/i, "");
+  const queryIndex = raw.indexOf("?");
+  const addressPart = queryIndex === -1 ? raw : raw.slice(0, queryIndex);
+  const query = queryIndex === -1 ? "" : raw.slice(queryIndex + 1);
+  const params = new URLSearchParams(query);
+  let to = EMAIL_TO;
+
+  try {
+    to = decodeURIComponent(addressPart).trim() || EMAIL_TO;
+  } catch {
+    to = addressPart.trim() || EMAIL_TO;
+  }
+
+  return {
+    to,
+    subject: params.get("subject") || DEFAULT_EMAIL_SUBJECT,
+    body: params.get("body") || DEFAULT_EMAIL_BODY,
+  };
+}
+
+function currentEmailDraft() {
+  return {
+    to: (emailToInput && emailToInput.value.trim()) || EMAIL_TO,
+    subject: emailSubjectInput ? emailSubjectInput.value : DEFAULT_EMAIL_SUBJECT,
+    body: emailBodyInput ? emailBodyInput.value : DEFAULT_EMAIL_BODY,
+  };
+}
+
+function buildMailtoHref({ to, subject, body }) {
+  return `mailto:${to}?subject=${encodeMailValue(subject)}&body=${encodeMailValue(body)}`;
+}
+
+function buildGmailHref({ to, subject, body }) {
+  return `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeMailValue(to)}&su=${encodeMailValue(subject)}&body=${encodeMailValue(body)}`;
+}
+
+function setCopyFeedback(button, copied) {
+  if (!button) {
+    return;
+  }
+
+  const original = button.dataset.label || button.textContent;
+  button.dataset.label = original;
+  button.textContent = copied ? "Copied!" : original;
+
+  const existing = copyResetTimers.get(button);
+  if (existing) {
+    window.clearTimeout(existing);
+  }
+
+  if (copied) {
+    const timer = window.setTimeout(() => {
+      button.textContent = original;
+      copyResetTimers.delete(button);
+    }, 1600);
+    copyResetTimers.set(button, timer);
+  }
+}
+
+async function copyText(text, button) {
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(text);
+    } else {
+      const helper = document.createElement("textarea");
+      helper.value = text;
+      helper.setAttribute("readonly", "");
+      helper.style.position = "fixed";
+      helper.style.left = "-9999px";
+      document.body.appendChild(helper);
+      helper.select();
+      document.execCommand("copy");
+      helper.remove();
+    }
+    setCopyFeedback(button, true);
+  } catch {
+    setCopyFeedback(button, false);
+  }
+}
+
+function openEmailModal(draft, trigger) {
+  if (!emailModal || !emailToInput || !emailSubjectInput || !emailBodyInput) {
+    return;
+  }
+
+  emailModalTrigger = trigger || null;
+  emailToInput.value = draft.to || EMAIL_TO;
+  emailSubjectInput.value = draft.subject || DEFAULT_EMAIL_SUBJECT;
+  emailBodyInput.value = draft.body || DEFAULT_EMAIL_BODY;
+  emailModal.hidden = false;
+  document.body.classList.add("email-modal-open");
+  emailSubjectInput.focus();
+}
+
+function closeEmailModal() {
+  if (!emailModal || emailModal.hidden) {
+    return;
+  }
+
+  emailModal.hidden = true;
+  document.body.classList.remove("email-modal-open");
+  if (emailModalTrigger && typeof emailModalTrigger.focus === "function") {
+    emailModalTrigger.focus();
+  }
+  emailModalTrigger = null;
+}
+
+if (emailModal) {
+  document.addEventListener("click", (event) => {
+    const link = event.target.closest('a[href^="mailto:"]');
+    if (!link) {
+      return;
+    }
+    event.preventDefault();
+    openEmailModal(parseMailto(link.getAttribute("href")), link);
+  });
+
+  emailModal.addEventListener("click", (event) => {
+    if (event.target.closest("[data-email-close]")) {
+      closeEmailModal();
+    }
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      closeEmailModal();
+    }
+  });
+
+  if (emailCopyToButton) {
+    emailCopyToButton.addEventListener("click", () => {
+      copyText(currentEmailDraft().to, emailCopyToButton);
+    });
+  }
+
+  if (emailCopyDraftButton) {
+    emailCopyDraftButton.addEventListener("click", () => {
+      copyText(currentEmailDraft().body, emailCopyDraftButton);
+    });
+  }
+
+  if (emailOpenGmailButton) {
+    emailOpenGmailButton.addEventListener("click", () => {
+      window.open(buildGmailHref(currentEmailDraft()), "_blank", "noopener");
+    });
+  }
+
+  if (emailOpenMailButton) {
+    emailOpenMailButton.addEventListener("click", () => {
+      window.location.href = buildMailtoHref(currentEmailDraft());
+    });
+  }
+}
+
 window.addEventListener("hashchange", readHash);
 
 readHash();

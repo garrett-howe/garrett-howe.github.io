@@ -230,7 +230,7 @@
             borrowers across Knoxville, East Tennessee, and the surrounding Southeastern states.
           </p>
           <ul class="contact-list">
-            <li><a href="mailto:garrett@urbangatecapital.com">garrett@urbangatecapital.com</a></li>
+            <li><a href="mailto:garrett@urbangatecapital.com?subject=UrbanGate%20Inquiry%20for%20Garrett%20Howe&amp;body=Hi%20Garrett%2C%0A%0AI%20would%20like%20to%20learn%20more%20about%20working%20with%20you%20at%20UrbanGate%20Capital.%20Here%20are%20a%20few%20details%3A%0A%0ALooking%20forward%20to%20connecting%21">garrett@urbangatecapital.com</a></li>
             <li><a href="tel:+18657196811">865-719-6811</a></li>
           </ul>
           <p>
@@ -251,7 +251,7 @@
       <p>Garrett Howe · Knoxville, TN</p>
       <p>
         <a href="https://www.instagram.com/gxrretthowe/" target="_blank" rel="noopener noreferrer">Instagram</a>
-        <a href="mailto:garrett@urbangatecapital.com">Email</a>
+        <a href="mailto:garrett@urbangatecapital.com?subject=UrbanGate%20Inquiry%20for%20Garrett%20Howe&amp;body=Hi%20Garrett%2C%0A%0AI%20would%20like%20to%20learn%20more%20about%20working%20with%20you%20at%20UrbanGate%20Capital.%20Here%20are%20a%20few%20details%3A%0A%0ALooking%20forward%20to%20connecting%21">Email</a>
       </p>
     </footer>
 
@@ -262,6 +262,43 @@
       <a class="dock-tab" href="/#running">Running</a>
       <a class="dock-tab" href="/#more">More</a>
     </nav>
+
+    <div class="email-modal" id="email-modal" hidden>
+      <div class="email-modal-backdrop" data-email-close></div>
+      <div
+        class="email-modal-dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="email-modal-title"
+      >
+        <button class="email-modal-close" type="button" data-email-close aria-label="Close email window">
+          ×
+        </button>
+        <p class="eyebrow">Contact</p>
+        <h2 id="email-modal-title">Email Garrett</h2>
+        <p class="email-modal-lead">Review the draft, then open it in Gmail or your mail app.</p>
+        <label class="email-modal-field">
+          <span>To</span>
+          <span class="email-modal-to-row">
+            <input id="email-modal-to" type="text" readonly value="garrett@urbangatecapital.com" />
+            <button class="btn btn-ghost email-copy-btn" type="button" id="email-copy-to">Copy</button>
+          </span>
+        </label>
+        <label class="email-modal-field">
+          <span>Subject</span>
+          <input id="email-modal-subject" type="text" />
+        </label>
+        <label class="email-modal-field">
+          <span>Message</span>
+          <textarea id="email-modal-body" rows="10"></textarea>
+        </label>
+        <div class="email-modal-actions">
+          <button class="btn btn-gold" type="button" id="email-open-gmail">Open in Gmail</button>
+          <button class="btn btn-ghost" type="button" id="email-open-mail">Open Mail App</button>
+          <button class="btn btn-ghost" type="button" id="email-copy-draft">Copy Draft</button>
+        </div>
+      </div>
+    </div>
 
     <script type="module" src="/src/main.js"></script>
   </body>
