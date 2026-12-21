@@ -1,4 +1,4 @@
-const views = ["links", "lending", "investing", "running", "more"];
+const views = ["links", "lending", "investing", "running", "media", "more"];
 const printButton = document.getElementById("print-resume");
 
 let currentView = "links";
