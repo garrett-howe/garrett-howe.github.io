@@ -1,4 +1,5 @@
-const views = ["links", "lending", "investing", "running", "media", "more"];
+const views = ["links", "lending", "investing", "running", "media"];
+const parkedViews = ["more", "resume", "media-kit", "pitch"];
 const printButton = document.getElementById("print-resume");
 
 let currentView = "links";
@@ -53,8 +54,8 @@ function readHash() {
   }
 
   const [view] = raw.split("/");
-  if (view === "resume" || view === "media-kit" || view === "pitch") {
-    setView("more", { updateHash: true });
+  if (parkedViews.includes(view)) {
+    setView("links", { updateHash: true });
     return;
   }
 
@@ -63,7 +64,7 @@ function readHash() {
     return;
   }
 
-  setView("links", { updateHash: false });
+  setView("links", { updateHash: true });
 }
 
 document.querySelectorAll("[data-view]").forEach((control) => {
