@@ -53,8 +53,8 @@
         </a>
 
         <nav class="view-nav" aria-label="Site sections">
-          <button class="view-tab is-active" type="button" data-view="links" aria-controls="view-links">
-            Links
+          <button class="view-tab is-active" type="button" data-view="links" aria-controls="view-links" aria-label="Home">
+            Home
           </button>
           <button class="view-tab" type="button" data-view="lending" aria-controls="view-lending">
             Lending
@@ -77,8 +77,9 @@
               aria-expanded="false"
               aria-haspopup="true"
               aria-controls="goals-nav-menu"
+              aria-label="More"
             >
-              Goals
+              More
               <svg class="view-dropdown-chevron" viewBox="0 0 12 8" width="10" height="7" aria-hidden="true" focusable="false">
                 <path d="M1.2 1.6 6 6.4 10.8 1.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
@@ -1537,6 +1538,79 @@
             </div>
           </section>
 
+          <section class="resume-block" aria-labelledby="saveknoxmuni-posts-title">
+            <h2 id="saveknoxmuni-posts-title">Featured Facebook posts</h2>
+            <p class="fb-feed-intro">
+              A few posts from the SaveKnoxMuni Facebook group. Scroll inside the device to read them
+              without leaving this page.
+            </p>
+            <div class="fb-device" data-fb-device>
+              <div class="fb-chrome-desktop" aria-hidden="true">
+                <div class="fb-window-bar">
+                  <span class="fb-traffic">
+                    <span class="fb-dot fb-dot-red"></span>
+                    <span class="fb-dot fb-dot-yellow"></span>
+                    <span class="fb-dot fb-dot-green"></span>
+                  </span>
+                  <span class="fb-window-title">SaveKnoxMuni</span>
+                  <span class="fb-scroll-cue">Scroll inside to read</span>
+                </div>
+                <div class="fb-address-bar">
+                  <span class="fb-address-lock" aria-hidden="true">
+                    <svg viewBox="0 0 16 16" width="12" height="12" focusable="false">
+                      <path fill="currentColor" d="M8 1.6A2.9 2.9 0 0 0 5.1 4.5V6H4.2A1.2 1.2 0 0 0 3 7.2v6.1A1.2 1.2 0 0 0 4.2 14.5h7.6A1.2 1.2 0 0 0 13 13.3V7.2A1.2 1.2 0 0 0 11.8 6H10.9V4.5A2.9 2.9 0 0 0 8 1.6Zm1.5 4.4H6.5V4.5a1.5 1.5 0 1 1 3 0V6Z"/>
+                    </svg>
+                  </span>
+                  <span class="fb-address-url">facebook.com/groups/saveknoxmuni</span>
+                </div>
+              </div>
+
+              <div class="fb-chrome-phone" aria-hidden="true">
+                <span class="fb-phone-btn fb-phone-btn-silent"></span>
+                <span class="fb-phone-btn fb-phone-btn-vol-up"></span>
+                <span class="fb-phone-btn fb-phone-btn-vol-down"></span>
+                <span class="fb-phone-btn fb-phone-btn-power"></span>
+                <div class="fb-phone-status">
+                  <span class="fb-phone-time" data-fb-phone-time>9:41</span>
+                  <span class="fb-dynamic-island"></span>
+                  <span class="fb-phone-status-icons">
+                    <svg class="fb-status-signal" viewBox="0 0 18 12" width="16" height="11" focusable="false">
+                      <rect x="0" y="8" width="3" height="4" rx="0.6" fill="currentColor"/>
+                      <rect x="5" y="5.5" width="3" height="6.5" rx="0.6" fill="currentColor"/>
+                      <rect x="10" y="3" width="3" height="9" rx="0.6" fill="currentColor"/>
+                      <rect x="15" y="0.5" width="3" height="11.5" rx="0.6" fill="currentColor"/>
+                    </svg>
+                    <svg class="fb-status-wifi" viewBox="0 0 16 12" width="15" height="11" focusable="false">
+                      <path fill="currentColor" d="M8 9.7a1.3 1.3 0 1 1 0 2.6 1.3 1.3 0 0 1 0-2.6Zm0-3.3c1.3 0 2.5.5 3.4 1.4l-1.2 1.2A3.1 3.1 0 0 0 8 8.1c-.8 0-1.6.3-2.2.9L4.6 7.8A4.8 4.8 0 0 1 8 6.4Zm0-3.3c2.2 0 4.2.9 5.7 2.3L12.5 6.6A6.4 6.4 0 0 0 8 4.8 6.4 6.4 0 0 0 3.5 6.6L2.3 5.4A8.1 8.1 0 0 1 8 3.1Z"/>
+                    </svg>
+                    <svg class="fb-status-battery" viewBox="0 0 27 12" width="24" height="11" focusable="false">
+                      <rect x="0.6" y="0.6" width="22.2" height="10.8" rx="2.4" fill="none" stroke="currentColor" stroke-width="1.2"/>
+                      <rect x="2.2" y="2.2" width="16.4" height="7.6" rx="1.4" fill="currentColor"/>
+                      <path fill="currentColor" d="M24.2 4.1h1.1c.6 0 1.1.5 1.1 1.1v1.6c0 .6-.5 1.1-1.1 1.1h-1.1V4.1Z"/>
+                    </svg>
+                  </span>
+                </div>
+              </div>
+
+              <div
+                class="fb-feed-viewport"
+                id="saveknox-fb-feed"
+                tabindex="0"
+                role="region"
+                aria-label="Featured Facebook posts. Scroll inside to read."
+              ></div>
+
+              <div class="fb-phone-home" aria-hidden="true">
+                <span class="fb-home-indicator"></span>
+              </div>
+            </div>
+            <noscript>
+              <p>
+                <a href="https://www.facebook.com/groups/1120189260933583/" target="_blank" rel="noopener noreferrer">See more posts and join the discussion in the SaveKnoxMuni Facebook group</a>
+              </p>
+            </noscript>
+          </section>
+
           <section class="resume-block goals-cta" aria-labelledby="saveknoxmuni-cta-title">
             <h2 id="saveknoxmuni-cta-title">Join the conversation</h2>
             <p>
@@ -1762,7 +1836,7 @@
     </footer>
 
     <nav class="mobile-dock no-print" aria-label="Mobile sections">
-      <button class="dock-tab is-active" type="button" data-view="links">Links</button>
+      <button class="dock-tab is-active" type="button" data-view="links" aria-label="Home">Home</button>
       <button class="dock-tab" type="button" data-view="lending">Lending</button>
       <button class="dock-tab" type="button" data-view="investing">Investing</button>
       <button class="dock-tab" type="button" data-view="running">Running</button>
@@ -1776,8 +1850,9 @@
           aria-expanded="false"
           aria-haspopup="true"
           aria-controls="goals-dock-menu"
+          aria-label="More"
         >
-          Goals
+          More
         </button>
         <div class="dock-dropdown-menu" id="goals-dock-menu" role="menu" aria-labelledby="goals-dock-trigger" hidden>
           <!-- Add more Goals dropdown items below as needed. -->
