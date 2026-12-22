@@ -1,4 +1,4 @@
-const views = ["links", "lending", "investing", "running", "media"];
+const views = ["links", "lending", "investing", "running", "media", "goals"];
 const parkedViews = ["more", "resume", "media-kit", "pitch"];
 const printButton = document.getElementById("print-resume");
 
