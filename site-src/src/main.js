@@ -19,7 +19,7 @@ const MORE_PAGES = [
     label: "Family Promise of Knoxville",
     kicker: "Nonprofit board leadership",
     summary:
-      "Growing the board and working toward a static-site facility to host more Knoxville families in one location.",
+      "Growing the board and working toward a static-site facility so families can stay in one location and host church volunteers no longer have to stay overnight.",
   },
 ];
 
