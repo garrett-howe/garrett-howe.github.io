@@ -68,9 +68,28 @@
           <button class="view-tab" type="button" data-view="media" aria-controls="view-media">
             Media
           </button>
-          <button class="view-tab" type="button" data-view="goals" aria-controls="view-goals">
-            Goals
-          </button>
+          <div class="view-dropdown" data-nav-dropdown>
+            <button
+              class="view-tab view-dropdown-trigger"
+              type="button"
+              id="goals-nav-trigger"
+              data-nav-group="goals"
+              aria-expanded="false"
+              aria-haspopup="true"
+              aria-controls="goals-nav-menu"
+            >
+              Goals
+              <svg class="view-dropdown-chevron" viewBox="0 0 12 8" width="10" height="7" aria-hidden="true" focusable="false">
+                <path d="M1.2 1.6 6 6.4 10.8 1.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <div class="view-dropdown-menu" id="goals-nav-menu" role="menu" aria-labelledby="goals-nav-trigger" hidden>
+              <!-- Add more Goals dropdown items below as needed. -->
+              <button class="view-dropdown-item" type="button" role="menuitem" data-view="goals">Goals</button>
+              <button class="view-dropdown-item" type="button" role="menuitem" data-view="saveknoxmuni">#SaveKnoxMuni</button>
+              <button class="view-dropdown-item" type="button" role="menuitem" data-view="familypromise">Family Promise of Knoxville</button>
+            </div>
+          </div>
         </nav>
       </div>
     </header>
@@ -91,7 +110,7 @@
               <h1 id="links-title">Garrett Howe</h1>
             </div>
             <p class="lede">
-              Loan officer at UrbanGate Capital. Real estate investor flipping houses in Knoxville, TN. Endurance Athlete training for 100 miles in April 2027.
+              Loan officer at UrbanGate Capital. Real estate investor flipping houses in Knoxville, TN. Endurance Athlete training to last 24 hours at a backyard ultra in April 2027.
             </p>
             <p class="hub-contact">
               <a href="tel:+18657196811">(865) 719-6811</a>
@@ -946,8 +965,8 @@
       <section class="view" id="view-running" data-view-panel="running" aria-labelledby="running-title" hidden>
         <article class="resume">
           <p class="eyebrow">Running</p>
-          <h1 id="running-title">Road to 100 miles</h1>
-          <p class="resume-role">Endurance athlete training for 100 miles in 24 hours</p>
+          <h1 id="running-title">Road to 24 hours</h1>
+          <p class="resume-role">Endurance athlete training to last 24 hours at a backyard ultra</p>
           <section class="resume-block strava-track" aria-labelledby="strava-track-record-title">
             <div class="strava-track-head">
               <h2 id="strava-track-record-title">Strava track record</h2>
@@ -1007,8 +1026,10 @@
             <h2>OUTLST Last Man Standing II</h2>
             <p>
               I am training for OUTLST Last Man Standing II on April 16, 2027 at TwentyThree Ranch in Dripping
-              Springs, TX. The format is 4.167 miles every hour on the hour until one runner remains. Target:
-              100 miles in 24 hours.
+              Springs, TX. The goal is to last 24 hours. The format is a 4.167-mile loop every hour on the
+              hour until one runner remains. If I last 24 hours, I will have run 100 miles. This is not a
+              speed thing or a pure distance thing. It is about how long I can hang in and leave the chair
+              again at the end of every hour to go run another lap.
             </p>
             <p>
               <a href="https://twentythreeranch.com/events/outlst-last-man-standing-ii" target="_blank" rel="noopener noreferrer">Race info at TwentyThree Ranch</a>
@@ -1304,6 +1325,11 @@
 
       <section class="view" id="view-goals" data-view-panel="goals" aria-labelledby="goals-title" hidden>
         <article class="resume goals-page">
+          <nav class="goals-subnav" aria-label="Goals pages">
+            <button class="goals-subnav-pill" type="button" data-view="goals">Goals</button>
+            <button class="goals-subnav-pill" type="button" data-view="saveknoxmuni">#SaveKnoxMuni</button>
+            <button class="goals-subnav-pill" type="button" data-view="familypromise">Family Promise of Knoxville</button>
+          </nav>
           <p class="eyebrow">Goals</p>
           <h1 id="goals-title">What I'm working towards</h1>
           <p class="resume-role">Putting this out there so the right people can find it</p>
@@ -1370,13 +1396,15 @@
             <h2 id="goals-running-title">Running and endurance</h2>
             <article class="goal-feature-card">
               <p class="goal-kicker">April 2027</p>
-              <p class="goal-highlight">100 miles</p>
+              <p class="goal-highlight">24 hours</p>
               <p class="goal-highlight-label">OUTLST Last Man Standing II backyard ultra</p>
               <p>
-                I want to survive 100 miles at the OUTLST Last Man Standing II backyard ultra in April 2027
-                at TwentyThree Ranch in Dripping Springs, TX. The format is 4.167 miles every hour on the
-                hour until one runner remains. If you run ultras, train for long days, or want to go on a
-                run, I'd love to connect.
+                I want to last 24 hours at the OUTLST Last Man Standing II backyard ultra in April 2027
+                at TwentyThree Ranch in Dripping Springs, TX. The format is a 4.167-mile loop every hour
+                on the hour until one runner remains. If I last 24 hours, I will have run 100 miles.
+                This is not a speed thing or a pure distance thing. It is about how long I can hang in
+                and leave the chair again at the end of every hour to go run another lap. If you run
+                ultras, train for long days, or want to go on a run, I'd love to connect.
               </p>
               <p>
                 <a href="https://www.twentythreeranch.com/events/outlst-last-man-standing-ii" target="_blank" rel="noopener noreferrer">Race info at TwentyThree Ranch</a>
@@ -1416,16 +1444,23 @@
             <h2 id="goals-community-title">Community involvement</h2>
             <div class="community-grid">
               <article class="community-card">
-                <h3>Family Promise of Knoxville</h3>
+                <h3>
+                  <button class="community-card-link" type="button" data-view="familypromise">Family Promise of Knoxville</button>
+                </h3>
                 <p>
                   I am set to become the next President of the Board of Directors next year. A major goal
                   is growing the organization and the board. That work is a necessity toward securing a
                   static-site facility that will allow Family Promise to host more families in one location
                   and move away from the current transitional model relying on host churches.
                 </p>
+                <div class="hub-actions">
+                  <button class="btn btn-ghost" type="button" data-view="familypromise">Read more</button>
+                </div>
               </article>
               <article class="community-card">
-                <h3>Save Knox Muni</h3>
+                <h3>
+                  <button class="community-card-link" type="button" data-view="saveknoxmuni">#SaveKnoxMuni</button>
+                </h3>
                 <p>
                   I hope to grow the brand and increase the amount of conversation around the proposed
                   redevelopment of the Knoxville Municipal Golf Course. This is part of a larger discussion
@@ -1433,6 +1468,7 @@
                   would be required to accommodate such a proposed redevelopment.
                 </p>
                 <div class="hub-actions">
+                  <button class="btn btn-ghost" type="button" data-view="saveknoxmuni">Read more</button>
                   <a class="btn btn-ghost" href="https://www.facebook.com/groups/1120189260933583/" target="_blank" rel="noopener noreferrer">Join the conversation</a>
                 </div>
               </article>
@@ -1448,6 +1484,112 @@
             <div class="hub-actions">
               <a class="btn btn-gold" href="https://calendar.app.google/SHd8XR4oZdMekm5B8" target="_blank" rel="noopener noreferrer">Book a Call With Me</a>
               <a class="btn btn-ghost" href="https://calendar.app.google/g6vwKTvwCtYo4oNM6" target="_blank" rel="noopener noreferrer">Go on a Run With Me</a>
+            </div>
+          </section>
+        </article>
+      </section>
+
+      <section class="view" id="view-saveknoxmuni" data-view-panel="saveknoxmuni" aria-labelledby="saveknoxmuni-title" hidden>
+        <article class="resume goals-page cause-page">
+          <nav class="goals-subnav" aria-label="Goals pages">
+            <button class="goals-subnav-pill" type="button" data-view="goals">Goals</button>
+            <button class="goals-subnav-pill" type="button" data-view="saveknoxmuni">#SaveKnoxMuni</button>
+            <button class="goals-subnav-pill" type="button" data-view="familypromise">Family Promise of Knoxville</button>
+          </nav>
+          <p class="eyebrow">Community Advocacy</p>
+          <h1 id="saveknoxmuni-title">#SaveKnoxMuni</h1>
+          <p class="resume-role">Preserving Knoxville Municipal Golf Course</p>
+          <p class="goals-hero-copy">
+            I am an admin of the Save Knox Muni community group. We are advocating to preserve the
+            Knoxville Municipal Golf Course against the proposed redevelopment.
+          </p>
+
+          <section class="resume-block" aria-labelledby="saveknoxmuni-goal-title">
+            <h2 id="saveknoxmuni-goal-title">The goal</h2>
+            <article class="goal-feature-card">
+              <p class="goal-kicker">Community conversation</p>
+              <p>
+                I want to grow the brand and increase the amount of conversation around the proposed
+                redevelopment. This work sits inside a larger discussion about the future development
+                of the Schaad Rd area, and the surrounding infrastructure and development that would
+                be required to accommodate such a proposed redevelopment.
+              </p>
+            </article>
+          </section>
+
+          <section class="resume-block" aria-labelledby="saveknoxmuni-dates-title">
+            <h2 id="saveknoxmuni-dates-title">Key upcoming dates</h2>
+            <p>
+              These dates come from the published RFP timeline. Confirm them on the project page
+              before you plan around them, because the schedule can change.
+            </p>
+            <div class="cause-date-grid">
+              <article class="cause-date-card">
+                <p class="goal-kicker">Public comment forum</p>
+                <p class="goal-highlight">February 4, 2027</p>
+                <p class="goal-highlight-label">Public comment forum on the proposals</p>
+              </article>
+              <article class="cause-date-card">
+                <p class="goal-kicker">Written comments due</p>
+                <p class="goal-highlight">February 11, 2027</p>
+                <p class="goal-highlight-label">Deadline for written public comments</p>
+              </article>
+            </div>
+          </section>
+
+          <section class="resume-block goals-cta" aria-labelledby="saveknoxmuni-cta-title">
+            <h2 id="saveknoxmuni-cta-title">Join the conversation</h2>
+            <p>
+              If you care about the future of Knoxville Municipal Golf Course, the Schaad Rd area,
+              or the infrastructure this proposal would require, I want to hear from you.
+            </p>
+            <div class="hub-actions">
+              <a class="btn btn-gold" href="https://www.facebook.com/groups/1120189260933583/" target="_blank" rel="noopener noreferrer">Join the Save Knox Muni Facebook group</a>
+              <a class="btn btn-ghost" href="https://calendar.app.google/SHd8XR4oZdMekm5B8" target="_blank" rel="noopener noreferrer">Book a Call With Me</a>
+              <a class="btn btn-ghost" href="mailto:garrett@urbangatecapital.com?subject=Save%20Knox%20Muni%20conversation&amp;body=Hi%20Garrett%2C%0A%0AI%20wanted%20to%20connect%20about%20Save%20Knox%20Muni%20and%20the%20proposed%20redevelopment.%20Here%20are%20a%20few%20details%3A%0A%0ALooking%20forward%20to%20hearing%20from%20you%21">Email Garrett</a>
+            </div>
+          </section>
+        </article>
+      </section>
+
+      <section class="view" id="view-familypromise" data-view-panel="familypromise" aria-labelledby="familypromise-title" hidden>
+        <article class="resume goals-page cause-page">
+          <nav class="goals-subnav" aria-label="Goals pages">
+            <button class="goals-subnav-pill" type="button" data-view="goals">Goals</button>
+            <button class="goals-subnav-pill" type="button" data-view="saveknoxmuni">#SaveKnoxMuni</button>
+            <button class="goals-subnav-pill" type="button" data-view="familypromise">Family Promise of Knoxville</button>
+          </nav>
+          <p class="eyebrow">Nonprofit Board Leadership</p>
+          <h1 id="familypromise-title">Family Promise of Knoxville</h1>
+          <p class="resume-role">Vice President, Board of Directors, since April 2025</p>
+          <p class="goals-hero-copy">
+            I have served as Vice President of the Board of Directors since April 2025, and I am set
+            to become the next President of the Board next year. Family Promise of Knoxville empowers
+            families experiencing homelessness and housing instability toward sustainable independence.
+          </p>
+
+          <section class="resume-block" aria-labelledby="familypromise-goal-title">
+            <h2 id="familypromise-goal-title">The goal</h2>
+            <article class="goal-feature-card">
+              <p class="goal-kicker">Board growth and a static-site facility</p>
+              <p>
+                I want to grow the organization and expand the board of directors. That work is a
+                major necessity toward securing a static-site facility. A static-site facility will
+                allow Family Promise of Knoxville to host more families in one dedicated location and
+                move away from the current transitional model relying on host churches.
+              </p>
+            </article>
+          </section>
+
+          <section class="resume-block goals-cta" aria-labelledby="familypromise-cta-title">
+            <h2 id="familypromise-cta-title">Get involved</h2>
+            <p>
+              If you are interested in board service, supporting the static-site facility vision, or
+              getting involved with Family Promise of Knoxville, I want to connect.
+            </p>
+            <div class="hub-actions">
+              <a class="btn btn-gold" href="https://calendar.app.google/SHd8XR4oZdMekm5B8" target="_blank" rel="noopener noreferrer">Book a Call With Me</a>
+              <a class="btn btn-ghost" href="mailto:garrett@urbangatecapital.com?subject=Family%20Promise%20of%20Knoxville&amp;body=Hi%20Garrett%2C%0A%0AI%20wanted%20to%20connect%20about%20Family%20Promise%20of%20Knoxville.%20Here%20are%20a%20few%20details%3A%0A%0ALooking%20forward%20to%20hearing%20from%20you%21">Email Garrett</a>
             </div>
           </section>
         </article>
@@ -1625,7 +1767,25 @@
       <button class="dock-tab" type="button" data-view="investing">Investing</button>
       <button class="dock-tab" type="button" data-view="running">Running</button>
       <button class="dock-tab" type="button" data-view="media">Media</button>
-      <button class="dock-tab" type="button" data-view="goals">Goals</button>
+      <div class="dock-dropdown" data-nav-dropdown>
+        <button
+          class="dock-tab"
+          type="button"
+          id="goals-dock-trigger"
+          data-nav-group="goals"
+          aria-expanded="false"
+          aria-haspopup="true"
+          aria-controls="goals-dock-menu"
+        >
+          Goals
+        </button>
+        <div class="dock-dropdown-menu" id="goals-dock-menu" role="menu" aria-labelledby="goals-dock-trigger" hidden>
+          <!-- Add more Goals dropdown items below as needed. -->
+          <button class="dock-dropdown-item" type="button" role="menuitem" data-view="goals">Goals</button>
+          <button class="dock-dropdown-item" type="button" role="menuitem" data-view="saveknoxmuni">#SaveKnoxMuni</button>
+          <button class="dock-dropdown-item" type="button" role="menuitem" data-view="familypromise">Family Promise of Knoxville</button>
+        </div>
+      </div>
     </nav>
 
     <div class="email-modal" id="email-modal" hidden>

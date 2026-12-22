@@ -236,6 +236,148 @@ a.dock-tab {
   text-decoration: none;
 }
 
+.view-dropdown {
+  position: relative;
+  display: flex;
+}
+
+.view-dropdown-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.view-dropdown-chevron {
+  display: block;
+  flex-shrink: 0;
+  transition: transform 0.16s ease;
+}
+
+.view-dropdown.is-open .view-dropdown-chevron,
+.view-dropdown:hover .view-dropdown-chevron,
+.view-dropdown:focus-within .view-dropdown-chevron {
+  transform: rotate(180deg);
+}
+
+.view-dropdown-menu,
+.dock-dropdown-menu {
+  position: absolute;
+  z-index: 20;
+  min-width: 240px;
+  padding: 6px;
+  border: 1px solid var(--line);
+  background: rgba(28, 25, 22, 0.98);
+  box-shadow: var(--shadow);
+}
+
+.view-dropdown-menu {
+  top: calc(100% + 8px);
+  right: 0;
+}
+
+.view-dropdown-menu[hidden],
+.dock-dropdown-menu[hidden] {
+  display: none;
+}
+
+.view-dropdown-item,
+.dock-dropdown-item {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 42px;
+  padding: 8px 12px;
+  border: 0;
+  background: transparent;
+  color: var(--ink-soft);
+  text-align: left;
+  text-decoration: none;
+  font-family: var(--sans);
+  font-size: 15px;
+  letter-spacing: 0;
+  text-transform: none;
+  cursor: pointer;
+}
+
+.view-dropdown-item:hover,
+.view-dropdown-item:focus-visible,
+.dock-dropdown-item:hover,
+.dock-dropdown-item:focus-visible {
+  background: rgba(244, 238, 228, 0.08);
+  color: var(--ink);
+}
+
+.view-dropdown-item.is-active,
+.dock-dropdown-item.is-active {
+  background: var(--ink);
+  color: #161410;
+}
+
+.goals-subnav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 22px;
+}
+
+.goals-subnav-pill {
+  min-height: 36px;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink-soft);
+  font-family: var(--condensed);
+  font-size: 14px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.goals-subnav-pill.is-active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #161410;
+}
+
+.community-card-link {
+  display: inline;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.community-card-link:hover,
+.community-card-link:focus-visible {
+  color: var(--gold);
+}
+
+.cause-date-grid {
+  display: grid;
+  gap: 12px;
+  margin-top: 16px;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.cause-date-card {
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--gold);
+  background: rgba(255, 255, 255, 0.02);
+  padding: 18px 16px 16px;
+}
+
+.cause-date-card .goal-highlight {
+  font-size: clamp(26px, 4vw, 34px);
+}
+
+.cause-page .goals-hero-copy {
+  margin-bottom: 8px;
+}
+
 .view {
   display: none;
 }
@@ -551,6 +693,10 @@ a.btn-gold,
 .btn:focus-visible,
 .view-tab:focus-visible,
 .dock-tab:focus-visible,
+.view-dropdown-item:focus-visible,
+.dock-dropdown-item:focus-visible,
+.goals-subnav-pill:focus-visible,
+.community-card-link:focus-visible,
 .link-card:focus-visible,
 .app-icon:focus-visible,
 .cta-card:focus-visible,
@@ -1233,6 +1379,21 @@ body.is-urbangate-page .dock-tab {
   border-color: var(--ink);
 }
 
+.dock-dropdown {
+  position: relative;
+  min-width: 0;
+}
+
+.dock-dropdown .dock-tab {
+  width: 100%;
+}
+
+.dock-dropdown-menu {
+  right: 0;
+  bottom: calc(100% + 10px);
+  width: min(260px, calc(100vw - 16px));
+}
+
 @media (max-width: 426px) {
   .hub-identity .meta-row-break {
     display: block;
@@ -1532,6 +1693,10 @@ body.is-urbangate-page .dock-tab {
   .app-icon:focus-visible .app-icon-tile,
   .app-icon:active .app-icon-tile {
     transform: none;
+  }
+
+  .view-dropdown-chevron {
+    transition: none;
   }
 }
 
@@ -1925,7 +2090,8 @@ body.is-urbangate-page .dock-tab {
   .buybox-grid,
   .project-grid,
   .community-grid,
-  .goal-trait-grid {
+  .goal-trait-grid,
+  .cause-date-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
@@ -2538,6 +2704,9 @@ body.is-urbangate-page .dock-tab {
   .site-header,
   .site-footer,
   .mobile-dock,
+  .view-dropdown-menu,
+  .dock-dropdown-menu,
+  .goals-subnav,
   .cta-band,
   .no-print,
   .view:not([data-view-panel="more"]),
