@@ -1,12 +1,79 @@
-const views = ["links", "lending", "investing", "running", "media", "goals", "saveknoxmuni", "familypromise"];
-const goalsGroupViews = ["goals", "saveknoxmuni", "familypromise"];
-const parkedViews = ["more", "resume", "media-kit", "pitch"];
+// Add future More subpages here. The dropdown, #more hub cards, and More pill nav all read this list.
+const MORE_PAGES = [
+  {
+    view: "goals",
+    label: "Goals",
+    kicker: "What I'm working toward",
+    summary:
+      "What Garrett is working toward across lending, investing, the 24-hour backyard ultra, personal brand, and community.",
+  },
+  {
+    view: "saveknoxmuni",
+    label: "#SaveKnoxMuni",
+    kicker: "Community advocacy",
+    summary:
+      "Preserving Knoxville Municipal Golf Course, featured community Facebook posts, and the Schaad Rd redevelopment conversation.",
+  },
+  {
+    view: "familypromise",
+    label: "Family Promise of Knoxville",
+    kicker: "Nonprofit board leadership",
+    summary:
+      "Growing the board and working toward a static-site facility to host more Knoxville families in one location.",
+  },
+];
+
+const views = ["links", "lending", "investing", "running", "media", "more", ...MORE_PAGES.map((page) => page.view)];
+const moreGroupViews = ["more", ...MORE_PAGES.map((page) => page.view)];
+const parkedViews = ["resume", "media-kit", "pitch"];
 const printButton = document.getElementById("print-resume");
 
 let currentView = "links";
 
-function isGoalsGroupView(view) {
-  return goalsGroupViews.includes(view);
+function isMoreGroupView(view) {
+  return moreGroupViews.includes(view);
+}
+
+function isMainSite() {
+  return Boolean(document.querySelector("[data-view-panel]"));
+}
+
+function morePageControlMarkup(page, className, { menuItem = false } = {}) {
+  const role = menuItem ? ' role="menuitem"' : "";
+  if (isMainSite()) {
+    return `<button class="${className}" type="button"${role} data-view="${page.view}">${page.label}</button>`;
+  }
+  return `<a class="${className}"${role} href="/#${page.view}">${page.label}</a>`;
+}
+
+function renderMoreNavigation() {
+  document.querySelectorAll("[data-more-menu]").forEach((menu) => {
+    const itemClass = menu.dataset.moreMenu === "dock" ? "dock-dropdown-item" : "view-dropdown-item";
+    menu.innerHTML = MORE_PAGES.map((page) => morePageControlMarkup(page, itemClass, { menuItem: true })).join("");
+  });
+
+  document.querySelectorAll("[data-more-subnav]").forEach((nav) => {
+    const pills = [{ view: "more", label: "More" }, ...MORE_PAGES];
+    nav.innerHTML = pills
+      .map((page) => `<button class="goals-subnav-pill" type="button" data-view="${page.view}">${page.label}</button>`)
+      .join("");
+  });
+
+  const hub = document.getElementById("more-hub-grid");
+  if (!hub) {
+    return;
+  }
+
+  hub.innerHTML = MORE_PAGES.map(
+    (page) => `
+      <button class="more-hub-card" type="button" data-view="${page.view}">
+        <span class="goal-kicker">${page.kicker}</span>
+        <span class="more-hub-title">${page.label}</span>
+        <span class="more-hub-summary">${page.summary}</span>
+        <span class="more-hub-cta">Open page</span>
+      </button>
+    `
+  ).join("");
 }
 
 function normalizeView(view) {
@@ -70,7 +137,7 @@ function setView(view, { historyMode = "push" } = {}) {
   });
 
   document.querySelectorAll("[data-view]").forEach((control) => {
-    if (control.matches("button, a, .dock-tab, .view-tab, .view-dropdown-item, .dock-dropdown-item, .goals-subnav-pill, .community-card-link")) {
+    if (control.matches("button, a, .dock-tab, .view-tab, .view-dropdown-item, .dock-dropdown-item, .goals-subnav-pill, .community-card-link, .more-hub-card")) {
       const active = control.dataset.view === view;
       control.classList.toggle("is-active", active);
       if (control.getAttribute("role") === "menuitem") {
@@ -85,7 +152,7 @@ function setView(view, { historyMode = "push" } = {}) {
 
   document.querySelectorAll("[data-nav-group]").forEach((control) => {
     const group = control.dataset.navGroup;
-    control.classList.toggle("is-active", group === "goals" && isGoalsGroupView(view));
+    control.classList.toggle("is-active", group === "more" && isMoreGroupView(view));
   });
 
   closeAllDropdowns();
@@ -132,17 +199,21 @@ function readHash() {
   setView(HOME_VIEW, { historyMode: "replace" });
 }
 
-document.querySelectorAll("[data-view]").forEach((control) => {
-  control.addEventListener("click", (event) => {
-    const view = normalizeView(control.dataset.view);
-    if (!view) {
-      return;
-    }
-    if (control.tagName === "A") {
-      event.preventDefault();
-    }
-    setView(view, { historyMode: "push" });
-  });
+renderMoreNavigation();
+
+document.addEventListener("click", (event) => {
+  const control = event.target.closest("[data-view]");
+  if (!control || !isMainSite()) {
+    return;
+  }
+  const view = normalizeView(control.dataset.view);
+  if (!view) {
+    return;
+  }
+  if (control.tagName === "A") {
+    event.preventDefault();
+  }
+  setView(view, { historyMode: "push" });
 });
 
 const dropdownCloseTimers = new WeakMap();
@@ -246,18 +317,12 @@ function initNavDropdowns() {
       scheduleCloseDropdown(dropdown);
     });
 
-    trigger.addEventListener("click", (event) => {
-      event.preventDefault();
-      event.stopPropagation();
-      if (isDropdownOpen(dropdown) && dropdown.dataset.openSource === "click") {
-        closeDropdown(dropdown);
-        return;
-      }
-      openDropdown(dropdown, "click");
+    trigger.addEventListener("click", () => {
+      closeDropdown(dropdown);
     });
 
     trigger.addEventListener("keydown", (event) => {
-      if (event.key === "ArrowDown" || event.key === "Enter" || event.key === " ") {
+      if (event.key === "ArrowDown") {
         event.preventDefault();
         openDropdown(dropdown, "keyboard");
         focusDropdownItem(dropdown, 0);
@@ -331,7 +396,6 @@ document.querySelectorAll("[data-view-link]").forEach((link) => {
 
 if (printButton) {
   printButton.addEventListener("click", () => {
-    setView("more");
     window.print();
   });
 }

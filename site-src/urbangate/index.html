@@ -49,11 +49,11 @@
           <a class="view-tab" href="/#running">Running</a>
           <a class="view-tab" href="/#media">Media</a>
           <div class="view-dropdown" data-nav-dropdown>
-            <button
+            <a
               class="view-tab view-dropdown-trigger"
-              type="button"
+              href="/#more"
               id="goals-nav-trigger"
-              data-nav-group="goals"
+              data-nav-group="more"
               aria-expanded="false"
               aria-haspopup="true"
               aria-controls="goals-nav-menu"
@@ -63,9 +63,9 @@
               <svg class="view-dropdown-chevron" viewBox="0 0 12 8" width="10" height="7" aria-hidden="true" focusable="false">
                 <path d="M1.2 1.6 6 6.4 10.8 1.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
-            </button>
-            <div class="view-dropdown-menu" id="goals-nav-menu" role="menu" aria-labelledby="goals-nav-trigger" hidden>
-              <!-- Add more Goals dropdown items below as needed. -->
+            </a>
+            <div class="view-dropdown-menu" id="goals-nav-menu" role="menu" aria-labelledby="goals-nav-trigger" data-more-menu="nav" hidden>
+              <!-- Dropdown items are rendered from MORE_PAGES in main.js. Add future subpages there. -->
               <a class="view-dropdown-item" role="menuitem" href="/#goals">Goals</a>
               <a class="view-dropdown-item" role="menuitem" href="/#saveknoxmuni">#SaveKnoxMuni</a>
               <a class="view-dropdown-item" role="menuitem" href="/#familypromise">Family Promise of Knoxville</a>
@@ -284,26 +284,7 @@
       <a class="dock-tab" href="/#investing">Investing</a>
       <a class="dock-tab" href="/#running">Running</a>
       <a class="dock-tab" href="/#media">Media</a>
-      <div class="dock-dropdown" data-nav-dropdown>
-        <button
-          class="dock-tab"
-          type="button"
-          id="goals-dock-trigger"
-          data-nav-group="goals"
-          aria-expanded="false"
-          aria-haspopup="true"
-          aria-controls="goals-dock-menu"
-          aria-label="More"
-        >
-          More
-        </button>
-        <div class="dock-dropdown-menu" id="goals-dock-menu" role="menu" aria-labelledby="goals-dock-trigger" hidden>
-          <!-- Add more Goals dropdown items below as needed. -->
-          <a class="dock-dropdown-item" role="menuitem" href="/#goals">Goals</a>
-          <a class="dock-dropdown-item" role="menuitem" href="/#saveknoxmuni">#SaveKnoxMuni</a>
-          <a class="dock-dropdown-item" role="menuitem" href="/#familypromise">Family Promise of Knoxville</a>
-        </div>
-      </div>
+      <a class="dock-tab" href="/#more" data-nav-group="more" aria-label="More">More</a>
     </nav>
 
     <div class="email-modal" id="email-modal" hidden>

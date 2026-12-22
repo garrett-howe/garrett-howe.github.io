@@ -207,7 +207,8 @@ body.is-links-view .site-header {
 .view-tab,
 .dock-tab,
 .btn,
-.deck-dot {
+.deck-dot,
+.more-hub-card {
   font: inherit;
   cursor: pointer;
 }
@@ -245,6 +246,10 @@ a.dock-tab {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+}
+
+a.view-dropdown-trigger {
+  text-decoration: none;
 }
 
 .view-dropdown-chevron {
@@ -376,6 +381,83 @@ a.dock-tab {
 
 .cause-page .goals-hero-copy {
   margin-bottom: 8px;
+}
+
+.more-hub-grid {
+  display: grid;
+  gap: 12px;
+  margin-top: 22px;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.more-hub-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  min-height: 100%;
+  padding: 20px 18px 18px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--gold);
+  background: rgba(255, 255, 255, 0.02);
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.more-hub-card .goal-kicker {
+  margin: 0 0 8px;
+  font-family: var(--condensed);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-size: 13px;
+}
+
+.more-hub-title {
+  display: block;
+  margin: 0 0 10px;
+  font-family: var(--serif);
+  font-size: 26px;
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+.more-hub-summary {
+  display: block;
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.more-hub-cta {
+  display: block;
+  margin-top: auto;
+  padding-top: 18px;
+  color: var(--gold);
+  font-family: var(--condensed);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 14px;
+}
+
+.more-hub-card:hover,
+.more-hub-card:focus-visible {
+  transform: translateY(-1px);
+  border-color: rgba(196, 164, 106, 0.45);
+}
+
+@media (min-width: 700px) {
+  .more-hub-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 860px) {
+  .more-hub-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 .view {
@@ -697,6 +779,7 @@ a.btn-gold,
 .dock-dropdown-item:focus-visible,
 .goals-subnav-pill:focus-visible,
 .community-card-link:focus-visible,
+.more-hub-card:focus-visible,
 .link-card:focus-visible,
 .app-icon:focus-visible,
 .cta-card:focus-visible,
@@ -1688,6 +1771,7 @@ body.is-urbangate-page .dock-tab {
   .btn-ghost:hover,
   .btn-gold:hover,
   .link-card:hover,
+  .more-hub-card:hover,
   .cta-card:hover,
   .app-icon:hover .app-icon-tile,
   .app-icon:focus-visible .app-icon-tile,
@@ -2709,12 +2793,12 @@ body.is-urbangate-page .dock-tab {
   .goals-subnav,
   .cta-band,
   .no-print,
-  .view:not([data-view-panel="more"]),
+  .view:not([data-view-panel="resume"]),
   .skip-link {
     display: none !important;
   }
 
-  .view[data-view-panel="more"] {
+  .view[data-view-panel="resume"] {
     display: block !important;
   }
 

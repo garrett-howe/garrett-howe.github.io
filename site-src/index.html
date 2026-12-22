@@ -73,7 +73,8 @@
               class="view-tab view-dropdown-trigger"
               type="button"
               id="goals-nav-trigger"
-              data-nav-group="goals"
+              data-view="more"
+              data-nav-group="more"
               aria-expanded="false"
               aria-haspopup="true"
               aria-controls="goals-nav-menu"
@@ -84,8 +85,8 @@
                 <path d="M1.2 1.6 6 6.4 10.8 1.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </button>
-            <div class="view-dropdown-menu" id="goals-nav-menu" role="menu" aria-labelledby="goals-nav-trigger" hidden>
-              <!-- Add more Goals dropdown items below as needed. -->
+            <div class="view-dropdown-menu" id="goals-nav-menu" role="menu" aria-labelledby="goals-nav-trigger" data-more-menu="nav" hidden>
+              <!-- Dropdown items are rendered from MORE_PAGES in main.js. Add future subpages there. -->
               <button class="view-dropdown-item" type="button" role="menuitem" data-view="goals">Goals</button>
               <button class="view-dropdown-item" type="button" role="menuitem" data-view="saveknoxmuni">#SaveKnoxMuni</button>
               <button class="view-dropdown-item" type="button" role="menuitem" data-view="familypromise">Family Promise of Knoxville</button>
@@ -133,7 +134,7 @@
               <button class="btn btn-ghost" type="button" data-view="investing">Investing</button>
               <button class="btn btn-ghost" type="button" data-view="running">Running</button>
               <button class="btn btn-ghost" type="button" data-view="media">Media</button>
-              <button class="btn btn-ghost" type="button" data-view="goals">Goals</button>
+              <button class="btn btn-ghost" type="button" data-view="more">More</button>
             </div>
           </div>
 
@@ -242,7 +243,7 @@
               </a>
               </div>
             </div>
-            <button class="link-card goals-hub-card" type="button" data-view="goals">
+            <button class="link-card goals-hub-card" type="button" data-view="more">
               <span class="link-icon link-icon-goals" aria-hidden="true">
                 <svg viewBox="0 0 24 24" width="22" height="22" focusable="false">
                   <circle cx="12" cy="12" r="8.2" fill="none" stroke="currentColor" stroke-width="1.8"/>
@@ -251,8 +252,8 @@
                 </svg>
               </span>
               <span class="link-copy">
-                <span class="link-title">Goals</span>
-                <span class="link-note">What I'm working towards, and who I want to meet.</span>
+                <span class="link-title">More</span>
+                <span class="link-note">Goals, community work, and the pages that sit under More.</span>
               </span>
             </button>
           </div>
@@ -1326,7 +1327,8 @@
 
       <section class="view" id="view-goals" data-view-panel="goals" aria-labelledby="goals-title" hidden>
         <article class="resume goals-page">
-          <nav class="goals-subnav" aria-label="Goals pages">
+          <nav class="goals-subnav" aria-label="More pages" data-more-subnav>
+            <button class="goals-subnav-pill" type="button" data-view="more">More</button>
             <button class="goals-subnav-pill" type="button" data-view="goals">Goals</button>
             <button class="goals-subnav-pill" type="button" data-view="saveknoxmuni">#SaveKnoxMuni</button>
             <button class="goals-subnav-pill" type="button" data-view="familypromise">Family Promise of Knoxville</button>
@@ -1492,7 +1494,8 @@
 
       <section class="view" id="view-saveknoxmuni" data-view-panel="saveknoxmuni" aria-labelledby="saveknoxmuni-title" hidden>
         <article class="resume goals-page cause-page">
-          <nav class="goals-subnav" aria-label="Goals pages">
+          <nav class="goals-subnav" aria-label="More pages" data-more-subnav>
+            <button class="goals-subnav-pill" type="button" data-view="more">More</button>
             <button class="goals-subnav-pill" type="button" data-view="goals">Goals</button>
             <button class="goals-subnav-pill" type="button" data-view="saveknoxmuni">#SaveKnoxMuni</button>
             <button class="goals-subnav-pill" type="button" data-view="familypromise">Family Promise of Knoxville</button>
@@ -1628,7 +1631,8 @@
 
       <section class="view" id="view-familypromise" data-view-panel="familypromise" aria-labelledby="familypromise-title" hidden>
         <article class="resume goals-page cause-page">
-          <nav class="goals-subnav" aria-label="Goals pages">
+          <nav class="goals-subnav" aria-label="More pages" data-more-subnav>
+            <button class="goals-subnav-pill" type="button" data-view="more">More</button>
             <button class="goals-subnav-pill" type="button" data-view="goals">Goals</button>
             <button class="goals-subnav-pill" type="button" data-view="saveknoxmuni">#SaveKnoxMuni</button>
             <button class="goals-subnav-pill" type="button" data-view="familypromise">Family Promise of Knoxville</button>
@@ -1669,11 +1673,48 @@
         </article>
       </section>
 
-      <!-- More / resume is parked for now. Restore the More nav tab, Links button, dock tab, and "more" in main.js views to bring it back. -->
       <section class="view" id="view-more" data-view-panel="more" aria-labelledby="more-title" hidden>
+        <article class="resume goals-page more-page">
+          <nav class="goals-subnav" aria-label="More pages" data-more-subnav>
+            <button class="goals-subnav-pill is-active" type="button" data-view="more">More</button>
+            <button class="goals-subnav-pill" type="button" data-view="goals">Goals</button>
+            <button class="goals-subnav-pill" type="button" data-view="saveknoxmuni">#SaveKnoxMuni</button>
+            <button class="goals-subnav-pill" type="button" data-view="familypromise">Family Promise of Knoxville</button>
+          </nav>
+          <p class="eyebrow">More</p>
+          <h1 id="more-title">More</h1>
+          <p class="resume-role">Goals, community work, and board leadership</p>
+          <p class="goals-hero-copy">
+            These pages sit together under More. Open a card to read the full page.
+          </p>
+          <div class="more-hub-grid" id="more-hub-grid">
+            <button class="more-hub-card" type="button" data-view="goals">
+              <span class="goal-kicker">What I'm working toward</span>
+              <span class="more-hub-title">Goals</span>
+              <span class="more-hub-summary">What Garrett is working toward across lending, investing, the 24-hour backyard ultra, personal brand, and community.</span>
+              <span class="more-hub-cta">Open page</span>
+            </button>
+            <button class="more-hub-card" type="button" data-view="saveknoxmuni">
+              <span class="goal-kicker">Community advocacy</span>
+              <span class="more-hub-title">#SaveKnoxMuni</span>
+              <span class="more-hub-summary">Preserving Knoxville Municipal Golf Course, featured community Facebook posts, and the Schaad Rd redevelopment conversation.</span>
+              <span class="more-hub-cta">Open page</span>
+            </button>
+            <button class="more-hub-card" type="button" data-view="familypromise">
+              <span class="goal-kicker">Nonprofit board leadership</span>
+              <span class="more-hub-title">Family Promise of Knoxville</span>
+              <span class="more-hub-summary">Growing the board and working toward a static-site facility to host more Knoxville families in one location.</span>
+              <span class="more-hub-cta">Open page</span>
+            </button>
+          </div>
+        </article>
+      </section>
+
+      <!-- Resume is parked for now. Restore a resume view in main.js to bring it back. -->
+      <section class="view" id="view-resume" data-view-panel="resume" aria-labelledby="resume-title" hidden>
         <article class="resume">
           <div class="resume-toolbar no-print">
-            <p class="eyebrow">More</p>
+            <p class="eyebrow">Resume</p>
             <button class="btn btn-ghost" type="button" id="print-resume">Print PDF</button>
           </div>
 
@@ -1687,7 +1728,7 @@
               />
             </figure>
             <div class="resume-identity">
-              <h1 id="more-title">Garrett Howe</h1>
+              <h1 id="resume-title">Garrett Howe</h1>
               <p class="resume-role">Loan Officer, UrbanGate Capital</p>
             </div>
             <ul class="resume-contact">
@@ -1841,26 +1882,7 @@
       <button class="dock-tab" type="button" data-view="investing">Investing</button>
       <button class="dock-tab" type="button" data-view="running">Running</button>
       <button class="dock-tab" type="button" data-view="media">Media</button>
-      <div class="dock-dropdown" data-nav-dropdown>
-        <button
-          class="dock-tab"
-          type="button"
-          id="goals-dock-trigger"
-          data-nav-group="goals"
-          aria-expanded="false"
-          aria-haspopup="true"
-          aria-controls="goals-dock-menu"
-          aria-label="More"
-        >
-          More
-        </button>
-        <div class="dock-dropdown-menu" id="goals-dock-menu" role="menu" aria-labelledby="goals-dock-trigger" hidden>
-          <!-- Add more Goals dropdown items below as needed. -->
-          <button class="dock-dropdown-item" type="button" role="menuitem" data-view="goals">Goals</button>
-          <button class="dock-dropdown-item" type="button" role="menuitem" data-view="saveknoxmuni">#SaveKnoxMuni</button>
-          <button class="dock-dropdown-item" type="button" role="menuitem" data-view="familypromise">Family Promise of Knoxville</button>
-        </div>
-      </div>
+      <button class="dock-tab" type="button" data-view="more" data-nav-group="more" aria-label="More">More</button>
     </nav>
 
     <div class="email-modal" id="email-modal" hidden>
