@@ -16,14 +16,52 @@ function normalizeView(view) {
   return view;
 }
 
-function setView(view, { updateHash = true } = {}) {
+const HOME_VIEW = "links";
+const LEGACY_HOME_HASHES = ["links", "home"];
+
+function isHomeView(view) {
+  return normalizeView(view) === HOME_VIEW;
+}
+
+function pageUrl({ hash = "" } = {}) {
+  const path = `${location.pathname}${location.search}`;
+  return hash ? `${path}#${hash}` : path;
+}
+
+function currentPageUrl() {
+  return `${location.pathname}${location.search}${location.hash}`;
+}
+
+function urlForView(view) {
+  return isHomeView(view) ? pageUrl() : pageUrl({ hash: view });
+}
+
+function syncViewUrl(view, historyMode) {
+  if (historyMode === "none") {
+    return;
+  }
+
+  const nextUrl = urlForView(view);
+  if (currentPageUrl() === nextUrl) {
+    return;
+  }
+
+  if (historyMode === "push") {
+    history.pushState({ view }, "", nextUrl);
+    return;
+  }
+
+  history.replaceState({ view }, "", nextUrl);
+}
+
+function setView(view, { historyMode = "push" } = {}) {
   view = normalizeView(view);
   if (!views.includes(view)) {
-    view = "links";
+    view = HOME_VIEW;
   }
 
   currentView = view;
-  document.body.classList.toggle("is-links-view", view === "links");
+  document.body.classList.toggle("is-links-view", view === HOME_VIEW);
 
   document.querySelectorAll("[data-view-panel]").forEach((panel) => {
     const active = panel.dataset.viewPanel === view;
@@ -51,13 +89,7 @@ function setView(view, { updateHash = true } = {}) {
   });
 
   closeAllDropdowns();
-
-  if (updateHash) {
-    const hash = `#${view}`;
-    if (location.hash !== hash) {
-      history.replaceState(null, "", hash);
-    }
-  }
+  syncViewUrl(view, historyMode);
 
   window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
 }
@@ -72,28 +104,32 @@ function readHash() {
   const raw = location.hash.replace("#", "");
 
   if (!raw && tab && (views.includes(tab) || tab === "home")) {
-    setView(tab, { updateHash: true });
+    setView(tab, { historyMode: "replace" });
     return;
   }
 
   if (!raw) {
-    setView("links", { updateHash: false });
+    setView(HOME_VIEW, { historyMode: "none" });
     return;
   }
 
   const [rawView] = raw.split("/");
+  if (rawView === "main") {
+    return;
+  }
+
   const view = normalizeView(rawView);
-  if (parkedViews.includes(rawView)) {
-    setView("links", { updateHash: true });
+  if (LEGACY_HOME_HASHES.includes(rawView) || parkedViews.includes(rawView)) {
+    setView(HOME_VIEW, { historyMode: "replace" });
     return;
   }
 
   if (views.includes(view)) {
-    setView(view, { updateHash: false });
+    setView(view, { historyMode: "none" });
     return;
   }
 
-  setView("links", { updateHash: true });
+  setView(HOME_VIEW, { historyMode: "replace" });
 }
 
 document.querySelectorAll("[data-view]").forEach((control) => {
@@ -105,7 +141,7 @@ document.querySelectorAll("[data-view]").forEach((control) => {
     if (control.tagName === "A") {
       event.preventDefault();
     }
-    setView(view);
+    setView(view, { historyMode: "push" });
   });
 });
 
@@ -289,7 +325,7 @@ initNavDropdowns();
 document.querySelectorAll("[data-view-link]").forEach((link) => {
   link.addEventListener("click", (event) => {
     event.preventDefault();
-    setView(link.dataset.viewLink);
+    setView(link.dataset.viewLink, { historyMode: "push" });
   });
 });
 
@@ -1087,5 +1123,6 @@ containFeedScroll(document.getElementById("saveknox-fb-feed"));
 updatePhoneClock();
 
 window.addEventListener("hashchange", readHash);
+window.addEventListener("popstate", readHash);
 
 readHash();
