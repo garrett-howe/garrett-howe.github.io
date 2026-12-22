@@ -302,8 +302,15 @@ body.is-links-view .apps-widget .section-label {
   text-shadow: 0 2px 18px rgba(0, 0, 0, 0.7);
 }
 
-body.is-links-view .lede {
+body.is-links-view .lede,
+body.is-links-view .hub-contact,
+body.is-links-view .hub-contact a {
   color: #efe6d8;
+}
+
+body.is-links-view .hub-contact,
+body.is-links-view .hub-contact a {
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.7);
 }
 
 body.is-links-view .meta-row li {
@@ -423,6 +430,34 @@ body.is-links-view .btn-ghost {
   margin: 18px 0 0;
 }
 
+.hub-contact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  margin: 12px 0 0;
+  color: var(--ink-soft);
+  font-size: 14px;
+  letter-spacing: 0.01em;
+}
+
+.hub-contact a {
+  color: inherit;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.hub-contact a:hover,
+.hub-contact a:focus-visible {
+  color: var(--gold);
+}
+
+.hub-contact-sep {
+  color: var(--muted);
+}
+
 .meta-row {
   display: flex;
   flex-wrap: wrap;
@@ -521,7 +556,8 @@ a.btn-gold,
 .cta-card:focus-visible,
 .deck-dot:focus-visible,
 .deck-stage:focus-visible,
-.text-link:focus-visible {
+.text-link:focus-visible,
+.hub-contact a:focus-visible {
   outline: 2px solid var(--gold);
   outline-offset: 3px;
 }
@@ -758,6 +794,20 @@ a.btn-gold,
   color: #161410;
   background: var(--ink);
   border-color: rgba(244, 238, 228, 0.4);
+}
+
+.link-icon-goals {
+  color: #161410;
+  background: var(--gold);
+  border-color: rgba(196, 164, 106, 0.7);
+}
+
+button.link-card {
+  width: 100%;
+  text-align: left;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
 }
 
 .link-copy {
@@ -1141,7 +1191,7 @@ body.is-links-view .site-footer a {
   right: 0;
   bottom: 0;
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(6, 1fr);
   gap: 4px;
   padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
   background: rgba(20, 18, 16, 0.94);
@@ -1150,7 +1200,7 @@ body.is-links-view .site-footer a {
 }
 
 body.is-urbangate-page .mobile-dock {
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(6, 1fr);
 }
 
 body.is-links-view .mobile-dock {
@@ -1169,6 +1219,7 @@ body.is-links-view .mobile-dock {
   text-transform: uppercase;
   font-size: 11px;
   padding: 0 2px;
+  white-space: nowrap;
 }
 
 body.is-urbangate-page .dock-tab {
@@ -1262,6 +1313,21 @@ body.is-urbangate-page .dock-tab {
 
   .resume-toolbar .btn {
     width: 100%;
+  }
+}
+
+@media (max-width: 380px) {
+  .mobile-dock {
+    gap: 3px;
+    padding-left: 6px;
+    padding-right: 6px;
+  }
+
+  .dock-tab,
+  body.is-urbangate-page .dock-tab {
+    font-size: 10px;
+    letter-spacing: 0.02em;
+    padding: 0 1px;
   }
 }
 
@@ -1416,6 +1482,13 @@ body.is-urbangate-page .dock-tab {
   }
 }
 
+@media (min-width: 860px) and (max-width: 1023px) {
+  .view-tab {
+    padding: 8px 8px;
+    font-size: 14px;
+  }
+}
+
 @media (min-width: 860px) and (max-width: 959px) {
   body.is-links-view .hub-identity {
     padding-left: 14px;
@@ -1480,7 +1553,8 @@ body.is-urbangate-page .dock-tab {
 
 .page-subnav .text-link,
 .lending-page a:not(.btn),
-.investing-page a:not(.btn) {
+.investing-page a:not(.btn),
+.goals-page a:not(.btn) {
   color: var(--gold);
 }
 
@@ -1490,11 +1564,97 @@ body.is-urbangate-page .dock-tab {
 }
 
 .lending-hero-copy,
-.investing-hero-copy {
+.investing-hero-copy,
+.goals-hero-copy {
   margin: 16px 0 0;
   max-width: 62ch;
   color: var(--ink-soft);
   font-size: 18px;
+}
+
+.goals-page {
+  width: min(1080px, calc(100% - 40px));
+}
+
+.goals-page .goals-lead {
+  margin: 18px 0 0;
+  color: var(--ink);
+  font-size: 18px;
+}
+
+.goals-page .resume-role,
+.goals-page .goal-kicker,
+.goals-page .goal-highlight {
+  color: var(--gold);
+}
+
+.goals-page .goal-highlight-label {
+  color: var(--muted);
+}
+
+.goals-follow {
+  margin: 16px 0 0;
+}
+
+.goal-feature-card,
+.goal-trait-card {
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.02);
+  padding: 16px;
+}
+
+.goal-feature-card {
+  border-left: 3px solid var(--gold);
+  padding: 20px 18px 18px;
+}
+
+.goal-kicker {
+  margin: 0 0 8px;
+  font-family: var(--condensed);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-size: 13px;
+}
+
+.goal-highlight {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(32px, 4.4vw, 42px);
+  color: var(--gold);
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+.goal-highlight-label {
+  margin: 8px 0 14px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.goal-feature-card p:last-child,
+.goal-trait-card p {
+  margin: 0;
+}
+
+.goal-feature-card p + p {
+  margin-top: 12px;
+}
+
+.goal-trait-card h3 {
+  font-size: 20px;
+  margin: 0 0 8px;
+}
+
+.goal-trait-grid {
+  display: grid;
+  gap: 12px;
+  margin-top: 16px;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.goals-cta .hub-actions {
+  margin-top: 18px;
 }
 
 .lending-page .hub-actions {
@@ -1545,6 +1705,10 @@ body.is-urbangate-page .dock-tab {
 
 .stat-note {
   margin-top: 12px;
+}
+
+.lending-page h2 + .stat-note {
+  margin: 0 0 16px;
 }
 
 .market-grid,
@@ -1760,7 +1924,8 @@ body.is-urbangate-page .dock-tab {
 @media (min-width: 700px) {
   .buybox-grid,
   .project-grid,
-  .community-grid {
+  .community-grid,
+  .goal-trait-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
