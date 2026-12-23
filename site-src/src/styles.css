@@ -1890,6 +1890,10 @@ body.is-urbangate-page .dock-tab {
   margin-top: 12px;
 }
 
+.goal-feature-card .hub-actions {
+  margin-top: 16px;
+}
+
 .goal-trait-card h3 {
   font-size: 20px;
   margin: 0 0 8px;
