@@ -5,7 +5,7 @@ const MORE_PAGES = [
     label: "Goals",
     kicker: "What I'm working toward",
     summary:
-      "What Garrett is working toward across lending, investing, the 24-hour backyard ultra, Real Estate Run Club, personal brand, and community.",
+      "What Garrett is working toward across lending, investing, the 24-hour backyard ultra, a real estate run club, personal brand, and community.",
   },
   {
     view: "saveknoxmuni",
