@@ -43,7 +43,7 @@ function morePageControlMarkup(page, className, { menuItem = false } = {}) {
   if (isMainSite()) {
     return `<button class="${className}" type="button"${role} data-view="${page.view}">${page.label}</button>`;
   }
-  return `<a class="${className}"${role} href="/#${page.view}">${page.label}</a>`;
+  return `<a class="${className}"${role} href="/${page.view}">${page.label}</a>`;
 }
 
 function renderMoreNavigation() {
@@ -90,17 +90,46 @@ function isHomeView(view) {
   return normalizeView(view) === HOME_VIEW;
 }
 
-function pageUrl({ hash = "" } = {}) {
-  const path = `${location.pathname}${location.search}`;
-  return hash ? `${path}#${hash}` : path;
+function normalizePathname(pathname) {
+  let path = String(pathname || "/");
+  path = path.replace(/\/index\.html$/i, "");
+  path = path.replace(/\/+$/, "");
+  return path || "/";
 }
 
-function currentPageUrl() {
-  return `${location.pathname}${location.search}${location.hash}`;
+function pathSegment(pathname = location.pathname) {
+  const path = normalizePathname(pathname);
+  if (path === "/") {
+    return "";
+  }
+  return path.replace(/^\//, "").split("/")[0] || "";
+}
+
+function cleanedSearch() {
+  const params = new URLSearchParams(location.search);
+  if (!params.has("tab")) {
+    return location.search;
+  }
+  params.delete("tab");
+  const search = params.toString();
+  return search ? `?${search}` : "";
 }
 
 function urlForView(view) {
-  return isHomeView(view) ? pageUrl() : pageUrl({ hash: view });
+  const search = cleanedSearch();
+  return isHomeView(view) ? `/${search}` : `/${view}${search}`;
+}
+
+function currentPageUrl() {
+  return `${normalizePathname(location.pathname)}${location.search}${location.hash}`;
+}
+
+function viewFromPath(pathname = location.pathname) {
+  const segment = pathSegment(pathname);
+  if (!segment || segment === "index.html") {
+    return HOME_VIEW;
+  }
+  return normalizeView(segment);
 }
 
 function syncViewUrl(view, historyMode) {
@@ -161,42 +190,74 @@ function setView(view, { historyMode = "push" } = {}) {
   window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
 }
 
-function readHash() {
+function hashViewName() {
+  const raw = location.hash.replace(/^#/, "");
+  if (!raw) {
+    return "";
+  }
+  return raw.split("/")[0];
+}
+
+function applyResolvedView(view, { replace = false } = {}) {
+  const historyMode = replace ? "replace" : "none";
+  setView(view, { historyMode });
+  document.documentElement.classList.add("route-ready");
+  document.body.classList.add("route-ready");
+}
+
+function readRoute() {
   if (!document.querySelector("[data-view-panel]")) {
     return;
   }
 
   const params = new URLSearchParams(location.search);
   const tab = params.get("tab");
-  const raw = location.hash.replace("#", "");
+  const rawHash = hashViewName();
 
-  if (!raw && tab && (views.includes(tab) || tab === "home")) {
-    setView(tab, { historyMode: "replace" });
+  if (rawHash === "main") {
+    document.documentElement.classList.add("route-ready");
+    document.body.classList.add("route-ready");
     return;
   }
 
-  if (!raw) {
-    setView(HOME_VIEW, { historyMode: "none" });
+  if (rawHash) {
+    const hashedView = normalizeView(rawHash);
+    if (LEGACY_HOME_HASHES.includes(rawHash) || parkedViews.includes(rawHash)) {
+      applyResolvedView(HOME_VIEW, { replace: true });
+      return;
+    }
+    if (views.includes(hashedView)) {
+      applyResolvedView(hashedView, { replace: true });
+      return;
+    }
+  }
+
+  if (tab && (views.includes(tab) || tab === "home" || LEGACY_HOME_HASHES.includes(tab))) {
+    applyResolvedView(tab, { replace: true });
     return;
   }
 
-  const [rawView] = raw.split("/");
-  if (rawView === "main") {
+  const pathView = viewFromPath();
+  if (parkedViews.includes(pathSegment()) || pathSegment() === "shop") {
+    if (pathSegment() === "shop") {
+      window.location.replace("/whatablessing");
+      return;
+    }
+    applyResolvedView(HOME_VIEW, { replace: true });
     return;
   }
 
-  const view = normalizeView(rawView);
-  if (LEGACY_HOME_HASHES.includes(rawView) || parkedViews.includes(rawView)) {
-    setView(HOME_VIEW, { historyMode: "replace" });
+  if (views.includes(pathView)) {
+    const canonicalPath = isHomeView(pathView) ? "/" : `/${pathView}`;
+    const needsCleanUrl =
+      Boolean(location.hash) ||
+      location.pathname !== canonicalPath ||
+      new URLSearchParams(location.search).has("tab");
+    applyResolvedView(pathView, { replace: needsCleanUrl });
     return;
   }
 
-  if (views.includes(view)) {
-    setView(view, { historyMode: "none" });
-    return;
-  }
-
-  setView(HOME_VIEW, { historyMode: "replace" });
+  applyResolvedView(HOME_VIEW, { replace: true });
 }
 
 renderMoreNavigation();
@@ -1186,7 +1247,7 @@ renderSaveKnoxMuniFeed();
 containFeedScroll(document.getElementById("saveknox-fb-feed"));
 updatePhoneClock();
 
-window.addEventListener("hashchange", readHash);
-window.addEventListener("popstate", readHash);
+window.addEventListener("hashchange", readRoute);
+window.addEventListener("popstate", readRoute);
 
-readHash();
+readRoute();

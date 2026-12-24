@@ -71,7 +71,7 @@ function orderDraft(product) {
   const body = [
     "Hi Garrett,",
     "",
-    `I would like to reserve or order ${product.title} (${product.price}) from garretthowe.co/shop.`,
+    `I would like to reserve or order ${product.title} (${product.price}) from garretthowe.co/whatablessing.`,
     "",
     "Size:",
     "Quantity:",
