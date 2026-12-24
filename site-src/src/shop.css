@@ -405,6 +405,96 @@ a {
   color: var(--shop-ink);
 }
 
+.reflective-capsule {
+  margin: 0 0 56px;
+  padding: 28px 22px 26px;
+  background: #141210;
+  color: #f4eee4;
+  border: 1px solid rgba(196, 164, 106, 0.35);
+}
+
+.reflective-capsule-head {
+  max-width: 720px;
+  margin: 0 0 28px;
+}
+
+.reflective-capsule-kicker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+  margin: 0 0 12px;
+}
+
+.reflective-capsule-eyebrow {
+  margin: 0;
+  font-family: var(--shop-condensed);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #c4a46a;
+}
+
+.reflective-capsule-tag {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 0 8px;
+  border: 1px solid #c4a46a;
+  background: #141210;
+  color: #c4a46a;
+  font-family: var(--shop-condensed);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.reflective-capsule-title {
+  margin: 0;
+  font-family: var(--shop-serif);
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: #f4eee4;
+}
+
+.reflective-capsule-copy {
+  margin: 12px 0 0;
+  max-width: 640px;
+  color: #d6cfc4;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.reflective-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px 20px;
+}
+
+.reflective-grid .product {
+  padding: 12px 12px 14px;
+  background: #ffffff;
+}
+
+.reflective-grid .product-title,
+.reflective-grid .product-note {
+  color: #141210;
+}
+
+.reflective-grid .product-note {
+  color: #6b645c;
+}
+
+.product-badge-reflective {
+  background: #141210;
+  color: #c4a46a;
+  border: 1px solid rgba(196, 164, 106, 0.55);
+}
+
 .shop-filters {
   display: flex;
   flex-wrap: nowrap;
@@ -769,6 +859,16 @@ body.shop-modal-open {
   .product-grid {
     grid-template-columns: 1fr 1fr;
   }
+
+  .reflective-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 861px) and (max-width: 979px) {
+  .reflective-grid {
+    grid-template-columns: 1fr 1fr;
+  }
 }
 
 @media (max-width: 860px) {
@@ -826,6 +926,15 @@ body.shop-modal-open {
     padding-top: 92px;
   }
 
+  .reflective-capsule {
+    margin-bottom: 40px;
+    padding: 22px 14px 18px;
+  }
+
+  .reflective-capsule-copy {
+    font-size: 14px;
+  }
+
   #shop {
     scroll-margin-top: 148px;
   }
@@ -863,6 +972,11 @@ body.shop-modal-open {
   .product-grid {
     grid-template-columns: repeat(4, 1fr);
     gap: 56px 32px;
+  }
+
+  .reflective-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px 18px;
   }
 
   .shop-main {
