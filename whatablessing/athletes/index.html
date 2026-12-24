@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Sponsored Athletes · What a Blessing</title>
+    <meta
+      name="description"
+      content="Private athlete portal for What a Blessing sponsored team pricing."
+    />
+    <meta name="theme-color" content="#141210" />
+    <link rel="canonical" href="https://garretthowe.co/whatablessing/athletes" />
+    <link rel="icon" href="/favicon.ico?v=2" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=2" />
+    <link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png?v=2" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/gh-favicon-512.png?v=2" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
+    <link rel="manifest" href="/site.webmanifest?v=2" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Outfit:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" crossorigin src="/assets/athletes-Dy2jTMQd.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-B5Qt9EMX.js">
+    <link rel="stylesheet" crossorigin href="/assets/athletes-DyG4ISvt.css">
+  </head>
+  <body class="athletes-page is-locked">
+    <div class="athlete-lock" id="athlete-lock">
+      <div class="athlete-lock-inner">
+        <p class="athlete-lock-eyebrow">SPONSORED ATHLETES · PRIVATE PORTAL</p>
+        <h1 class="athlete-lock-wordmark">What a Blessing.</h1>
+        <p class="athlete-lock-copy">Enter your team access code to unlock at-cost athlete pricing.</p>
+        <form class="athlete-lock-form" id="athlete-lock-form" novalidate>
+          <label class="athlete-lock-label" for="athlete-access-code">Team access code</label>
+          <div class="athlete-lock-row">
+            <input
+              class="athlete-lock-input"
+              id="athlete-access-code"
+              name="code"
+              type="text"
+              autocomplete="off"
+              autocapitalize="characters"
+              spellcheck="false"
+              placeholder="ACCESS CODE"
+            />
+            <button class="athlete-lock-submit" type="submit">UNLOCK CATALOG</button>
+          </div>
+          <p class="athlete-lock-error" id="athlete-lock-error" hidden role="alert">Invalid code. Check with Garrett for your team access code.</p>
+        </form>
+        <a class="athlete-lock-return" href="/whatablessing">Return to public store</a>
+      </div>
+    </div>
+
+    <div id="athlete-app" hidden></div>
+
+    <template id="athlete-storefront-template">
+      <a class="shop-skip" href="#main">Skip to content</a>
+
+      <div class="shop-order-banner" id="order-success-banner" hidden role="status" aria-live="polite">
+        <div class="shop-order-banner-copy">
+          <p class="shop-order-banner-title">Thank you! Your athlete order is confirmed.</p>
+        </div>
+        <button class="shop-order-banner-close" type="button" data-order-banner-close aria-label="Dismiss order confirmation">Close</button>
+      </div>
+
+      <div class="athlete-top-bar" role="region" aria-label="Athlete portal pricing">
+        <p class="athlete-top-bar-copy">SPONSORED ATHLETE PORTAL · AT-COST BREAK-EVEN PRICING · FREE US SHIPPING</p>
+      </div>
+
+      <header class="shop-header athlete-header">
+        <nav class="shop-nav shop-nav-start" aria-label="Athlete collections">
+          <a href="#shop" data-collection-nav="hats">Hats</a>
+          <a href="#shop" data-collection-nav="apparel">Apparel</a>
+        </nav>
+        <div class="athlete-brand-wrap">
+          <a class="shop-brand" href="/whatablessing/athletes" aria-label="What a Blessing athlete portal">What a Blessing.</a>
+          <span class="athlete-portal-tag">ATHLETE PORTAL</span>
+        </div>
+        <nav class="shop-nav shop-nav-end" aria-label="Athlete portal">
+          <a href="#shop" data-collection-nav="gear">Gear</a>
+          <a class="shop-back" href="/whatablessing">Public Store</a>
+          <button class="athlete-lock-btn" type="button" data-athlete-lock>Lock</button>
+        </nav>
+      </header>
+
+      <section class="shop-hero athlete-hero" aria-labelledby="hero-title">
+        <div class="shop-hero-copy">
+          <h1 id="hero-title">TEAM COST PORTAL.</h1>
+          <p class="shop-hero-kicker">POD COST + US SHIPPING + PROCESSING ONLY · NO MARKUP</p>
+        </div>
+      </section>
+
+      <main id="main" class="shop-main athlete-main">
+        <section class="reflective-capsule" id="reflective-capsule" aria-labelledby="reflective-capsule-title">
+          <div class="reflective-capsule-head">
+            <div class="reflective-capsule-kicker">
+              <p class="reflective-capsule-eyebrow">REFLECTIVE CAPSULE</p>
+              <span class="reflective-capsule-tag">NIGHT MILES</span>
+            </div>
+            <h2 class="reflective-capsule-title" id="reflective-capsule-title">Reflective Capsule</h2>
+            <p class="reflective-capsule-copy">Stealth matte black pieces with a retro-reflective silver logo, priced at athlete break-even.</p>
+          </div>
+          <div class="reflective-grid" id="reflective-grid"></div>
+        </section>
+
+        <section id="shop" aria-labelledby="shop-grid-title">
+          <h2 class="shop-section-title" id="shop-grid-title">Athlete Catalog</h2>
+          <div
+            class="shop-filters"
+            id="shop-filters"
+            role="toolbar"
+            aria-label="Athlete collections"
+          ></div>
+          <div class="product-grid" id="product-grid"></div>
+          <noscript>
+            <p>Enable JavaScript to browse the athlete catalog.</p>
+          </noscript>
+        </section>
+      </main>
+
+      <footer class="shop-footer">
+        <div class="shop-footer-inner">
+          <section aria-labelledby="athlete-footer-title">
+            <h2 id="athlete-footer-title">Athlete Pricing</h2>
+            <p>
+              These prices cover print-on-demand cost, US shipping, and card processing only. There is no markup. Free US shipping is included in the athlete total.
+            </p>
+          </section>
+          <p class="shop-legal">What a Blessing · Sponsored Athlete Portal</p>
+        </div>
+      </footer>
+
+      <div class="shop-modal" id="product-modal" hidden>
+        <div class="shop-modal-backdrop" data-shop-close></div>
+        <div class="shop-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="product-modal-title">
+          <button class="shop-modal-close" type="button" data-shop-close aria-label="Close product details">Close</button>
+          <img id="product-modal-image" src="/images/shop/wab-reflective-hat.png" alt="" width="1024" height="1024" />
+          <h2 id="product-modal-title"></h2>
+          <p class="shop-modal-price" id="product-modal-price"></p>
+          <p class="shop-modal-note" id="product-modal-note"></p>
+          <p class="shop-modal-copy" id="product-modal-copy"></p>
+          <p class="shop-modal-breakdown" id="product-modal-breakdown"></p>
+          <div class="shop-modal-actions">
+            <a class="shop-btn" href="https://buy.stripe.com/test_bJe8wQ2h1gmlgBhf3ges02S" target="_blank" rel="noopener noreferrer" id="product-modal-buy">ORDER AT COST</a>
+          </div>
+        </div>
+      </div>
+    </template>
+
+  </body>
+</html>
