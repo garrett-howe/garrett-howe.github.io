@@ -8,7 +8,7 @@
       name="description"
       content="Shop What a Blessing running gear: hats, hoodies, tees, shorts, everyday carry, and kits with free US shipping."
     />
-    <meta name="theme-color" content="#FFFFFF" />
+    <meta name="theme-color" content="#141210" />
     <link rel="canonical" href="https://garretthowe.co/whatablessing" />
     <link rel="icon" href="/favicon.ico?v=2" sizes="any" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=2" />
@@ -19,7 +19,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Outfit:wght@300;400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Outfit:wght@300;400;500;600&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/src/shop.css" />
@@ -36,34 +36,55 @@
     </div>
 
     <header class="shop-header">
-      <a class="shop-brand" href="/whatablessing" aria-label="What a Blessing shop home">
-        <img
-          src="/images/shop/wab-logo-marker.png"
-          alt="What a Blessing"
-          width="1024"
-          height="1024"
-        />
-      </a>
-      <nav class="shop-nav" aria-label="Shop">
-        <a href="#shop">Shop</a>
-        <a href="#bundles">Bundles</a>
-        <a href="#shipping">Shipping</a>
-        <a class="shop-back" href="https://garretthowe.co/">garretthowe.co</a>
+      <nav class="shop-nav shop-nav-start" aria-label="Collections">
+        <a href="#shop" data-collection-nav="hats">Hats</a>
+        <a href="#shop" data-collection-nav="shirts">Apparel</a>
+      </nav>
+      <a class="shop-brand" href="/whatablessing" aria-label="What a Blessing shop home">What a Blessing.</a>
+      <nav class="shop-nav shop-nav-end" aria-label="Shop">
+        <a href="#shop" data-collection-nav="bundles">Bundles</a>
+        <a href="#shop" data-collection-nav="gear">Gear</a>
+        <a class="shop-back" href="/">garretthowe.co</a>
       </nav>
     </header>
 
-    <div class="shop-hero">
-      <img
-        src="/images/shop/wab-hero-banner.png"
-        alt="What a Blessing. Earn the Day."
-        width="1280"
-        height="720"
-      />
-    </div>
+    <section class="shop-hero" aria-labelledby="hero-title">
+      <div class="shop-hero-copy">
+        <h1 id="hero-title">GRATEFUL FOR EVERY MILE.</h1>
+        <p class="shop-hero-kicker">EVERYDAY RUNNING GOODS · FREE US SHIPPING</p>
+        <a class="shop-hero-cta" href="#shop" data-shop-jump>SHOP THE DROP</a>
+      </div>
+      <div class="shop-hero-photos">
+        <figure class="shop-hero-card">
+          <img
+            src="/images/shop/wab-hero-1.jpg"
+            alt="Trail runner at golden sunrise"
+            width="864"
+            height="1152"
+          />
+        </figure>
+        <figure class="shop-hero-card">
+          <img
+            src="/images/shop/wab-hero-2.jpg"
+            alt="Road runner into a misty golden sunrise"
+            width="864"
+            height="1152"
+          />
+        </figure>
+        <figure class="shop-hero-card">
+          <img
+            src="/images/shop/wab-hero-3.jpg"
+            alt="Runner checking a watch on a bridge at sunrise"
+            width="864"
+            height="1152"
+          />
+        </figure>
+      </div>
+    </section>
 
     <main id="main" class="shop-main">
       <section id="shop" aria-labelledby="shop-grid-title">
-        <h1 class="shop-section-title" id="shop-grid-title">Shop</h1>
+        <h2 class="shop-section-title" id="shop-grid-title">The Drop</h2>
         <div
           class="shop-filters"
           id="shop-filters"
@@ -78,29 +99,31 @@
     </main>
 
     <footer class="shop-footer">
-      <section aria-labelledby="ethos-title">
-        <h2 id="ethos-title">Ethos</h2>
-        <p>
-          Some mornings the alarm goes off in the dark, the legs are heavy, and you go anyway. That's the blessing: the miles, the work, the people waiting at home, and one more day to show up for all of it. What a Blessing makes simple, well-made gear for people who are grateful they get to do the work.
-        </p>
-        <p class="shop-tagline">What a blessing to get another day.</p>
-      </section>
+      <div class="shop-footer-inner">
+        <section aria-labelledby="ethos-title">
+          <h2 id="ethos-title">Ethos</h2>
+          <p>
+            Some mornings the alarm goes off in the dark, the legs are heavy, and you go anyway. That's the blessing: the miles, the work, the people waiting at home, and one more day to show up for all of it. What a Blessing makes simple, well-made gear for people who are grateful they get to do the work.
+          </p>
+          <p class="shop-tagline">What a blessing to get another day.</p>
+        </section>
 
-      <section id="shipping" aria-labelledby="shipping-title">
-        <h2 id="shipping-title">Shipping and Returns</h2>
-        <p>
-          Every piece is printed or embroidered to order, so nothing sits in a warehouse waiting. Please allow <strong>5-10 business days</strong> for delivery within the US (production plus shipping). You'll get a tracking link by email as soon as your order ships.
-        </p>
-        <p>
-          <strong>Exchanges:</strong> If something arrives damaged, misprinted, or in the wrong size, email us within 14 days of delivery with a photo and we'll make it right with a replacement. Because each item is made to order, we can't accept returns for a change of mind, so please check the size chart before ordering.
-        </p>
-      </section>
+        <section id="shipping" aria-labelledby="shipping-title">
+          <h2 id="shipping-title">Shipping and Returns</h2>
+          <p>
+            Every piece is printed or embroidered to order, so nothing sits in a warehouse waiting. Please allow <strong>5-10 business days</strong> for delivery within the US (production plus shipping). You'll get a tracking link by email as soon as your order ships.
+          </p>
+          <p>
+            <strong>Exchanges:</strong> If something arrives damaged, misprinted, or in the wrong size, email us within 14 days of delivery with a photo and we'll make it right with a replacement. Because each item is made to order, we can't accept returns for a change of mind, so please check the size chart before ordering.
+          </p>
+        </section>
 
-      <p class="shop-contact">
-        Questions or orders:
-        <a href="mailto:garrett@urbangatecapital.com?subject=What%20a%20Blessing%20shop&amp;body=Hi%20Garrett%2C%0A%0AI%20have%20a%20question%20about%20What%20a%20Blessing%20gear.%0A%0AThank%20you!">garrett@urbangatecapital.com</a>
-      </p>
-      <p class="shop-legal">What a Blessing · garretthowe.co/whatablessing</p>
+        <p class="shop-contact">
+          Questions or orders:
+          <a href="mailto:garrett@urbangatecapital.com?subject=What%20a%20Blessing%20shop&amp;body=Hi%20Garrett%2C%0A%0AI%20have%20a%20question%20about%20What%20a%20Blessing%20gear.%0A%0AThank%20you!">garrett@urbangatecapital.com</a>
+        </p>
+        <p class="shop-legal">What a Blessing · garretthowe.co/whatablessing</p>
+      </div>
     </footer>
 
     <div class="shop-modal" id="product-modal" hidden>
@@ -114,7 +137,7 @@
         <p class="shop-modal-copy" id="product-modal-copy"></p>
         <p class="shop-modal-garment" id="product-modal-garment" hidden></p>
         <div class="shop-modal-actions">
-          <button class="shop-btn is-coming-soon" type="button" id="product-modal-buy" data-checkout="blessing-kit">Coming Soon</button>
+          <a class="shop-btn shop-btn-gold" href="https://buy.stripe.com/test_eVqaEY2h16LLet9cV8es000" target="_blank" rel="noopener noreferrer" id="product-modal-buy" data-checkout="blessing-kit">GET THE KIT</a>
         </div>
       </div>
     </div>
