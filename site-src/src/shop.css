@@ -55,6 +55,61 @@ a {
   top: 12px;
 }
 
+.shop-order-banner[hidden] {
+  display: none;
+}
+
+.shop-order-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  padding: 16px 20px;
+  background: #1a1a1a;
+  color: #fff;
+}
+
+.shop-order-banner-copy {
+  min-width: 0;
+}
+
+.shop-order-banner-title {
+  margin: 0;
+  font-family: var(--shop-condensed);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.shop-order-banner-text {
+  margin: 4px 0 0;
+  color: #f2f2f2;
+  font-size: 14px;
+}
+
+.shop-order-banner-close {
+  flex: 0 0 auto;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid #fff;
+  background: transparent;
+  color: #fff;
+  font-family: var(--shop-condensed);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.shop-order-banner-close:hover,
+.shop-order-banner-close:focus-visible {
+  background: #fff;
+  color: #1a1a1a;
+}
+
 .shop-header {
   background: var(--shop-bg);
   padding: 20px 20px 8px;
@@ -453,6 +508,13 @@ body.shop-modal-open {
 @media (min-width: 560px) {
   .product-grid {
     grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 559px) {
+  .shop-order-banner {
+    align-items: flex-start;
+    flex-direction: column;
   }
 }
 
