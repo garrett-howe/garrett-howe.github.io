@@ -70,6 +70,10 @@ body.is-links-view .page-hero-bg {
   display: block;
 }
 
+html.js-route:not(.route-ready) .view {
+  visibility: hidden;
+}
+
 .page-hero-bg img {
   display: block;
   width: 100%;

@@ -22,6 +22,9 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/src/styles.css" />
+    <script>
+      document.documentElement.classList.add("js-route");
+    </script>
   </head>
   <body class="is-links-view">
     <a class="skip-link" href="#main">Skip to content</a>
@@ -68,7 +71,7 @@
           <button class="view-tab" type="button" data-view="media" aria-controls="view-media">
             Media
           </button>
-          <a class="view-tab" href="/shop">Shop</a>
+          <a class="view-tab" href="/whatablessing">Shop</a>
           <div class="view-dropdown" data-nav-dropdown>
             <button
               class="view-tab view-dropdown-trigger"
@@ -135,7 +138,7 @@
               <button class="btn btn-ghost" type="button" data-view="investing">Investing</button>
               <button class="btn btn-ghost" type="button" data-view="running">Running</button>
               <button class="btn btn-ghost" type="button" data-view="media">Media</button>
-              <a class="btn btn-ghost" href="/shop">Shop</a>
+              <a class="btn btn-ghost" href="/whatablessing">Shop</a>
               <button class="btn btn-ghost" type="button" data-view="more">More</button>
             </div>
           </div>
@@ -2042,6 +2045,49 @@
           </section>
         </article>
       </section>
+      <script>
+        (function () {
+          var routes = {
+            lending: 1,
+            investing: 1,
+            running: 1,
+            media: 1,
+            more: 1,
+            goals: 1,
+            saveknoxmuni: 1,
+            familypromise: 1,
+          };
+          var parked = { resume: 1, "media-kit": 1, pitch: 1 };
+          var path = (location.pathname || "/").replace(/\/index\.html$/i, "").replace(/\/+$/, "") || "/";
+          var segment = path === "/" ? "" : path.replace(/^\//, "").split("/")[0];
+          var hash = (location.hash || "").replace(/^#/, "").split("/")[0];
+          var tab = new URLSearchParams(location.search).get("tab") || "";
+          var view = "links";
+
+          if (hash && hash !== "main") {
+            if (hash === "home" || hash === "links" || parked[hash]) {
+              view = "links";
+            } else if (routes[hash]) {
+              view = hash;
+            }
+          } else if (tab === "home" || tab === "links") {
+            view = "links";
+          } else if (routes[tab]) {
+            view = tab;
+          } else if (routes[segment]) {
+            view = segment;
+          }
+
+          document.querySelectorAll("[data-view-panel]").forEach(function (panel) {
+            var active = panel.getAttribute("data-view-panel") === view;
+            panel.classList.toggle("is-active", active);
+            panel.hidden = !active;
+          });
+          document.body.classList.toggle("is-links-view", view === "links");
+          document.documentElement.classList.add("route-ready");
+          document.body.classList.add("route-ready");
+        })();
+      </script>
     </main>
 
     <footer class="site-footer">
@@ -2058,7 +2104,7 @@
       <button class="dock-tab" type="button" data-view="investing">Investing</button>
       <button class="dock-tab" type="button" data-view="running">Running</button>
       <button class="dock-tab" type="button" data-view="media">Media</button>
-      <a class="dock-tab" href="/shop">Shop</a>
+      <a class="dock-tab" href="/whatablessing">Shop</a>
       <button class="dock-tab" type="button" data-view="more" data-nav-group="more" aria-label="More">More</button>
     </nav>
 
