@@ -1,98 +1,47 @@
+import catalog from "./shop-catalog.json";
+
 const CONTACT_EMAIL = "garrett@urbangatecapital.com";
 
 // Paste each Stripe Payment Link URL here when Garrett generates them.
 // Leave a value as "" to show Coming Soon and keep the email-to-order fallback.
+// New catalog slugs default to Coming Soon until a link is added below.
 const STRIPE_PAYMENT_LINKS = {
   "blessing-kit": "",
   "warmup-kit": "",
-  "heavyweight-hoodie": "",
-  "heavyweight-tee": "",
-  "lightweight-runner-tee": "",
+  "everyday-carry-bundle": "",
   "runner-hat-stone": "",
+  "hat-camo": "",
+  "hat-black": "",
+  "hat-olive": "",
+  "hat-bone": "",
+  "hat-navy": "",
+  "hat-twotone": "",
+  "heavyweight-hoodie": "",
+  "hoodie-brown": "",
+  "hoodie-bone": "",
+  "hoodie-blue": "",
+  "sweatpants-charcoal": "",
+  "heavyweight-tee": "",
+  "tee-brown": "",
+  "tee-black": "",
+  "lightweight-runner-tee": "",
+  "tank-white": "",
   "training-shorts": "",
+  "shorts-stone": "",
+  "shorts-olive": "",
+  "socks-pack": "",
+  "backpack-black": "",
+  "bottle-black": "",
+  "notebook-black": "",
+  "pens-black": "",
 };
 
 const COMING_SOON_LABEL = "Coming Soon";
 
-const PRODUCTS = {
-  "blessing-kit": {
-    slug: "blessing-kit",
-    title: "THE BLESSING KIT - HOODIE + HAT",
-    price: "$88.00",
-    note: "Heavyweight Hoodie + 5-Panel Runner Hat · Save $6 · Free US shipping",
-    description:
-      'The hoodie you pull on before sunrise and the hat you wear for the miles after. A heather grey heavyweight hoodie with a tiny centered "WHAT A BLESSING" chest logo, paired with a stone 5-panel nylon runner hat with bold red marker embroidery.',
-    garment: "",
-    image: "/images/shop/wab-bundle-blessing.png",
-    button: "GET THE KIT",
-  },
-  "warmup-kit": {
-    slug: "warmup-kit",
-    title: "THE WARMUP KIT - TEE + HAT",
-    price: "$68.00",
-    note: "Heavyweight Tee + 5-Panel Runner Hat · Save $6 · Free US shipping",
-    description:
-      'For warmer miles and everything after. A heavyweight tee with a tiny centered "WHAT A BLESSING" chest logo, paired with a stone 5-panel nylon runner hat with bold red marker embroidery.',
-    garment: "",
-    image: "/images/shop/wab-bundle-warmup.png",
-    button: "GET THE KIT",
-  },
-  "heavyweight-hoodie": {
-    slug: "heavyweight-hoodie",
-    title: "HEAVYWEIGHT HOODIE",
-    price: "$62.00",
-    note: "Heavy fleece, relaxed fit, tiny centered chest logo",
-    description:
-      'Heavy fleece with a relaxed fit and a tiny centered "WHAT A BLESSING" chest logo with a small red underline. Made to be worn on repeat, from the pre-run coffee to the end of the day.',
-    garment: "Cotton Heritage heavyweight fleece",
-    image: "/images/shop/wab-hoodie-grey.png",
-    button: "BUY NOW",
-  },
-  "heavyweight-tee": {
-    slug: "heavyweight-tee",
-    title: "HEAVYWEIGHT TEE",
-    price: "$42.00",
-    note: "Soft heavyweight cotton, tiny centered chest logo",
-    description:
-      'Soft, broken-in heavyweight cotton with a tiny centered "WHAT A BLESSING" chest logo.',
-    garment: "Comfort Colors 1717 garment-dyed",
-    image: "/images/shop/wab-tee-olive.png",
-    button: "BUY NOW",
-  },
-  "lightweight-runner-tee": {
-    slug: "lightweight-runner-tee",
-    title: "LIGHTWEIGHT RUNNER TEE",
-    price: "$38.00",
-    note: "Breathable moisture-wicking knit, tiny centered chest logo",
-    description:
-      'Breathable, moisture-wicking performance tee built for humid miles, tempo runs, and heavy sweat. Lightweight micro-mesh athletic fit with a tiny centered "WHAT A BLESSING" chest logo and red underline.',
-    garment: "Lightweight moisture-wicking performance knit",
-    image: "/images/shop/wab-runner-tee.jpg",
-    button: "BUY NOW",
-  },
-  "runner-hat-stone": {
-    slug: "runner-hat-stone",
-    title: "RUNNER HAT - STONE",
-    price: "$32.00",
-    note: "Quick-dry 5-panel nylon with red marker embroidery",
-    description:
-      'Low-profile, lightweight, quick-dry 5-panel nylon that won\'t hold sweat. Bold red hand-drawn "WHAT A / BLESSING" embroidery on the front.',
-    garment: "",
-    image: "/images/shop/wab-hat-stone.png",
-    button: "BUY NOW",
-  },
-  "training-shorts": {
-    slug: "training-shorts",
-    title: "TRAINING SHORTS",
-    price: "$48.00",
-    note: "Lightweight athletic shorts for runs, lifts, and long days",
-    description: "Lightweight athletic shorts built for runs, lifts, and long days outside.",
-    garment: "",
-    image: "/images/shop/wab-shorts-black.png",
-    button: "BUY NOW",
-  },
-};
+const PRODUCTS = Object.fromEntries(catalog.products.map((product) => [product.slug, product]));
 
+const productGrid = document.getElementById("product-grid");
+const filterBar = document.getElementById("shop-filters");
 const productModal = document.getElementById("product-modal");
 const fallbackModal = document.getElementById("fallback-modal");
 const productImage = document.getElementById("product-modal-image");
@@ -109,6 +58,7 @@ const fallbackMail = document.getElementById("fallback-modal-mail");
 
 let lastTrigger = null;
 let activeProduct = null;
+let activeCollection = "all";
 
 function encodeMailValue(value) {
   return encodeURIComponent(value).replace(/[!'()*]/g, (char) => {
@@ -163,6 +113,121 @@ function syncCheckoutButtons() {
   });
 }
 
+function createProductCard(product, index) {
+  const article = document.createElement("article");
+  article.className = "product";
+  article.dataset.collection = product.collection;
+  if (product.collection === "bundles" && index === 0) {
+    article.id = "bundles";
+  }
+
+  const media = document.createElement("button");
+  media.className = "product-media";
+  media.type = "button";
+  media.dataset.productOpen = product.slug;
+  media.setAttribute("aria-label", `View ${product.title}`);
+
+  const image = document.createElement("img");
+  image.src = product.image;
+  image.alt = product.alt || product.title;
+  image.width = 1024;
+  image.height = 1024;
+  image.loading = "lazy";
+  image.decoding = "async";
+  media.append(image);
+
+  const title = document.createElement("h2");
+  title.className = "product-title";
+  const titleButton = document.createElement("button");
+  titleButton.type = "button";
+  titleButton.dataset.productOpen = product.slug;
+  titleButton.textContent = product.title;
+  title.append(titleButton);
+
+  const price = document.createElement("p");
+  price.className = "product-price";
+  price.textContent = product.price;
+
+  const note = document.createElement("p");
+  note.className = "product-note";
+  note.textContent = product.note;
+
+  const actions = document.createElement("div");
+  actions.className = "product-actions";
+  const checkout = document.createElement("button");
+  checkout.className = "shop-btn is-coming-soon";
+  checkout.type = "button";
+  checkout.dataset.checkout = product.slug;
+  checkout.textContent = COMING_SOON_LABEL;
+  actions.append(checkout);
+
+  article.append(media, title, price, note, actions);
+  return article;
+}
+
+function renderCatalog() {
+  if (!productGrid) {
+    return;
+  }
+
+  const fragment = document.createDocumentFragment();
+  catalog.products.forEach((product, index) => {
+    fragment.append(createProductCard(product, index));
+  });
+  productGrid.replaceChildren(fragment);
+}
+
+function renderFilters() {
+  if (!filterBar) {
+    return;
+  }
+
+  const fragment = document.createDocumentFragment();
+  catalog.collections.forEach((collection, index) => {
+    if (index > 0) {
+      const separator = document.createElement("span");
+      separator.className = "shop-filter-sep";
+      separator.setAttribute("aria-hidden", "true");
+      separator.textContent = "·";
+      fragment.append(separator);
+    }
+
+    const button = document.createElement("button");
+    button.className = "shop-filter";
+    button.type = "button";
+    button.dataset.collectionFilter = collection.id;
+    button.textContent = collection.label;
+    fragment.append(button);
+  });
+  filterBar.replaceChildren(fragment);
+}
+
+function applyCollectionFilter(collectionId) {
+  activeCollection = collectionId || "all";
+
+  if (filterBar) {
+    filterBar.querySelectorAll("[data-collection-filter]").forEach((button) => {
+      const isActive = button.dataset.collectionFilter === activeCollection;
+      button.classList.toggle("is-active", isActive);
+      button.setAttribute("aria-pressed", isActive ? "true" : "false");
+    });
+  }
+
+  if (!productGrid) {
+    return;
+  }
+
+  productGrid.classList.add("is-filtering");
+  productGrid.querySelectorAll(".product").forEach((card) => {
+    const matches = activeCollection === "all" || card.dataset.collection === activeCollection;
+    card.hidden = !matches;
+  });
+
+  window.requestAnimationFrame(() => {
+    productGrid.classList.remove("is-filtering");
+  });
+}
+
 function openModal(modal, trigger) {
   lastTrigger = trigger || document.activeElement;
   modal.hidden = false;
@@ -189,7 +254,7 @@ function closeModals() {
 function fillProductModal(product) {
   activeProduct = product;
   productImage.src = product.image;
-  productImage.alt = product.title;
+  productImage.alt = product.alt || product.title;
   productTitle.textContent = product.title;
   productPrice.textContent = product.price;
   productNote.textContent = product.note;
@@ -237,6 +302,12 @@ function startCheckout(slug, trigger) {
 }
 
 document.addEventListener("click", (event) => {
+  const filter = event.target.closest("[data-collection-filter]");
+  if (filter) {
+    applyCollectionFilter(filter.dataset.collectionFilter);
+    return;
+  }
+
   const opener = event.target.closest("[data-product-open]");
   if (opener) {
     openProductModal(opener.dataset.productOpen, opener);
@@ -260,4 +331,7 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
+renderFilters();
+renderCatalog();
+applyCollectionFilter("all");
 syncCheckoutButtons();
