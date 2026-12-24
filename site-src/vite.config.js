@@ -21,6 +21,7 @@ export default defineConfig({
       input: {
         main: resolve(rootDir, "index.html"),
         urbangate: resolve(rootDir, "urbangate/index.html"),
+        shop: resolve(rootDir, "shop/index.html"),
       },
     },
   },
