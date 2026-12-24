@@ -21,10 +21,18 @@ const MORE_PAGES = [
     summary:
       "Growing the board and working toward a static-site facility so families can stay in one location and host church volunteers no longer have to stay overnight.",
   },
+  {
+    href: "/whatablessing",
+    label: "What a Blessing Co",
+    kicker: "Outdoor activewear and lifestyle",
+    summary:
+      "Outdoor activewear and lifestyle brand built for early miles, mountain trails, morning rounds, and everyday time outside.",
+  },
 ];
 
-const views = ["links", "lending", "investing", "running", "media", "more", ...MORE_PAGES.map((page) => page.view)];
-const moreGroupViews = ["more", ...MORE_PAGES.map((page) => page.view)];
+const spaMorePages = MORE_PAGES.filter((page) => page.view);
+const views = ["links", "lending", "investing", "running", "media", "more", ...spaMorePages.map((page) => page.view)];
+const moreGroupViews = ["more", ...spaMorePages.map((page) => page.view)];
 const parkedViews = ["resume", "media-kit", "pitch"];
 const printButton = document.getElementById("print-resume");
 
@@ -38,12 +46,29 @@ function isMainSite() {
   return Boolean(document.querySelector("[data-view-panel]"));
 }
 
+function morePageHref(page) {
+  return page.href || `/${page.view}`;
+}
+
 function morePageControlMarkup(page, className, { menuItem = false } = {}) {
   const role = menuItem ? ' role="menuitem"' : "";
-  if (isMainSite()) {
-    return `<button class="${className}" type="button"${role} data-view="${page.view}">${page.label}</button>`;
+  if (page.href || !isMainSite()) {
+    return `<a class="${className}"${role} href="${morePageHref(page)}">${page.label}</a>`;
   }
-  return `<a class="${className}"${role} href="/${page.view}">${page.label}</a>`;
+  return `<button class="${className}" type="button"${role} data-view="${page.view}">${page.label}</button>`;
+}
+
+function moreHubCardMarkup(page) {
+  const inner = `
+        <span class="goal-kicker">${page.kicker}</span>
+        <span class="more-hub-title">${page.label}</span>
+        <span class="more-hub-summary">${page.summary}</span>
+        <span class="more-hub-cta">Open page</span>
+      `;
+  if (page.href) {
+    return `<a class="more-hub-card" href="${page.href}">${inner}</a>`;
+  }
+  return `<button class="more-hub-card" type="button" data-view="${page.view}">${inner}</button>`;
 }
 
 function renderMoreNavigation() {
@@ -55,7 +80,12 @@ function renderMoreNavigation() {
   document.querySelectorAll("[data-more-subnav]").forEach((nav) => {
     const pills = [{ view: "more", label: "More" }, ...MORE_PAGES];
     nav.innerHTML = pills
-      .map((page) => `<button class="goals-subnav-pill" type="button" data-view="${page.view}">${page.label}</button>`)
+      .map((page) => {
+        if (page.href) {
+          return `<a class="goals-subnav-pill" href="${page.href}">${page.label}</a>`;
+        }
+        return `<button class="goals-subnav-pill" type="button" data-view="${page.view}">${page.label}</button>`;
+      })
       .join("");
   });
 
@@ -64,16 +94,7 @@ function renderMoreNavigation() {
     return;
   }
 
-  hub.innerHTML = MORE_PAGES.map(
-    (page) => `
-      <button class="more-hub-card" type="button" data-view="${page.view}">
-        <span class="goal-kicker">${page.kicker}</span>
-        <span class="more-hub-title">${page.label}</span>
-        <span class="more-hub-summary">${page.summary}</span>
-        <span class="more-hub-cta">Open page</span>
-      </button>
-    `
-  ).join("");
+  hub.innerHTML = MORE_PAGES.map((page) => moreHubCardMarkup(page)).join("");
 }
 
 function normalizeView(view) {
