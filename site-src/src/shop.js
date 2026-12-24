@@ -175,13 +175,18 @@ function checkoutLabel(product) {
   return paymentLinkFor(product.slug) ? product.button : COMING_SOON_LABEL;
 }
 
-function createCheckoutControl(product) {
+function savingsLabel(note) {
+  const match = String(note || "").match(/Save \$(\d+)/);
+  return match ? `Save $${match[1]}` : "";
+}
+
+function createCheckoutControl(product, { gold = false } = {}) {
   const paymentLink = paymentLinkFor(product.slug);
   const live = Boolean(paymentLink);
 
   if (live) {
     const link = document.createElement("a");
-    link.className = "shop-btn";
+    link.className = gold ? "shop-btn shop-btn-gold" : "shop-btn";
     link.href = paymentLink;
     link.target = "_blank";
     link.rel = "noopener noreferrer";
@@ -205,7 +210,9 @@ function applyCheckoutButton(control, product) {
     return control;
   }
 
-  const next = createCheckoutControl(product);
+  const next = createCheckoutControl(product, {
+    gold: control.id === "product-modal-buy" || Boolean(control.classList?.contains("shop-btn-gold")),
+  });
   if (control.id) {
     next.id = control.id;
   }
@@ -241,6 +248,14 @@ function createProductCard(product, index) {
   image.loading = "lazy";
   image.decoding = "async";
   media.append(image);
+
+  const savings = savingsLabel(product.note);
+  if (savings) {
+    const badge = document.createElement("span");
+    badge.className = "product-badge";
+    badge.textContent = savings;
+    media.append(badge);
+  }
 
   const title = document.createElement("h2");
   title.className = "product-title";
@@ -313,6 +328,11 @@ function applyCollectionFilter(collectionId) {
       button.setAttribute("aria-pressed", isActive ? "true" : "false");
     });
   }
+
+  document.querySelectorAll("[data-collection-nav]").forEach((link) => {
+    const isActive = link.dataset.collectionNav === activeCollection;
+    link.classList.toggle("is-active", isActive);
+  });
 
   if (!productGrid) {
     return;
@@ -440,7 +460,30 @@ function dismissOrderSuccessBanner() {
   stripOrderSuccessParam();
 }
 
+function scrollToShopGrid() {
+  const shop = document.getElementById("shop");
+  if (shop) {
+    shop.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+}
+
 document.addEventListener("click", (event) => {
+  const collectionNav = event.target.closest("[data-collection-nav]");
+  if (collectionNav) {
+    event.preventDefault();
+    applyCollectionFilter(collectionNav.dataset.collectionNav);
+    scrollToShopGrid();
+    return;
+  }
+
+  const shopJump = event.target.closest("[data-shop-jump]");
+  if (shopJump) {
+    event.preventDefault();
+    applyCollectionFilter("all");
+    scrollToShopGrid();
+    return;
+  }
+
   const filter = event.target.closest("[data-collection-filter]");
   if (filter) {
     applyCollectionFilter(filter.dataset.collectionFilter);
