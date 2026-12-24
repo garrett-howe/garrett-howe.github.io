@@ -348,6 +348,12 @@ a.view-dropdown-trigger {
   color: #161410;
 }
 
+a.goals-subnav-pill {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
 .community-card-link {
   display: inline;
   padding: 0;
@@ -409,6 +415,10 @@ a.view-dropdown-trigger {
   cursor: pointer;
 }
 
+a.more-hub-card {
+  text-decoration: none;
+}
+
 .more-hub-card .goal-kicker {
   margin: 0 0 8px;
   font-family: var(--condensed);
@@ -460,7 +470,13 @@ a.view-dropdown-trigger {
 
 @media (min-width: 860px) {
   .more-hub-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1200px) {
+  .more-hub-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 
