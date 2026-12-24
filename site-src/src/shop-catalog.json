@@ -1,11 +1,29 @@
 {
   "collections": [
-    { "id": "all", "label": "ALL" },
-    { "id": "bundles", "label": "BUNDLES" },
-    { "id": "hats", "label": "HATS" },
-    { "id": "hoodies", "label": "HOODIES & SWEATPANTS" },
-    { "id": "shirts", "label": "SHIRTS & SHORTS" },
-    { "id": "gear", "label": "GEAR & EVERYDAY" }
+    {
+      "id": "all",
+      "label": "ALL"
+    },
+    {
+      "id": "bundles",
+      "label": "BUNDLES"
+    },
+    {
+      "id": "hats",
+      "label": "HATS"
+    },
+    {
+      "id": "hoodies",
+      "label": "HOODIES & SWEATPANTS"
+    },
+    {
+      "id": "shirts",
+      "label": "SHIRTS & SHORTS"
+    },
+    {
+      "id": "gear",
+      "label": "GEAR & EVERYDAY"
+    }
   ],
   "products": [
     {
@@ -343,6 +361,294 @@
       "alt": "Three matte black gel pens printed with What a Blessing",
       "button": "BUY NOW",
       "collection": "gear"
+    },
+    {
+      "slug": "hat-5p-forest-marker",
+      "title": "OG 5-PANEL RUNNER HAT - FOREST",
+      "price": "$34.00",
+      "note": "Unstructured forest green 5-panel nylon with white marker embroidery",
+      "description": "Unstructured OG 5-panel nylon running cap in deep forest green with crisp white hand-drawn marker embroidery.",
+      "garment": "",
+      "image": "/images/shop/wab-hat-5p-forest-marker.png",
+      "alt": "Forest green OG 5-panel runner hat with white What a Blessing marker embroidery",
+      "button": "BUY NOW",
+      "collection": "hats"
+    },
+    {
+      "slug": "hat-5p-rust-block",
+      "title": "OG 5-PANEL RUNNER HAT - RUST",
+      "price": "$34.00",
+      "note": "Unstructured rust terracotta 5-panel nylon with cream block embroidery",
+      "description": "Unstructured OG 5-panel nylon running cap in warm rust terracotta with cream raised all-caps embroidery.",
+      "garment": "",
+      "image": "/images/shop/wab-hat-5p-rust-block.png",
+      "alt": "Rust terracotta OG 5-panel runner hat with cream What a Blessing block embroidery",
+      "button": "BUY NOW",
+      "collection": "hats"
+    },
+    {
+      "slug": "hat-5p-cream-forest-2tone",
+      "title": "TWO-TONE 5-PANEL RUNNER - CREAM / FOREST",
+      "price": "$35.00",
+      "note": "Cream crown, forest brim, and forest marker embroidery",
+      "description": "Two-tone OG 5-panel nylon running cap with a warm cream crown, deep forest green brim, and matching forest embroidery.",
+      "garment": "",
+      "image": "/images/shop/wab-hat-5p-cream-forest-2tone.png",
+      "alt": "Cream and forest two-tone 5-panel runner hat with forest What a Blessing embroidery",
+      "button": "BUY NOW",
+      "collection": "hats"
+    },
+    {
+      "slug": "hat-5p-slate-minimal",
+      "title": "OG 5-PANEL RUNNER HAT - SLATE MINIMAL",
+      "price": "$34.00",
+      "note": "Slate blue 5-panel nylon with white minimal sans embroidery",
+      "description": "Unstructured OG 5-panel nylon running cap in cool slate blue with clean single-line white minimal sans-serif embroidery.",
+      "garment": "",
+      "image": "/images/shop/wab-hat-5p-slate-minimal.png",
+      "alt": "Slate blue OG 5-panel runner hat with white What a Blessing minimal embroidery",
+      "button": "BUY NOW",
+      "collection": "hats"
+    },
+    {
+      "slug": "hat-5p-charcoal-tonal",
+      "title": "OG 5-PANEL RUNNER HAT - CHARCOAL STEALTH",
+      "price": "$35.00",
+      "note": "Charcoal 5-panel nylon with tonal 3D puff embroidery",
+      "description": "Stealth dark charcoal OG 5-panel nylon running cap featuring tonal dark-grey/black raised 3D puff embroidery.",
+      "garment": "",
+      "image": "/images/shop/wab-hat-5p-charcoal-tonal.png",
+      "alt": "Charcoal OG 5-panel runner hat with tonal What a Blessing puff embroidery",
+      "button": "BUY NOW",
+      "collection": "hats"
+    },
+    {
+      "slug": "hat-5p-sand-black-2tone",
+      "title": "TWO-TONE 5-PANEL BADGE HAT - SAND / BLACK",
+      "price": "$35.00",
+      "note": "Sand crown, black brim, and black athletic badge embroidery",
+      "description": "Two-tone OG 5-panel nylon running cap with a sand crown, matte black brim, and stitched black athletic badge embroidery.",
+      "garment": "",
+      "image": "/images/shop/wab-hat-5p-sand-black-2tone.png",
+      "alt": "Sand and black two-tone 5-panel badge hat with black What a Blessing embroidery",
+      "button": "BUY NOW",
+      "collection": "hats"
+    },
+    {
+      "slug": "hat-5p-burgundy-serif",
+      "title": "OG 5-PANEL RUNNER HAT - BURGUNDY",
+      "price": "$34.00",
+      "note": "Deep burgundy 5-panel nylon with bone marker embroidery",
+      "description": "Unstructured OG 5-panel nylon running cap in rich deep burgundy with warm bone raised embroidery.",
+      "garment": "",
+      "image": "/images/shop/wab-hat-5p-burgundy-serif.png",
+      "alt": "Deep burgundy OG 5-panel runner hat with bone What a Blessing embroidery",
+      "button": "BUY NOW",
+      "collection": "hats"
+    },
+    {
+      "slug": "hat-5p-white-black-vented",
+      "title": "VENTED 5-PANEL RUNNER HAT - CRISP WHITE",
+      "price": "$36.00",
+      "note": "Crisp white laser-vented 5-panel nylon with black marker embroidery",
+      "description": "Technical crisp white 5-panel nylon running cap with laser-perforated side ventilation panels and bold black marker embroidery.",
+      "garment": "",
+      "image": "/images/shop/wab-hat-5p-white-black-vented.png",
+      "alt": "Crisp white vented 5-panel runner hat with black What a Blessing marker embroidery",
+      "button": "BUY NOW",
+      "collection": "hats"
+    },
+    {
+      "slug": "hat-5p-cobalt-rise",
+      "title": "OG 5-PANEL RUNNER HAT - COBALT RISE",
+      "price": "$35.00",
+      "note": "Cobalt 5-panel nylon with rust-orange outlined embroidery and rising line",
+      "description": "Vibrant cobalt blue OG 5-panel nylon running cap with rust-orange & white outlined embroidery and dotted rising progress line.",
+      "garment": "",
+      "image": "/images/shop/wab-hat-5p-cobalt-rise.png",
+      "alt": "Cobalt OG 5-panel runner hat with rust-orange What a Blessing embroidery and rising line",
+      "button": "BUY NOW",
+      "collection": "hats"
+    },
+    {
+      "slug": "hat-5p-sage-collegiate",
+      "title": "OG 5-PANEL RUNNER HAT - SAGE COLLEGIATE",
+      "price": "$34.00",
+      "note": "Sage green 5-panel nylon with cream collegiate arch embroidery",
+      "description": "Muted sage green OG 5-panel nylon running cap featuring cream vintage collegiate arched block embroidery.",
+      "garment": "",
+      "image": "/images/shop/wab-hat-5p-sage-collegiate.png",
+      "alt": "Sage green OG 5-panel runner hat with cream What a Blessing collegiate embroidery",
+      "button": "BUY NOW",
+      "collection": "hats"
+    },
+    {
+      "slug": "hat-5p-ochre-marker",
+      "title": "OG 5-PANEL RUNNER HAT - OCHRE GOLD",
+      "price": "$34.00",
+      "note": "Ochre gold 5-panel nylon with black marker embroidery",
+      "description": "Warm ochre gold OG 5-panel nylon running cap with bold matte black hand-drawn marker embroidery.",
+      "garment": "",
+      "image": "/images/shop/wab-hat-5p-ochre-marker.png",
+      "alt": "Ochre gold OG 5-panel runner hat with black What a Blessing marker embroidery",
+      "button": "BUY NOW",
+      "collection": "hats"
+    },
+    {
+      "slug": "hat-5p-navy-red-2tone",
+      "title": "TWO-TONE 5-PANEL RUNNER - NAVY / CRIMSON",
+      "price": "$35.00",
+      "note": "Navy crown, crimson brim, and white block embroidery",
+      "description": "Two-tone OG 5-panel nylon running cap with a deep navy crown, crimson red brim, and crisp white raised embroidery.",
+      "garment": "",
+      "image": "/images/shop/wab-hat-5p-navy-red-2tone.png",
+      "alt": "Navy and crimson two-tone 5-panel runner hat with white What a Blessing embroidery",
+      "button": "BUY NOW",
+      "collection": "hats"
+    },
+    {
+      "slug": "hat-5p-camo-tan-5p",
+      "title": "CAMO PATCH RUNNER CAP - WOODLAND / TAN",
+      "price": "$36.00",
+      "note": "Woodland camo crown, tan brim, and cream woven patch",
+      "description": "Woodland camo crown and tan brim runner cap finished with a cream merrowed woven patch and dark olive embroidery.",
+      "garment": "",
+      "image": "/images/shop/wab-hat-5p-camo-tan-5p.png",
+      "alt": "Woodland camo and tan runner cap with a cream What a Blessing woven patch",
+      "button": "BUY NOW",
+      "collection": "hats"
+    },
+    {
+      "slug": "hat-5p-black-rust-vented",
+      "title": "VENTED 5-PANEL RUNNER HAT - BLACK / RUST",
+      "price": "$36.00",
+      "note": "Matte black laser-vented 5-panel nylon with rust-orange embroidery",
+      "description": "Matte black technical 5-panel nylon running cap with laser-perforated side panels and bold rust-orange embroidery.",
+      "garment": "",
+      "image": "/images/shop/wab-hat-5p-black-rust-vented.png",
+      "alt": "Matte black vented 5-panel runner hat with rust-orange What a Blessing embroidery",
+      "button": "BUY NOW",
+      "collection": "hats"
+    },
+    {
+      "slug": "hat-5p-stone-navy-2tone",
+      "title": "TWO-TONE 5-PANEL RUNNER - STONE / NAVY",
+      "price": "$35.00",
+      "note": "Stone crown, navy brim, and navy marker embroidery",
+      "description": "Two-tone OG 5-panel nylon running cap with a light stone grey crown, deep navy brim, and matching navy embroidery.",
+      "garment": "",
+      "image": "/images/shop/wab-hat-5p-stone-navy-2tone.png",
+      "alt": "Stone and navy two-tone 5-panel runner hat with navy What a Blessing embroidery",
+      "button": "BUY NOW",
+      "collection": "hats"
+    },
+    {
+      "slug": "hat-5p-espresso-cream-5p",
+      "title": "OG 5-PANEL RUNNER HAT - ESPRESSO",
+      "price": "$34.00",
+      "note": "Espresso brown 5-panel nylon with cream block embroidery",
+      "description": "Deep espresso brown OG 5-panel nylon running cap with warm cream raised all-caps embroidery.",
+      "garment": "",
+      "image": "/images/shop/wab-hat-5p-espresso-cream-5p.png",
+      "alt": "Espresso brown OG 5-panel runner hat with cream What a Blessing embroidery",
+      "button": "BUY NOW",
+      "collection": "hats"
+    },
+    {
+      "slug": "bundle-hat-3pack",
+      "title": "THE RUNNER'S 3-HAT ROTATION",
+      "price": "$88.00",
+      "note": "Forest, Cream/Forest, and Black Vented runner hats · Save $16 · Free US shipping",
+      "description": "Three OG 5-panel nylon running hats built for daily mileage: Forest Green, Cream/Forest Two-Tone, and Matte Black Laser-Vented.",
+      "garment": "",
+      "image": "/images/shop/wab-bundle-hat-3pack.png",
+      "alt": "The Runner's 3-Hat Rotation: forest, cream and forest, and black vented hats",
+      "button": "GET THE KIT",
+      "collection": "bundles"
+    },
+    {
+      "slug": "bundle-race-day",
+      "title": "RACE DAY KIT",
+      "price": "$108.00",
+      "note": "White vented hat, heather-stone runner tee, and black shorts · Save $14 · Free US shipping",
+      "description": "Complete race-morning kit: Crisp White Vented 5-Panel Runner Hat, Lightweight Heather-Stone Runner Tee, and Black 5\" Athletic Shorts.",
+      "garment": "",
+      "image": "/images/shop/wab-bundle-race-day.png",
+      "alt": "Race Day Kit: white vented hat, heather-stone runner tee, and black shorts",
+      "button": "GET THE KIT",
+      "collection": "bundles"
+    },
+    {
+      "slug": "hoodie-forest",
+      "title": "FOREST HEAVYWEIGHT HOODIE",
+      "price": "$64.00",
+      "note": "Forest green fleece with a centered white marker chest logo",
+      "description": "Relaxed heavyweight cotton fleece pullover hoodie in deep forest green with centered white marker chest logo.",
+      "garment": "",
+      "image": "/images/shop/wab-hoodie-forest.png",
+      "alt": "Forest green heavyweight hoodie with a white What a Blessing chest logo",
+      "button": "BUY NOW",
+      "collection": "hoodies"
+    },
+    {
+      "slug": "hoodie-charcoal-rise",
+      "title": "CHARCOAL RISING LINE HOODIE",
+      "price": "$66.00",
+      "note": "Dark charcoal fleece with rust-orange chest print and rising line",
+      "description": "Heavyweight dark charcoal pullover hoodie featuring rust-orange WHAT A BLESSING chest print and signature dotted rising line.",
+      "garment": "",
+      "image": "/images/shop/wab-hoodie-charcoal-rise.png",
+      "alt": "Dark charcoal hoodie with rust-orange What a Blessing chest print and rising line",
+      "button": "BUY NOW",
+      "collection": "hoodies"
+    },
+    {
+      "slug": "tee-cream-serif",
+      "title": "BONE CLASSIC SERIF TEE",
+      "price": "$42.00",
+      "note": "Bone-cream boxy heavyweight tee with black serif chest print",
+      "description": "Boxy heavyweight bone-cream athletic tee with crisp matte black classic editorial serif 'What a / Blessing.' chest print.",
+      "garment": "",
+      "image": "/images/shop/wab-tee-cream-serif.png",
+      "alt": "Bone cream heavyweight tee with black What a Blessing serif chest print",
+      "button": "BUY NOW",
+      "collection": "shirts"
+    },
+    {
+      "slug": "tank-black-runner",
+      "title": "STEALTH PERFORMANCE RUNNING TANK",
+      "price": "$38.00",
+      "note": "Matte black running singlet with white marker chest print",
+      "description": "Lightweight breathable matte black performance running singlet with bold white marker chest print and rising progress line.",
+      "garment": "",
+      "image": "/images/shop/wab-tank-black-runner.png",
+      "alt": "Matte black performance running tank with white What a Blessing chest print",
+      "button": "BUY NOW",
+      "collection": "shirts"
+    },
+    {
+      "slug": "shorts-navy",
+      "title": "NAVY 5\" ATHLETIC RUNNING SHORTS",
+      "price": "$48.00",
+      "note": "Deep navy 5-inch lightweight running shorts",
+      "description": "Lightweight 5-inch woven athletic running shorts in deep navy blue with elastic drawstring waist and tiny white marker hem logo.",
+      "garment": "",
+      "image": "/images/shop/wab-shorts-navy.png",
+      "alt": "Navy 5-inch athletic running shorts with a tiny What a Blessing hem logo",
+      "button": "BUY NOW",
+      "collection": "shirts"
+    },
+    {
+      "slug": "hat-beanie-black",
+      "title": "CUFFED WINTER RUN BEANIE",
+      "price": "$30.00",
+      "note": "Matte black rib-knit cuffed beanie with white woven patch",
+      "description": "Warm rib-knit cuffed winter running beanie in matte black finished with a crisp white woven WHAT A BLESSING front patch.",
+      "garment": "",
+      "image": "/images/shop/wab-hat-beanie-black.png",
+      "alt": "Matte black cuffed winter run beanie with a white What a Blessing patch",
+      "button": "BUY NOW",
+      "collection": "hats"
     }
   ]
 }
