@@ -7,6 +7,7 @@ const STRIPE_PAYMENT_LINKS = {
   "warmup-kit": "",
   "heavyweight-hoodie": "",
   "heavyweight-tee": "",
+  "lightweight-runner-tee": "",
   "runner-hat-stone": "",
   "training-shorts": "",
 };
@@ -56,6 +57,17 @@ const PRODUCTS = {
       'Soft, broken-in heavyweight cotton with a tiny centered "WHAT A BLESSING" chest logo.',
     garment: "Comfort Colors 1717 garment-dyed",
     image: "/images/shop/wab-tee-olive.png",
+    button: "BUY NOW",
+  },
+  "lightweight-runner-tee": {
+    slug: "lightweight-runner-tee",
+    title: "LIGHTWEIGHT RUNNER TEE",
+    price: "$38.00",
+    note: "Breathable moisture-wicking knit, tiny centered chest logo",
+    description:
+      'Breathable, moisture-wicking performance tee built for humid miles, tempo runs, and heavy sweat. Lightweight micro-mesh athletic fit with a tiny centered "WHAT A BLESSING" chest logo and red underline.',
+    garment: "Lightweight moisture-wicking performance knit",
+    image: "/images/shop/wab-runner-tee.jpg",
     button: "BUY NOW",
   },
   "runner-hat-stone": {
