@@ -460,6 +460,67 @@ function dismissOrderSuccessBanner() {
   stripOrderSuccessParam();
 }
 
+const LAUNCH_PROMO_CODE = "LAUNCH15";
+const launchCopyButton = document.querySelector("[data-copy-launch-code]");
+const launchCopyStatus = document.querySelector("[data-launch-copy-status]");
+let launchCopyResetTimer = 0;
+
+function copyTextWithFallback(text) {
+  const field = document.createElement("textarea");
+  field.value = text;
+  field.setAttribute("readonly", "");
+  field.style.position = "fixed";
+  field.style.top = "0";
+  field.style.left = "-9999px";
+  document.body.append(field);
+  field.select();
+  field.setSelectionRange(0, field.value.length);
+  let copied = false;
+  try {
+    copied = document.execCommand("copy");
+  } catch (_error) {
+    copied = false;
+  }
+  field.remove();
+  return copied;
+}
+
+async function copyLaunchPromoCode() {
+  try {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      await navigator.clipboard.writeText("LAUNCH15");
+      return true;
+    }
+  } catch (_error) {
+    // Fall through to the execCommand path when clipboard access is blocked.
+  }
+  return copyTextWithFallback(LAUNCH_PROMO_CODE);
+}
+
+function showLaunchCodeCopied() {
+  if (!launchCopyButton) {
+    return;
+  }
+  launchCopyButton.textContent = "COPIED";
+  if (launchCopyStatus) {
+    launchCopyStatus.textContent = "Promo code LAUNCH15 copied";
+  }
+  window.clearTimeout(launchCopyResetTimer);
+  launchCopyResetTimer = window.setTimeout(() => {
+    launchCopyButton.textContent = "LAUNCH15";
+    if (launchCopyStatus) {
+      launchCopyStatus.textContent = "";
+    }
+  }, 1800);
+}
+
+async function handleLaunchCodeCopy() {
+  const copied = await copyLaunchPromoCode();
+  if (copied) {
+    showLaunchCodeCopied();
+  }
+}
+
 function scrollToShopGrid() {
   const shop = document.getElementById("shop");
   if (shop) {
@@ -507,6 +568,11 @@ document.addEventListener("click", (event) => {
 
   if (event.target.closest("[data-order-banner-close]")) {
     dismissOrderSuccessBanner();
+    return;
+  }
+
+  if (event.target.closest("[data-copy-launch-code]")) {
+    handleLaunchCodeCopy();
     return;
   }
 
