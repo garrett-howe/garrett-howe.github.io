@@ -2,118 +2,117 @@ import catalog from "./shop-catalog.json";
 
 const CONTACT_EMAIL = "garrett@urbangatecapital.com";
 
-// Paste each Stripe Payment Link URL here when Garrett generates them.
+// Stripe Payment Link URLs keyed by catalog slug.
 // Leave a value as "" to show Coming Soon and keep the email-to-order fallback.
-// New catalog slugs default to Coming Soon until a link is added below.
 const STRIPE_PAYMENT_LINKS = {
-  "blessing-kit": "",
-  "warmup-kit": "",
-  "everyday-carry-bundle": "",
-  "runner-hat-stone": "",
-  "hat-camo": "",
-  "hat-black": "",
-  "hat-olive": "",
-  "hat-bone": "",
-  "hat-navy": "",
-  "hat-twotone": "",
-  "heavyweight-hoodie": "",
-  "hoodie-brown": "",
-  "hoodie-bone": "",
-  "hoodie-blue": "",
-  "sweatpants-charcoal": "",
-  "heavyweight-tee": "",
-  "tee-brown": "",
-  "tee-black": "",
-  "lightweight-runner-tee": "",
-  "tank-white": "",
-  "training-shorts": "",
-  "shorts-stone": "",
-  "shorts-olive": "",
-  "socks-pack": "",
-  "backpack-black": "",
-  "bottle-black": "",
-  "notebook-black": "",
-  "pens-black": "",
-  "hat-5p-forest-marker": "",
-  "hat-5p-rust-block": "",
-  "hat-5p-cream-forest-2tone": "",
-  "hat-5p-slate-minimal": "",
-  "hat-5p-charcoal-tonal": "",
-  "hat-5p-sand-black-2tone": "",
-  "hat-5p-burgundy-serif": "",
-  "hat-5p-white-black-vented": "",
-  "hat-5p-cobalt-rise": "",
-  "hat-5p-sage-collegiate": "",
-  "hat-5p-ochre-marker": "",
-  "hat-5p-navy-red-2tone": "",
-  "hat-5p-camo-tan-5p": "",
-  "hat-5p-black-rust-vented": "",
-  "hat-5p-stone-navy-2tone": "",
-  "hat-5p-espresso-cream-5p": "",
-  "bundle-hat-3pack": "",
-  "bundle-race-day": "",
-  "hoodie-forest": "",
-  "hoodie-charcoal-rise": "",
-  "tee-cream-serif": "",
-  "tank-black-runner": "",
-  "shorts-navy": "",
-  "hat-beanie-black": "",
-  "hat-serif-forest": "",
-  "hat-serif-navy": "",
-  "hat-block-black-white": "",
-  "hat-mesh-olive-trucker": "",
-  "hat-dad-washed-charcoal": "",
-  "hat-dad-washed-khaki": "",
-  "hat-reflective-night": "",
-  "hat-bucket-stone": "",
-  "crewneck-grey": "",
-  "crewneck-forest": "",
-  "hoodie-navy-serif": "",
-  "hoodie-black-stealth": "",
-  "tee-forest-marker": "",
-  "tee-slate-rise": "",
-  "longsleeve-charcoal": "",
-  "longsleeve-bone": "",
-  "shorts-forest": "",
-  "shorts-charcoal": "",
-  "sweatpants-bone": "",
-  "sweatpants-forest": "",
-  "gear-duffel-black": "",
-  "gear-sling-black": "",
-  "gear-tumbler-steel": "",
-  "bundle-marathon-prep": "",
-  "hat-5p-teal-marker": "",
-  "hat-5p-maroon-gold-2tone": "",
-  "hat-5p-olive-orange-vented": "",
-  "hat-5p-grey-black-2tone": "",
-  "hat-serif-stone": "",
-  "hat-corduroy-espresso": "",
-  "hat-corduroy-forest": "",
-  "hat-visor-white": "",
-  "qzip-charcoal": "",
-  "qzip-forest": "",
-  "hoodie-washed-sage": "",
-  "hoodie-burgundy": "",
-  "tee-navy-block": "",
-  "tee-charcoal-runner": "",
-  "tank-olive-runner": "",
-  "longsleeve-forest": "",
-  "shorts-grey-5in": "",
-  "shorts-rust-5in": "",
-  "joggers-black-tech": "",
-  "socks-black-crew": "",
-  "gear-pen-brass": "",
-  "gear-tote-canvas": "",
-  "gear-mug-ceramic": "",
-  "bundle-complete-runner": "",
-  "hat-5p-hunter-gold-2tone": "",
-  "hat-5p-chalk-olive-2tone": "",
-  "hat-5p-midnight-tonal": "",
-  "hat-5p-clay-marker": "",
-  "hat-5p-ice-grey-vented": "",
-  "hat-5p-camel-navy-2tone": "",
-  "hat-5p-steel-serif": "",
-  "hat-5p-black-gold-rise": "",
+  "blessing-kit": "https://buy.stripe.com/test_eVqaEY2h16LLet9cV8es000",
+  "warmup-kit": "https://buy.stripe.com/test_7sY4gA1cXc6598P1cqes001",
+  "everyday-carry-bundle": "https://buy.stripe.com/test_6oUbJ28Fpeed3Ov08mes002",
+  "runner-hat-stone": "https://buy.stripe.com/test_5kQcN66xh7PP98Pg7kes003",
+  "hat-camo": "https://buy.stripe.com/test_6oU3cwdZJ8TT98P2gues004",
+  "hat-black": "https://buy.stripe.com/test_3cI6oI8Fp1rr84Lf3ges005",
+  "hat-olive": "https://buy.stripe.com/test_00w7sM7Blgmlet95sGes006",
+  "hat-bone": "https://buy.stripe.com/test_7sY4gA9Jt8TTacT7AOes007",
+  "hat-navy": "https://buy.stripe.com/test_28EcN65tdeed98P5sGes008",
+  "hat-twotone": "https://buy.stripe.com/test_00waEYg7R4DD1Gnf3ges009",
+  "heavyweight-hoodie": "https://buy.stripe.com/test_6oU4gAf3N4DDfxd8ESes00a",
+  "hoodie-brown": "https://buy.stripe.com/test_9B6bJ25tdeed5WD2gues00b",
+  "hoodie-bone": "https://buy.stripe.com/test_9B600kdZJb21gBh8ESes00c",
+  "hoodie-blue": "https://buy.stripe.com/test_14AcN62h14DDet99IWes00d",
+  "sweatpants-charcoal": "https://buy.stripe.com/test_28E6oI9Jt6LLacT3kyes00e",
+  "heavyweight-tee": "https://buy.stripe.com/test_9B628sdZJeed4Szf3ges00f",
+  "tee-brown": "https://buy.stripe.com/test_bJe4gA1cXeedfxd3kyes00h",
+  "tee-black": "https://buy.stripe.com/test_cNibJ2bRBc65cl13kyes00g",
+  "lightweight-runner-tee": "https://buy.stripe.com/test_5kQcN6aNx9XX84Lg7kes00s",
+  "tank-white": "https://buy.stripe.com/test_8x2aEY4p99XX1Gn9IWes00i",
+  "training-shorts": "https://buy.stripe.com/test_bJe8wQ5tdda93Ov7AOes00j",
+  "shorts-stone": "https://buy.stripe.com/test_28EeVecVFgml3Ov2gues00k",
+  "shorts-olive": "https://buy.stripe.com/test_5kQbJ2f3Nfihdp57AOes00l",
+  "socks-pack": "https://buy.stripe.com/test_aFa00kbRB1rr3Ov7AOes00m",
+  "backpack-black": "https://buy.stripe.com/test_cNi28sdZJ2vv98P3kyes00n",
+  "bottle-black": "https://buy.stripe.com/test_6oUfZig7Rda9fxd9IWes00o",
+  "notebook-black": "https://buy.stripe.com/test_14A28s8Fp3zzbgX4oCes00p",
+  "pens-black": "https://buy.stripe.com/test_4gM7sM1cXgml70HcV8es00r",
+  "hat-5p-forest-marker": "https://buy.stripe.com/test_6oU9AU6xh9XXbgX3kyes00q",
+  "hat-5p-rust-block": "https://buy.stripe.com/test_4gMeVeaNxda9bgXcV8es00t",
+  "hat-5p-cream-forest-2tone": "https://buy.stripe.com/test_9B66oIbRB1rr4Sz5sGes00u",
+  "hat-5p-slate-minimal": "https://buy.stripe.com/test_eVqcN608T9XXgBhdZces00v",
+  "hat-5p-charcoal-tonal": "https://buy.stripe.com/test_7sY4gA8Fpgmlfxdg7kes00w",
+  "hat-5p-sand-black-2tone": "https://buy.stripe.com/test_cNi9AUf3Nb215WD3kyes00x",
+  "hat-5p-burgundy-serif": "https://buy.stripe.com/test_9B64gA9JtgmlgBh08mes00y",
+  "hat-5p-white-black-vented": "https://buy.stripe.com/test_cNi28sg7Rgmlcl16wKes00z",
+  "hat-5p-cobalt-rise": "https://buy.stripe.com/test_cNi3cw2h16LL1Gn6wKes00A",
+  "hat-5p-sage-collegiate": "https://buy.stripe.com/test_14AfZidZJ7PPet93kyes00B",
+  "hat-5p-ochre-marker": "https://buy.stripe.com/test_bJe8wQ2h1b2184L6wKes00C",
+  "hat-5p-navy-red-2tone": "https://buy.stripe.com/test_14A00kcVF9XX70H2gues00D",
+  "hat-5p-camo-tan-5p": "https://buy.stripe.com/test_6oU7sM2h18TT5WDaN0es00E",
+  "hat-5p-black-rust-vented": "https://buy.stripe.com/test_5kQaEYg7R9XXgBh08mes00F",
+  "hat-5p-stone-navy-2tone": "https://buy.stripe.com/test_cNi14o6xh4DD70Hg7kes00G",
+  "hat-5p-espresso-cream-5p": "https://buy.stripe.com/test_3cI3cw2h14DDgBhf3ges00H",
+  "bundle-hat-3pack": "https://buy.stripe.com/test_00wfZi5td1rrdp5aN0es00I",
+  "bundle-race-day": "https://buy.stripe.com/test_5kQ9AUaNx4DD98P1cqes00J",
+  "hoodie-forest": "https://buy.stripe.com/test_fZu8wQbRB7PP1Gn4oCes00K",
+  "hoodie-charcoal-rise": "https://buy.stripe.com/test_8x200k9Jtb213OvbR4es00L",
+  "tee-cream-serif": "https://buy.stripe.com/test_14A3cw2h15HHacT9IWes00M",
+  "tank-black-runner": "https://buy.stripe.com/test_14AcN67Blb21fxdaN0es00N",
+  "shorts-navy": "https://buy.stripe.com/test_4gM9AUaNx9XX2Kr1cqes00O",
+  "hat-beanie-black": "https://buy.stripe.com/test_bJe5kE1cX0nn84L7AOes00P",
+  "hat-serif-forest": "https://buy.stripe.com/test_9B6cN66xhda94Szf3ges00Q",
+  "hat-serif-navy": "https://buy.stripe.com/test_28E28scVF8TT5WD5sGes00R",
+  "hat-block-black-white": "https://buy.stripe.com/test_eVqcN6dZJeedbgX8ESes00S",
+  "hat-mesh-olive-trucker": "https://buy.stripe.com/test_8x28wQaNxeed84L8ESes00T",
+  "hat-dad-washed-charcoal": "https://buy.stripe.com/test_4gM5kE1cX9XXfxddZces00U",
+  "hat-dad-washed-khaki": "https://buy.stripe.com/test_6oU28s3l50nnbgX9IWes00V",
+  "hat-reflective-night": "https://buy.stripe.com/test_5kQ3cwg7R5HHacT9IWes00W",
+  "hat-bucket-stone": "https://buy.stripe.com/test_fZu7sMaNxda9et9bR4es00X",
+  "crewneck-grey": "https://buy.stripe.com/test_4gM8wQ7Bl2vvbgX2gues00Y",
+  "crewneck-forest": "https://buy.stripe.com/test_00wdRag7R2vv5WD8ESes00Z",
+  "hoodie-navy-serif": "https://buy.stripe.com/test_fZu14of3Nb213Ovf3ges011",
+  "hoodie-black-stealth": "https://buy.stripe.com/test_9B600kdZJ3zz2Kr5sGes010",
+  "tee-forest-marker": "https://buy.stripe.com/test_14A00k4p94DDfxddZces012",
+  "tee-slate-rise": "https://buy.stripe.com/test_7sY28s3l59XX0Cj1cqes013",
+  "longsleeve-charcoal": "https://buy.stripe.com/test_14A3cw08T8TT2Kr9IWes014",
+  "longsleeve-bone": "https://buy.stripe.com/test_cNicN68Fp4DD70H5sGes015",
+  "shorts-forest": "https://buy.stripe.com/test_cNi14og7R7PPgBhf3ges016",
+  "shorts-charcoal": "https://buy.stripe.com/test_5kQ4gA6xhb21bgXcV8es017",
+  "sweatpants-bone": "https://buy.stripe.com/test_bJedRag7R7PP3OvdZces018",
+  "sweatpants-forest": "https://buy.stripe.com/test_dRmfZi8Fp9XX4Sz08mes019",
+  "gear-duffel-black": "https://buy.stripe.com/test_28EdRabRBfih84Lf3ges01a",
+  "gear-sling-black": "https://buy.stripe.com/test_dRm8wQf3N6LL84LcV8es01b",
+  "gear-tumbler-steel": "https://buy.stripe.com/test_28E6oIdZJfihcl1g7kes01c",
+  "bundle-marathon-prep": "https://buy.stripe.com/test_14A4gAg7Rda92KraN0es01d",
+  "hat-5p-teal-marker": "https://buy.stripe.com/test_aFa8wQ7Bl1rracT1cqes01e",
+  "hat-5p-maroon-gold-2tone": "https://buy.stripe.com/test_eVq8wQ8Fp8TTgBhf3ges01f",
+  "hat-5p-olive-orange-vented": "https://buy.stripe.com/test_5kQeVe4p9b21cl19IWes01g",
+  "hat-5p-grey-black-2tone": "https://buy.stripe.com/test_7sYbJ22h1fih70H3kyes01h",
+  "hat-serif-stone": "https://buy.stripe.com/test_9B63cwaNx1rr0Cj1cqes01i",
+  "hat-corduroy-espresso": "https://buy.stripe.com/test_28E3cwf3N9XXacT6wKes01j",
+  "hat-corduroy-forest": "https://buy.stripe.com/test_00wfZi1cX6LL84L9IWes01k",
+  "hat-visor-white": "https://buy.stripe.com/test_bJe8wQ7Bl4DDacT7AOes01l",
+  "qzip-charcoal": "https://buy.stripe.com/test_28EcN65td8TT5WD3kyes01m",
+  "qzip-forest": "https://buy.stripe.com/test_eVq6oI08T6LLbgX08mes01n",
+  "hoodie-washed-sage": "https://buy.stripe.com/test_cNi8wQ3l54DD3Ov7AOes01o",
+  "hoodie-burgundy": "https://buy.stripe.com/test_bJe28sf3Nda9bgX5sGes01p",
+  "tee-navy-block": "https://buy.stripe.com/test_fZu8wQ4p95HH3OvdZces01q",
+  "tee-charcoal-runner": "https://buy.stripe.com/test_8x2cN6aNx6LLet908mes01r",
+  "tank-olive-runner": "https://buy.stripe.com/test_00w6oI7Blc654Sz1cqes01s",
+  "longsleeve-forest": "https://buy.stripe.com/test_fZudRa08T6LLacTbR4es01t",
+  "shorts-grey-5in": "https://buy.stripe.com/test_aFa7sM8Fpc65et95sGes01u",
+  "shorts-rust-5in": "https://buy.stripe.com/test_9B6bJ2aNx4DDbgX4oCes01v",
+  "joggers-black-tech": "https://buy.stripe.com/test_3cIbJ2dZJ9XX1Gn08mes01w",
+  "socks-black-crew": "https://buy.stripe.com/test_6oUfZiaNx6LLdp56wKes01x",
+  "gear-pen-brass": "https://buy.stripe.com/test_7sY8wQ5tdc6570H4oCes01y",
+  "gear-tote-canvas": "https://buy.stripe.com/test_28EeVecVF5HHacT3kyes01z",
+  "gear-mug-ceramic": "https://buy.stripe.com/test_6oU6oIaNx0nnfxd08mes01A",
+  "bundle-complete-runner": "https://buy.stripe.com/test_7sY4gAf3N6LL0CjdZces01B",
+  "hat-5p-hunter-gold-2tone": "https://buy.stripe.com/test_4gMcN62h15HHet9cV8es01C",
+  "hat-5p-chalk-olive-2tone": "https://buy.stripe.com/test_5kQdRa8Fpda998P8ESes01D",
+  "hat-5p-midnight-tonal": "https://buy.stripe.com/test_fZueVe4p9eedbgXcV8es01E",
+  "hat-5p-clay-marker": "https://buy.stripe.com/test_eVqbJ24p92vvacT6wKes01F",
+  "hat-5p-ice-grey-vented": "https://buy.stripe.com/test_bJe8wQ7Bl7PP84LbR4es01G",
+  "hat-5p-camel-navy-2tone": "https://buy.stripe.com/test_9B67sMf3N7PPfxd08mes01H",
+  "hat-5p-steel-serif": "https://buy.stripe.com/test_7sY6oI2h15HHdp5g7kes01I",
+  "hat-5p-black-gold-rise": "https://buy.stripe.com/test_8x25kE6xh6LL3Ov7AOes01J",
 };
 
 const COMING_SOON_LABEL = "Coming Soon";
@@ -130,11 +129,11 @@ const productPrice = document.getElementById("product-modal-price");
 const productNote = document.getElementById("product-modal-note");
 const productCopy = document.getElementById("product-modal-copy");
 const productGarment = document.getElementById("product-modal-garment");
-const productBuy = document.getElementById("product-modal-buy");
 const fallbackTitle = document.getElementById("fallback-modal-title");
 const fallbackCopy = document.getElementById("fallback-modal-copy");
 const fallbackEmail = document.getElementById("fallback-modal-email");
 const fallbackMail = document.getElementById("fallback-modal-mail");
+const orderSuccessBanner = document.getElementById("order-success-banner");
 
 let lastTrigger = null;
 let activeProduct = null;
@@ -168,28 +167,55 @@ function orderDraft(product) {
 }
 
 function paymentLinkFor(slug) {
-  return String(STRIPE_PAYMENT_LINKS[slug] || "").trim();
+  const product = PRODUCTS[slug];
+  return String(product?.paymentLink || STRIPE_PAYMENT_LINKS[slug] || "").trim();
 }
 
 function checkoutLabel(product) {
   return paymentLinkFor(product.slug) ? product.button : COMING_SOON_LABEL;
 }
 
-function applyCheckoutButton(button, product) {
-  if (!button || !product) {
-    return;
+function createCheckoutControl(product) {
+  const paymentLink = paymentLinkFor(product.slug);
+  const live = Boolean(paymentLink);
+
+  if (live) {
+    const link = document.createElement("a");
+    link.className = "shop-btn";
+    link.href = paymentLink;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.dataset.checkout = product.slug;
+    link.textContent = product.button;
+    link.setAttribute("aria-label", `${product.button}: ${product.title}`);
+    return link;
   }
 
-  const live = Boolean(paymentLinkFor(product.slug));
-  button.textContent = checkoutLabel(product);
+  const button = document.createElement("button");
+  button.className = "shop-btn is-coming-soon";
+  button.type = "button";
   button.dataset.checkout = product.slug;
-  button.classList.toggle("is-coming-soon", !live);
-  button.setAttribute("aria-label", live ? `${product.button}: ${product.title}` : `Coming Soon: ${product.title}`);
+  button.textContent = COMING_SOON_LABEL;
+  button.setAttribute("aria-label", `Coming Soon: ${product.title}`);
+  return button;
+}
+
+function applyCheckoutButton(control, product) {
+  if (!control || !product) {
+    return control;
+  }
+
+  const next = createCheckoutControl(product);
+  if (control.id) {
+    next.id = control.id;
+  }
+  control.replaceWith(next);
+  return next;
 }
 
 function syncCheckoutButtons() {
-  document.querySelectorAll("[data-checkout]").forEach((button) => {
-    applyCheckoutButton(button, PRODUCTS[button.dataset.checkout]);
+  document.querySelectorAll("[data-checkout]").forEach((control) => {
+    applyCheckoutButton(control, PRODUCTS[control.dataset.checkout]);
   });
 }
 
@@ -234,12 +260,7 @@ function createProductCard(product, index) {
 
   const actions = document.createElement("div");
   actions.className = "product-actions";
-  const checkout = document.createElement("button");
-  checkout.className = "shop-btn is-coming-soon";
-  checkout.type = "button";
-  checkout.dataset.checkout = product.slug;
-  checkout.textContent = COMING_SOON_LABEL;
-  actions.append(checkout);
+  actions.append(createCheckoutControl(product));
 
   article.append(media, title, price, note, actions);
   return article;
@@ -341,7 +362,7 @@ function fillProductModal(product) {
   productCopy.textContent = product.description;
   productGarment.textContent = product.garment;
   productGarment.hidden = !product.garment;
-  applyCheckoutButton(productBuy, product);
+  applyCheckoutButton(document.getElementById("product-modal-buy"), product);
 }
 
 function openProductModal(slug, trigger) {
@@ -374,11 +395,49 @@ function startCheckout(slug, trigger) {
 
   const paymentLink = paymentLinkFor(slug);
   if (paymentLink) {
-    window.location.href = paymentLink;
+    window.open(paymentLink, "_blank", "noopener,noreferrer");
     return;
   }
 
   openFallbackModal(product, trigger);
+}
+
+function isLiveCheckoutLink(control) {
+  if (!control || control.tagName !== "A") {
+    return false;
+  }
+  const href = String(control.getAttribute("href") || "").trim();
+  return href.startsWith("https://buy.stripe.com/");
+}
+
+function stripOrderSuccessParam() {
+  const url = new URL(window.location.href);
+  if (url.searchParams.get("order") !== "success") {
+    return;
+  }
+  url.searchParams.delete("order");
+  const search = url.searchParams.toString();
+  const next = `${url.pathname}${search ? `?${search}` : ""}${url.hash}`;
+  window.history.replaceState({}, "", next);
+}
+
+function showOrderSuccessBanner() {
+  if (!orderSuccessBanner) {
+    return;
+  }
+  const params = new URLSearchParams(window.location.search);
+  if (params.get("order") !== "success") {
+    orderSuccessBanner.hidden = true;
+    return;
+  }
+  orderSuccessBanner.hidden = false;
+}
+
+function dismissOrderSuccessBanner() {
+  if (orderSuccessBanner) {
+    orderSuccessBanner.hidden = true;
+  }
+  stripOrderSuccessParam();
 }
 
 document.addEventListener("click", (event) => {
@@ -396,7 +455,15 @@ document.addEventListener("click", (event) => {
 
   const checkout = event.target.closest("[data-checkout]");
   if (checkout) {
+    if (isLiveCheckoutLink(checkout)) {
+      return;
+    }
     startCheckout(checkout.dataset.checkout, checkout);
+    return;
+  }
+
+  if (event.target.closest("[data-order-banner-close]")) {
+    dismissOrderSuccessBanner();
     return;
   }
 
@@ -415,3 +482,4 @@ renderFilters();
 renderCatalog();
 applyCollectionFilter("all");
 syncCheckoutButtons();
+showOrderSuccessBanner();
