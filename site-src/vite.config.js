@@ -74,6 +74,7 @@ export default defineConfig({
         main: resolve(rootDir, "index.html"),
         urbangate: resolve(rootDir, "urbangate/index.html"),
         whatablessing: resolve(rootDir, "whatablessing/index.html"),
+        athletes: resolve(rootDir, "whatablessing/athletes/index.html"),
         shop: resolve(rootDir, "shop/index.html"),
       },
     },
