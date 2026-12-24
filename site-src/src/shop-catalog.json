@@ -1321,6 +1321,54 @@
       "alt": "Matte black OG 5-panel runner hat with gold What a Blessing embroidery and rising line",
       "button": "BUY NOW",
       "collection": "hats"
+    },
+    {
+      "slug": "wab-reflective-hat",
+      "title": "REFLECTIVE 5-PANEL HAT",
+      "price": "$38.00",
+      "note": "Matte black 5-panel nylon with retro-reflective silver logo · One size",
+      "description": "Stealth black 5-panel nylon cap with retro-reflective silver WHAT A BLESSING logo and reflective brim piping for low-light visibility.",
+      "garment": "One size",
+      "image": "/images/shop/wab-reflective-hat.png",
+      "alt": "Matte black reflective 5-panel hat with silver What a Blessing logo",
+      "button": "BUY NOW",
+      "collection": "hats"
+    },
+    {
+      "slug": "wab-reflective-tee",
+      "title": "REFLECTIVE PERFORMANCE TEE",
+      "price": "$44.00",
+      "note": "Matte black performance tee with reflective chest logo · Sizes S-2XL",
+      "description": "Matte black lightweight performance tee with retro-reflective silver chest logo and reflective back shoulder bar.",
+      "garment": "Sizes S-2XL",
+      "image": "/images/shop/wab-reflective-tee.png",
+      "alt": "Matte black reflective performance tee, front and back, with silver What a Blessing logo",
+      "button": "BUY NOW",
+      "collection": "shirts"
+    },
+    {
+      "slug": "wab-reflective-hoodie",
+      "title": "REFLECTIVE HEAVYWEIGHT HOODIE",
+      "price": "$68.00",
+      "note": "Matte black heavyweight pullover with reflective chest logo · Sizes S-2XL",
+      "description": "Matte black heavyweight pullover hoodie with centered retro-reflective silver WHAT A BLESSING chest logo.",
+      "garment": "Sizes S-2XL",
+      "image": "/images/shop/wab-reflective-hoodie.png",
+      "alt": "Matte black reflective heavyweight hoodie with silver What a Blessing chest logo",
+      "button": "BUY NOW",
+      "collection": "hoodies"
+    },
+    {
+      "slug": "wab-reflective-shorts",
+      "title": "REFLECTIVE 5\" RUNNING SHORTS",
+      "price": "$52.00",
+      "note": "Matte black 5-inch athletic shorts with reflective hem logo · Sizes S-2XL",
+      "description": "Matte black 5-inch athletic shorts with retro-reflective silver WHAT A BLESSING hem logo.",
+      "garment": "Sizes S-2XL",
+      "image": "/images/shop/wab-reflective-shorts.png",
+      "alt": "Matte black reflective 5-inch running shorts with silver What a Blessing hem logo",
+      "button": "BUY NOW",
+      "collection": "shirts"
     }
   ]
 }

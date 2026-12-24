@@ -113,13 +113,24 @@ const STRIPE_PAYMENT_LINKS = {
   "hat-5p-camel-navy-2tone": "https://buy.stripe.com/test_9B67sMf3N7PPfxd08mes01H",
   "hat-5p-steel-serif": "https://buy.stripe.com/test_7sY6oI2h15HHdp5g7kes01I",
   "hat-5p-black-gold-rise": "https://buy.stripe.com/test_8x25kE6xh6LL3Ov7AOes01J",
+  "wab-reflective-hat": "https://buy.stripe.com/test_4gMcN6f3N8TTgBhdZces01Q",
+  "wab-reflective-tee": "https://buy.stripe.com/test_bJe9AU9Jtb210Cj1cqes01R",
+  "wab-reflective-hoodie": "https://buy.stripe.com/test_5kQ8wQg7R6LL2Kr08mes01S",
+  "wab-reflective-shorts": "https://buy.stripe.com/test_14A8wQaNxgml1GncV8es01T",
 };
 
 const COMING_SOON_LABEL = "Coming Soon";
+const REFLECTIVE_CAPSULE_SLUGS = [
+  "wab-reflective-hat",
+  "wab-reflective-tee",
+  "wab-reflective-hoodie",
+  "wab-reflective-shorts",
+];
 
 const PRODUCTS = Object.fromEntries(catalog.products.map((product) => [product.slug, product]));
 
 const productGrid = document.getElementById("product-grid");
+const reflectiveGrid = document.getElementById("reflective-grid");
 const filterBar = document.getElementById("shop-filters");
 const productModal = document.getElementById("product-modal");
 const fallbackModal = document.getElementById("fallback-modal");
@@ -226,10 +237,13 @@ function syncCheckoutButtons() {
   });
 }
 
-function createProductCard(product, index) {
+function createProductCard(product, index, { badgeLabel = "", featured = false } = {}) {
   const article = document.createElement("article");
-  article.className = "product";
+  article.className = featured ? "product product-featured" : "product";
   article.dataset.collection = product.collection;
+  if (product.slug) {
+    article.dataset.slug = product.slug;
+  }
   if (product.collection === "bundles" && index === 0) {
     article.id = "bundles";
   }
@@ -245,15 +259,16 @@ function createProductCard(product, index) {
   image.alt = product.alt || product.title;
   image.width = 1024;
   image.height = 1024;
-  image.loading = "lazy";
+  image.loading = featured ? "eager" : "lazy";
   image.decoding = "async";
   media.append(image);
 
   const savings = savingsLabel(product.note);
-  if (savings) {
+  const badgeText = badgeLabel || savings;
+  if (badgeText) {
     const badge = document.createElement("span");
-    badge.className = "product-badge";
-    badge.textContent = savings;
+    badge.className = badgeLabel ? "product-badge product-badge-reflective" : "product-badge";
+    badge.textContent = badgeText;
     media.append(badge);
   }
 
@@ -288,9 +303,26 @@ function renderCatalog() {
 
   const fragment = document.createDocumentFragment();
   catalog.products.forEach((product, index) => {
-    fragment.append(createProductCard(product, index));
+    const featured = REFLECTIVE_CAPSULE_SLUGS.includes(product.slug);
+    fragment.append(createProductCard(product, index, featured ? { badgeLabel: "REFLECTIVE" } : {}));
   });
   productGrid.replaceChildren(fragment);
+}
+
+function renderReflectiveCapsule() {
+  if (!reflectiveGrid) {
+    return;
+  }
+
+  const fragment = document.createDocumentFragment();
+  REFLECTIVE_CAPSULE_SLUGS.forEach((slug) => {
+    const product = PRODUCTS[slug];
+    if (!product) {
+      return;
+    }
+    fragment.append(createProductCard(product, -1, { badgeLabel: "REFLECTIVE", featured: true }));
+  });
+  reflectiveGrid.replaceChildren(fragment);
 }
 
 function renderFilters() {
@@ -588,6 +620,7 @@ document.addEventListener("keydown", (event) => {
 });
 
 renderFilters();
+renderReflectiveCapsule();
 renderCatalog();
 applyCollectionFilter("all");
 syncCheckoutButtons();
