@@ -69,6 +69,12 @@ const STRIPE_PAYMENT_LINKS = {
   "wab-reflective-tee": "https://buy.stripe.com/test_bJe9AU9Jtb210Cj1cqes01R",
   "wab-reflective-hoodie": "https://buy.stripe.com/test_5kQ8wQg7R6LL2Kr08mes01S",
   "wab-reflective-shorts": "https://buy.stripe.com/test_14A8wQaNxgml1GncV8es01T",
+  "wab-fly-cap-cream-khaki": "https://buy.stripe.com/test_3cI6oIbRBgml4Szf3ges01K",
+  "wab-fly-cap-black-gold": "https://buy.stripe.com/test_fZufZi6xh9XX70H8ESes01L",
+  "wab-fly-cap-olive-stone": "https://buy.stripe.com/test_3cI5kE4p9c652Krf3ges01M",
+  "wab-fly-cap-navy-cream": "https://buy.stripe.com/test_aFaaEYdZJ6LLdp5aN0es01N",
+  "wab-fly-cap-khaki-forest": "https://buy.stripe.com/test_eVq8wQ3l55HHacT08mes01O",
+  "wab-fly-cap-all-black": "https://buy.stripe.com/test_9B67sMg7R1rret9cV8es01P",
 };
 
 const COMING_SOON_LABEL = "Coming Soon";

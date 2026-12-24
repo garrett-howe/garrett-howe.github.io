@@ -39,6 +39,78 @@
       "collection": "bundles"
     },
     {
+      "slug": "wab-fly-cap-cream-khaki",
+      "title": "FLY MESH RUNNER CAP - CREAM / KHAKI",
+      "price": "$34.00",
+      "note": "Cream front, khaki mesh sides, burnt-orange oval patch · One size",
+      "description": "Unstructured low-profile 5-panel mesh-side running cap with a cream front panel and curved brim, khaki crown and open-hole mesh side panels, and a burnt-orange stitched retro oval 'what a blessing' patch.",
+      "garment": "One size",
+      "image": "/images/shop/wab-fly-cap-cream-khaki.png",
+      "alt": "Cream and khaki fly mesh runner cap with a burnt-orange What a Blessing oval patch",
+      "button": "BUY NOW",
+      "collection": "hats"
+    },
+    {
+      "slug": "wab-fly-cap-black-gold",
+      "title": "FLY MESH RUNNER CAP - BLACK / GOLD",
+      "price": "$34.00",
+      "note": "Matte black front, charcoal mesh sides, gold oval patch · One size",
+      "description": "Unstructured low-profile 5-panel mesh-side running cap with a matte black front panel and curved brim, charcoal crown and open-hole mesh side panels, and a warm gold stitched retro oval 'what a blessing' patch.",
+      "garment": "One size",
+      "image": "/images/shop/wab-fly-cap-black-gold.png",
+      "alt": "Black and gold fly mesh runner cap with a warm gold What a Blessing oval patch",
+      "button": "BUY NOW",
+      "collection": "hats"
+    },
+    {
+      "slug": "wab-fly-cap-olive-stone",
+      "title": "FLY MESH RUNNER CAP - OLIVE / STONE",
+      "price": "$34.00",
+      "note": "Stone front, olive mesh sides, olive oval patch · One size",
+      "description": "Unstructured low-profile 5-panel mesh-side running cap with a stone front panel and curved brim, olive green crown and open-hole mesh side panels, and an olive stitched retro oval 'what a blessing' patch.",
+      "garment": "One size",
+      "image": "/images/shop/wab-fly-cap-olive-stone.png",
+      "alt": "Olive and stone fly mesh runner cap with an olive What a Blessing oval patch",
+      "button": "BUY NOW",
+      "collection": "hats"
+    },
+    {
+      "slug": "wab-fly-cap-navy-cream",
+      "title": "FLY MESH RUNNER CAP - NAVY / CREAM",
+      "price": "$34.00",
+      "note": "Cream front, navy mesh sides, navy oval patch · One size",
+      "description": "Unstructured low-profile 5-panel mesh-side running cap with a cream front panel and curved brim, deep navy crown and open-hole mesh side panels, and a navy stitched retro oval 'what a blessing' patch.",
+      "garment": "One size",
+      "image": "/images/shop/wab-fly-cap-navy-cream.png",
+      "alt": "Navy and cream fly mesh runner cap with a navy What a Blessing oval patch",
+      "button": "BUY NOW",
+      "collection": "hats"
+    },
+    {
+      "slug": "wab-fly-cap-khaki-forest",
+      "title": "FLY MESH RUNNER CAP - KHAKI / FOREST",
+      "price": "$34.00",
+      "note": "Khaki front, forest mesh sides, forest oval patch · One size",
+      "description": "Unstructured low-profile 5-panel mesh-side running cap with a warm khaki front panel and curved brim, forest green crown and open-hole mesh side panels, and a forest green stitched retro oval 'what a blessing' patch.",
+      "garment": "One size",
+      "image": "/images/shop/wab-fly-cap-khaki-forest.png",
+      "alt": "Khaki and forest fly mesh runner cap with a forest green What a Blessing oval patch",
+      "button": "BUY NOW",
+      "collection": "hats"
+    },
+    {
+      "slug": "wab-fly-cap-all-black",
+      "title": "FLY MESH RUNNER CAP - TRIPLE BLACK",
+      "price": "$34.00",
+      "note": "Triple black mesh-side runner with white oval patch · One size",
+      "description": "Unstructured low-profile 5-panel mesh-side running cap in triple black with a matte black front panel, curved brim, crown and open-hole mesh side panels, and a crisp white stitched retro oval 'what a blessing' patch.",
+      "garment": "One size",
+      "image": "/images/shop/wab-fly-cap-all-black.png",
+      "alt": "Triple black fly mesh runner cap with a white What a Blessing oval patch",
+      "button": "BUY NOW",
+      "collection": "hats"
+    },
+    {
       "slug": "hat-camo",
       "title": "CAMO SNAPBACK",
       "price": "$40.00",
