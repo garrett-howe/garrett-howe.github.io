@@ -100,6 +100,7 @@ const productImage = document.getElementById("product-modal-image");
 const productTitle = document.getElementById("product-modal-title");
 const productPrice = document.getElementById("product-modal-price");
 const productNote = document.getElementById("product-modal-note");
+const productShipping = document.getElementById("product-modal-shipping");
 const productPreorder = document.getElementById("product-modal-preorder");
 const productCopy = document.getElementById("product-modal-copy");
 const productGarment = document.getElementById("product-modal-garment");
@@ -152,6 +153,18 @@ function checkoutLabel(product) {
 function savingsLabel(note) {
   const match = String(note || "").match(/Save \$(\d+)/);
   return match ? `Save $${match[1]}` : "";
+}
+
+function parsePriceAmount(price) {
+  return Number(String(price || "").replace(/[^0-9.]/g, ""));
+}
+
+function shippingNoteFor(product) {
+  const amount = parsePriceAmount(product?.price);
+  if (product?.collection === "bundles" || amount >= 75) {
+    return "Free US shipping";
+  }
+  return "$5.99 flat US shipping under $75 · Free US shipping on orders $75+";
 }
 
 function createCheckoutControl(product, { gold = false } = {}) {
@@ -409,6 +422,9 @@ function fillProductModal(product) {
   productTitle.textContent = product.title;
   productPrice.textContent = product.price;
   productNote.textContent = product.note;
+  if (productShipping) {
+    productShipping.textContent = shippingNoteFor(product);
+  }
   if (productPreorder) {
     const preorderNote = product.preorder ? String(product.preorderNote || "").trim() : "";
     productPreorder.textContent = preorderNote;
