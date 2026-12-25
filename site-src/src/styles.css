@@ -2375,6 +2375,14 @@ body.is-urbangate-page .dock-tab {
   margin-top: 18px;
 }
 
+.goal-feature-card .tour-status {
+  margin-top: 16px;
+}
+
+.goal-feature-card .tour-tracker {
+  margin-top: 14px;
+}
+
 .tour-stop {
   min-width: 0;
   padding: 14px 12px 13px;
@@ -2435,11 +2443,6 @@ body.is-urbangate-page .dock-tab {
   text-transform: uppercase;
   font-size: 12px;
   white-space: nowrap;
-}
-
-.tour-stop-tag-date {
-  border-color: rgba(244, 238, 228, 0.18);
-  color: var(--ink-soft);
 }
 
 @media (max-width: 520px) {
