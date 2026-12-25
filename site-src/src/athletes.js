@@ -84,6 +84,9 @@ function buildAthleteProducts() {
         paymentLink: item.athlete_payment_link_url,
         savingsPercent: savingsPercent(item.retail_price, item.athlete_price),
         sizing: sizingNote(item, shopProduct),
+        preorder: item.preorder === true,
+        preorderButton: item.preorder_button || "",
+        preorderNote: item.preorder_note || "",
       };
     })
     .filter(Boolean);
@@ -123,15 +126,23 @@ function showLockError(visible) {
   lockError.hidden = !visible;
 }
 
+function checkoutLabel(product) {
+  if (product.preorder && product.preorderButton) {
+    return product.preorderButton;
+  }
+  return "ORDER AT COST";
+}
+
 function createCheckoutControl(product) {
+  const label = checkoutLabel(product);
   const link = document.createElement("a");
   link.className = "shop-btn";
   link.href = product.paymentLink;
   link.target = "_blank";
   link.rel = "noopener noreferrer";
   link.dataset.checkout = product.slug;
-  link.textContent = "ORDER AT COST";
-  link.setAttribute("aria-label", `ORDER AT COST: ${product.title}`);
+  link.textContent = label;
+  link.setAttribute("aria-label", `${label}: ${product.title}`);
   return link;
 }
 
@@ -140,6 +151,9 @@ function createProductCard(product, { featured = false } = {}) {
   article.className = featured ? "product product-featured" : "product";
   article.dataset.collection = product.collection;
   article.dataset.slug = product.slug;
+  if (product.preorder) {
+    article.dataset.preorder = "true";
+  }
 
   const media = document.createElement("button");
   media.className = "product-media";
@@ -156,10 +170,19 @@ function createProductCard(product, { featured = false } = {}) {
   image.decoding = "async";
   media.append(image);
 
+  const badges = document.createElement("div");
+  badges.className = "product-badges";
+  if (product.preorder) {
+    const preorderBadge = document.createElement("span");
+    preorderBadge.className = "product-badge product-badge-preorder";
+    preorderBadge.textContent = "PRE-ORDER";
+    badges.append(preorderBadge);
+  }
   const badge = document.createElement("span");
   badge.className = "product-badge product-badge-save";
   badge.textContent = `SAVE ${product.savingsPercent}%`;
-  media.append(badge);
+  badges.append(badge);
+  media.append(badges);
 
   const title = document.createElement("h2");
   title.className = "product-title";
@@ -182,6 +205,14 @@ function createProductCard(product, { featured = false } = {}) {
   const actions = document.createElement("div");
   actions.className = "product-actions";
   actions.append(createCheckoutControl(product));
+
+  if (product.preorder && product.preorderNote) {
+    const preorder = document.createElement("p");
+    preorder.className = "product-preorder";
+    preorder.textContent = product.preorderNote;
+    article.append(media, title, price, preorder, actions);
+    return article;
+  }
 
   article.append(media, title, price, actions);
   return article;
@@ -308,6 +339,7 @@ function fillProductModal(product) {
   const productTitle = document.getElementById("product-modal-title");
   const productPrice = document.getElementById("product-modal-price");
   const productNote = document.getElementById("product-modal-note");
+  const productPreorder = document.getElementById("product-modal-preorder");
   const productCopy = document.getElementById("product-modal-copy");
   const productBreakdown = document.getElementById("product-modal-breakdown");
   const buy = document.getElementById("product-modal-buy");
@@ -324,12 +356,20 @@ function fillProductModal(product) {
   athlete.textContent = money(product.athletePrice);
   productPrice.append(retail, athlete);
   productNote.textContent = product.sizing;
+  if (productPreorder) {
+    const preorderNote = product.preorder ? String(product.preorderNote || "").trim() : "";
+    productPreorder.textContent = preorderNote;
+    productPreorder.hidden = !preorderNote;
+  }
   productCopy.textContent = product.description;
   productBreakdown.textContent = `POD Cost: ${money(product.podCost)} · US Shipping: ${money(product.usShipping)} · Card Fee: ${money(product.cardFee)} · Athlete Total: ${money(product.athletePrice)} · Retail: ${money(product.retailPrice)}`;
+  const label = checkoutLabel(product);
   buy.href = product.paymentLink;
   buy.target = "_blank";
   buy.rel = "noopener noreferrer";
   buy.dataset.checkout = product.slug;
+  buy.textContent = label;
+  buy.setAttribute("aria-label", `${label}: ${product.title}`);
 }
 
 function openProductModal(slug, trigger) {

@@ -645,6 +645,40 @@ a {
   border: 1px solid rgba(196, 164, 106, 0.55);
 }
 
+.product-badges {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  z-index: 1;
+}
+
+.product-badges .product-badge {
+  position: static;
+}
+
+.product-badge-preorder {
+  background: #141210;
+  color: #c4a46a;
+  border: 1px solid #c4a46a;
+  border-radius: 999px;
+  padding: 5px 10px;
+  letter-spacing: 0.14em;
+}
+
+.product-preorder {
+  margin: 8px 0 0;
+  color: var(--shop-gold-deep);
+  font-family: var(--shop-condensed);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
 .product-title {
   margin: 14px 0 0;
   font-family: var(--shop-condensed);
@@ -819,6 +853,20 @@ a {
   margin: 6px 0 10px;
 }
 
+.shop-modal-preorder {
+  margin: 0 0 10px;
+  color: var(--shop-gold-deep);
+  font-family: var(--shop-condensed);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.shop-modal-preorder[hidden] {
+  display: none;
+}
+
 .shop-modal-note,
 .shop-modal-breakdown {
   margin: 0 0 10px;
@@ -897,6 +945,10 @@ body.shop-modal-open {
 
   .reflective-grid .product-price {
     font-size: 16px;
+  }
+
+  .reflective-grid .product-preorder {
+    font-size: 12px;
   }
 
   .reflective-grid .shop-btn {
