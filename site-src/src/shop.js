@@ -100,6 +100,7 @@ const productImage = document.getElementById("product-modal-image");
 const productTitle = document.getElementById("product-modal-title");
 const productPrice = document.getElementById("product-modal-price");
 const productNote = document.getElementById("product-modal-note");
+const productPreorder = document.getElementById("product-modal-preorder");
 const productCopy = document.getElementById("product-modal-copy");
 const productGarment = document.getElementById("product-modal-garment");
 const fallbackTitle = document.getElementById("fallback-modal-title");
@@ -199,12 +200,48 @@ function syncCheckoutButtons() {
   });
 }
 
+function appendProductBadges(media, product, badgeLabel = "") {
+  const wrap = document.createElement("div");
+  wrap.className = "product-badges";
+  let hasBadge = false;
+
+  if (product.preorder) {
+    const badge = document.createElement("span");
+    badge.className = "product-badge product-badge-preorder";
+    badge.textContent = "PRE-ORDER";
+    wrap.append(badge);
+    hasBadge = true;
+  } else if (badgeLabel) {
+    const badge = document.createElement("span");
+    badge.className = "product-badge product-badge-reflective";
+    badge.textContent = badgeLabel;
+    wrap.append(badge);
+    hasBadge = true;
+  }
+
+  const savings = savingsLabel(product.note);
+  if (savings && (!badgeLabel || product.preorder)) {
+    const badge = document.createElement("span");
+    badge.className = "product-badge";
+    badge.textContent = savings;
+    wrap.append(badge);
+    hasBadge = true;
+  }
+
+  if (hasBadge) {
+    media.append(wrap);
+  }
+}
+
 function createProductCard(product, index, { badgeLabel = "", featured = false } = {}) {
   const article = document.createElement("article");
   article.className = featured ? "product product-featured" : "product";
   article.dataset.collection = product.collection;
   if (product.slug) {
     article.dataset.slug = product.slug;
+  }
+  if (product.preorder) {
+    article.dataset.preorder = "true";
   }
   if (product.collection === "bundles" && index === 0) {
     article.id = "bundles";
@@ -224,15 +261,7 @@ function createProductCard(product, index, { badgeLabel = "", featured = false }
   image.loading = featured ? "eager" : "lazy";
   image.decoding = "async";
   media.append(image);
-
-  const savings = savingsLabel(product.note);
-  const badgeText = badgeLabel || savings;
-  if (badgeText) {
-    const badge = document.createElement("span");
-    badge.className = badgeLabel ? "product-badge product-badge-reflective" : "product-badge";
-    badge.textContent = badgeText;
-    media.append(badge);
-  }
+  appendProductBadges(media, product, badgeLabel);
 
   const title = document.createElement("h2");
   title.className = "product-title";
@@ -254,6 +283,14 @@ function createProductCard(product, index, { badgeLabel = "", featured = false }
   actions.className = "product-actions";
   actions.append(createCheckoutControl(product));
 
+  if (product.preorder && product.preorderNote) {
+    const preorder = document.createElement("p");
+    preorder.className = "product-preorder";
+    preorder.textContent = product.preorderNote;
+    article.append(media, title, price, note, preorder, actions);
+    return article;
+  }
+
   article.append(media, title, price, note, actions);
   return article;
 }
@@ -265,8 +302,7 @@ function renderCatalog() {
 
   const fragment = document.createDocumentFragment();
   catalog.products.forEach((product, index) => {
-    const featured = REFLECTIVE_CAPSULE_SLUGS.includes(product.slug);
-    fragment.append(createProductCard(product, index, featured ? { badgeLabel: "REFLECTIVE" } : {}));
+    fragment.append(createProductCard(product, index));
   });
   productGrid.replaceChildren(fragment);
 }
@@ -282,7 +318,7 @@ function renderReflectiveCapsule() {
     if (!product) {
       return;
     }
-    fragment.append(createProductCard(product, -1, { badgeLabel: "REFLECTIVE", featured: true }));
+    fragment.append(createProductCard(product, -1, { featured: true }));
   });
   reflectiveGrid.replaceChildren(fragment);
 }
@@ -373,6 +409,11 @@ function fillProductModal(product) {
   productTitle.textContent = product.title;
   productPrice.textContent = product.price;
   productNote.textContent = product.note;
+  if (productPreorder) {
+    const preorderNote = product.preorder ? String(product.preorderNote || "").trim() : "";
+    productPreorder.textContent = preorderNote;
+    productPreorder.hidden = !preorderNote;
+  }
   productCopy.textContent = product.description;
   productGarment.textContent = product.garment;
   productGarment.hidden = !product.garment;

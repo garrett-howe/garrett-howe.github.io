@@ -35,8 +35,10 @@
       "garment": "Sizes S-2XL",
       "image": "/images/shop/wab-bundle-night-miles.png",
       "alt": "Night Miles Reflective Kit with reflective hoodie and reflective 5-panel hat",
-      "button": "GET THE KIT",
-      "collection": "bundles"
+      "button": "PRE-ORDER KIT",
+      "collection": "bundles",
+      "preorder": true,
+      "preorderNote": "Pre-order · Includes custom retro-reflective transfer gear"
     },
     {
       "slug": "wab-bundle-reflective-full",
@@ -47,8 +49,10 @@
       "garment": "Sizes S-2XL",
       "image": "/images/shop/wab-bundle-reflective-full.png",
       "alt": "Full Reflective Capsule 4-piece kit with hat, tee, hoodie, and shorts",
-      "button": "GET THE KIT",
-      "collection": "bundles"
+      "button": "PRE-ORDER KIT",
+      "collection": "bundles",
+      "preorder": true,
+      "preorderNote": "Pre-order · Includes custom retro-reflective transfer gear"
     },
     {
       "slug": "wab-bundle-outdoor-essentials",
@@ -71,8 +75,10 @@
       "garment": "Sizes S-2XL",
       "image": "/images/shop/wab-bundle-daily-miles.png",
       "alt": "Daily Miles Training Kit with heavyweight tee, fly mesh runner cap, and reflective shorts",
-      "button": "GET THE KIT",
-      "collection": "bundles"
+      "button": "PRE-ORDER KIT",
+      "collection": "bundles",
+      "preorder": true,
+      "preorderNote": "Pre-order · Includes custom retro-reflective transfer gear"
     },
     {
       "slug": "everyday-carry-bundle",
@@ -875,8 +881,10 @@
       "garment": "One size",
       "image": "/images/shop/wab-reflective-hat.png",
       "alt": "Matte black reflective 5-panel hat with silver What a Blessing logo",
-      "button": "BUY NOW",
-      "collection": "hats"
+      "button": "PRE-ORDER",
+      "collection": "hats",
+      "preorder": true,
+      "preorderNote": "Pre-order · Custom retro-reflective transfer run"
     },
     {
       "slug": "wab-reflective-tee",
@@ -887,8 +895,10 @@
       "garment": "Sizes S-2XL",
       "image": "/images/shop/wab-reflective-tee.png",
       "alt": "Matte black reflective performance tee, front and back, with silver What a Blessing logo",
-      "button": "BUY NOW",
-      "collection": "shirts"
+      "button": "PRE-ORDER",
+      "collection": "shirts",
+      "preorder": true,
+      "preorderNote": "Pre-order · Custom retro-reflective transfer run"
     },
     {
       "slug": "wab-reflective-hoodie",
@@ -899,8 +909,10 @@
       "garment": "Sizes S-2XL",
       "image": "/images/shop/wab-reflective-hoodie.png",
       "alt": "Matte black reflective heavyweight hoodie with silver What a Blessing chest logo",
-      "button": "BUY NOW",
-      "collection": "hoodies"
+      "button": "PRE-ORDER",
+      "collection": "hoodies",
+      "preorder": true,
+      "preorderNote": "Pre-order · Custom retro-reflective transfer run"
     },
     {
       "slug": "wab-reflective-shorts",
@@ -911,8 +923,10 @@
       "garment": "Sizes S-2XL",
       "image": "/images/shop/wab-reflective-shorts.png",
       "alt": "Matte black reflective 5-inch running shorts with silver What a Blessing hem logo",
-      "button": "BUY NOW",
-      "collection": "shirts"
+      "button": "PRE-ORDER",
+      "collection": "shirts",
+      "preorder": true,
+      "preorderNote": "Pre-order · Custom retro-reflective transfer run"
     }
   ]
 }
