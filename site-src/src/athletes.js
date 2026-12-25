@@ -3,11 +3,14 @@ import shopCatalog from "./shop-catalog.json?athletes";
 
 const ACCESS_CODE = "BLESSEDTEAM";
 const UNLOCK_KEY = "wab_athlete_unlocked";
-const REFLECTIVE_CAPSULE_SLUGS = [
+const COMING_SOON_SLUGS = [
   "wab-reflective-hat",
   "wab-reflective-tee",
   "wab-reflective-hoodie",
   "wab-reflective-shorts",
+  "wab-bundle-night-miles",
+  "wab-bundle-reflective-full",
+  "wab-bundle-daily-miles",
 ];
 
 const COLLECTION_LABELS = {
@@ -225,25 +228,28 @@ function renderCatalog(products) {
   }
   const fragment = document.createDocumentFragment();
   products.forEach((product) => {
+    if (product.preorder) {
+      return;
+    }
     fragment.append(createProductCard(product));
   });
   productGrid.replaceChildren(fragment);
 }
 
-function renderReflectiveCapsule() {
-  const reflectiveGrid = document.getElementById("reflective-grid");
-  if (!reflectiveGrid) {
+function renderComingSoon() {
+  const comingSoonGrid = document.getElementById("coming-soon-grid");
+  if (!comingSoonGrid) {
     return;
   }
   const fragment = document.createDocumentFragment();
-  REFLECTIVE_CAPSULE_SLUGS.forEach((slug) => {
+  COMING_SOON_SLUGS.forEach((slug) => {
     const product = productsBySlug[slug];
     if (!product) {
       return;
     }
     fragment.append(createProductCard(product, { featured: true }));
   });
-  reflectiveGrid.replaceChildren(fragment);
+  comingSoonGrid.replaceChildren(fragment);
 }
 
 function renderFilters(products) {
@@ -267,6 +273,20 @@ function renderFilters(products) {
     button.textContent = collection.label;
     fragment.append(button);
   });
+
+  const separator = document.createElement("span");
+  separator.className = "shop-filter-sep";
+  separator.setAttribute("aria-hidden", "true");
+  separator.textContent = "·";
+  fragment.append(separator);
+
+  const comingSoonJump = document.createElement("a");
+  comingSoonJump.className = "shop-filter shop-filter-jump";
+  comingSoonJump.href = "#coming-soon";
+  comingSoonJump.dataset.comingSoonJump = "true";
+  comingSoonJump.textContent = "COMING SOON";
+  fragment.append(comingSoonJump);
+
   filterBar.replaceChildren(fragment);
 }
 
@@ -417,6 +437,13 @@ function scrollToShopGrid() {
   }
 }
 
+function scrollToComingSoon() {
+  const comingSoon = document.getElementById("coming-soon");
+  if (comingSoon) {
+    comingSoon.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+}
+
 function lockPortal() {
   setUnlocked(false);
   catalogMounted = false;
@@ -454,9 +481,10 @@ function mountStorefront() {
   document.body.classList.remove("is-locked");
   document.body.classList.add("is-unlocked");
 
-  renderFilters(products);
-  renderReflectiveCapsule();
+  const readyProducts = products.filter((product) => !product.preorder);
+  renderFilters(readyProducts);
   renderCatalog(products);
+  renderComingSoon();
   applyCollectionFilter("all");
   showOrderSuccessBanner();
   catalogMounted = true;
@@ -492,6 +520,13 @@ document.addEventListener("click", (event) => {
     event.preventDefault();
     applyCollectionFilter(collectionNav.dataset.collectionNav);
     scrollToShopGrid();
+    return;
+  }
+
+  const comingSoonJump = event.target.closest("[data-coming-soon-jump]");
+  if (comingSoonJump) {
+    event.preventDefault();
+    scrollToComingSoon();
     return;
   }
 
