@@ -7,6 +7,7 @@ const CONTACT_EMAIL = "garrett@urbangatecapital.com";
 const STRIPE_PAYMENT_LINKS = {
   "wab-bundle-night-miles": "https://buy.stripe.com/test_aFa8wQbRB3zzfxd08mes02W",
   "wab-bundle-reflective-full": "https://buy.stripe.com/test_fZueVe8Fpc6598P9IWes02Y",
+  "wab-bundle-garretts-bundle": "https://buy.stripe.com/test_dRm9AU6xh9XXfxdcV8es037",
   "wab-bundle-outdoor-essentials": "https://buy.stripe.com/test_dRm3cw2h18TT70H7AOes030",
   "wab-bundle-daily-miles": "https://buy.stripe.com/test_aFa14o8Fpda94Sz4oCes032",
   "everyday-carry-bundle": "https://buy.stripe.com/test_6oUbJ28Fpeed3Ov08mes002",
@@ -46,7 +47,7 @@ const STRIPE_PAYMENT_LINKS = {
   "longsleeve-bone": "https://buy.stripe.com/test_cNicN68Fp4DD70H5sGes015",
   "sweatpants-bone": "https://buy.stripe.com/test_bJedRag7R7PP3OvdZces018",
   "sweatpants-forest": "https://buy.stripe.com/test_dRmfZi8Fp9XX4Sz08mes019",
-  "gear-duffel-black": "https://buy.stripe.com/test_28EdRabRBfih84Lf3ges01a",
+  "gear-duffel-black": "https://buy.stripe.com/test_4gMfZi5td1rrdp56wKes036",
   "gear-sling-black": "https://buy.stripe.com/test_dRm8wQf3N6LL84LcV8es01b",
   "gear-tumbler-steel": "https://buy.stripe.com/test_28E6oIdZJfihcl1g7kes01c",
   "bundle-marathon-prep": "https://buy.stripe.com/test_14A4gAg7Rda92KraN0es01d",

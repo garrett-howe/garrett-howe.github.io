@@ -55,6 +55,18 @@
       "preorderNote": "Pre-order · Includes custom retro-reflective transfer gear"
     },
     {
+      "slug": "wab-bundle-garretts-bundle",
+      "title": "GARRETT'S BUNDLE",
+      "price": "$155.00",
+      "note": "Camo Patch Runner Cap in Woodland / Tan + Heavyweight Tee in washed black + Everyday Gym & Race Duffel in matte black · Save $18 · Free US shipping · Sizes S-2XL",
+      "description": "Camo Patch Runner Cap in Woodland / Tan + Heavyweight Tee in washed black + Everyday Gym & Race Duffel in matte black. Garrett's own pick for training days, race weekends, and everything outside. Save $18 vs buying separately.",
+      "garment": "Sizes S-2XL",
+      "image": "/images/shop/wab-bundle-garretts-bundle.png",
+      "alt": "Garrett's Bundle with woodland camo and tan patch runner cap, washed black heavyweight tee, and matte black gym and race duffel",
+      "button": "GET THE KIT",
+      "collection": "bundles"
+    },
+    {
       "slug": "wab-bundle-outdoor-essentials",
       "title": "OUTDOOR ESSENTIALS KIT",
       "price": "$90.00",
@@ -599,7 +611,7 @@
     {
       "slug": "gear-duffel-black",
       "title": "EVERYDAY GYM & RACE DUFFEL - MATTE BLACK",
-      "price": "$68.00",
+      "price": "$95.00",
       "note": "Matte black gym and race duffel with white side print",
       "description": "Structured water-resistant matte black nylon gym and race-day duffel bag with webbing handles, detachable strap, and crisp white 'WHAT A BLESSING' side print.",
       "garment": "",
