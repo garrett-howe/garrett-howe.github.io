@@ -2355,6 +2355,15 @@ body.is-urbangate-page .dock-tab {
   }
 }
 
+.tour-status {
+  margin: 12px 0 0;
+  color: var(--gold);
+  font-family: var(--condensed);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 14px;
+}
+
 .tour-tracker {
   display: grid;
   gap: 10px;
@@ -2371,6 +2380,13 @@ body.is-urbangate-page .dock-tab {
   padding: 14px 12px 13px;
   border: 1px solid var(--line);
   background: var(--bg-card);
+}
+
+.tour-stop-announced {
+  border-color: rgba(196, 164, 106, 0.28);
+  background:
+    linear-gradient(180deg, rgba(196, 164, 106, 0.07), transparent 46%),
+    var(--bg-card);
 }
 
 .tour-stop-kickoff {
@@ -2418,6 +2434,23 @@ body.is-urbangate-page .dock-tab {
   letter-spacing: 0.1em;
   text-transform: uppercase;
   font-size: 12px;
+  white-space: nowrap;
+}
+
+.tour-stop-tag-date {
+  border-color: rgba(244, 238, 228, 0.18);
+  color: var(--ink-soft);
+}
+
+@media (max-width: 520px) {
+  .tour-stop-kickoff .tour-stop-tag {
+    white-space: normal;
+    justify-content: center;
+    text-align: center;
+    line-height: 1.25;
+    min-height: 0;
+    padding: 4px 8px;
+  }
 }
 
 @media (min-width: 700px) {
