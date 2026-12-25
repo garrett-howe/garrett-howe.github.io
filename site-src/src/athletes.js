@@ -12,6 +12,7 @@ const REFLECTIVE_CAPSULE_SLUGS = [
 
 const COLLECTION_LABELS = {
   all: "All",
+  bundles: "Bundles",
   hats: "Hats",
   hoodies: "Hoodies & Sweatpants",
   shirts: "Shirts & Shorts",
@@ -90,7 +91,7 @@ function buildAthleteProducts() {
 
 function liveCollections(products) {
   const present = new Set(products.map((product) => product.collection));
-  return ["all", "hats", "hoodies", "shirts", "gear"]
+  return ["all", "bundles", "hats", "hoodies", "shirts", "gear"]
     .filter((id) => id === "all" || present.has(id))
     .map((id) => ({ id, label: COLLECTION_LABELS[id] }));
 }

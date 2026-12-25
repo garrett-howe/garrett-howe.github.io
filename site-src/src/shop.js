@@ -5,6 +5,10 @@ const CONTACT_EMAIL = "garrett@urbangatecapital.com";
 // Stripe Payment Link URLs keyed by catalog slug.
 // Leave a value as "" to show Coming Soon and keep the email-to-order fallback.
 const STRIPE_PAYMENT_LINKS = {
+  "wab-bundle-night-miles": "https://buy.stripe.com/test_aFa8wQbRB3zzfxd08mes02W",
+  "wab-bundle-reflective-full": "https://buy.stripe.com/test_fZueVe8Fpc6598P9IWes02Y",
+  "wab-bundle-outdoor-essentials": "https://buy.stripe.com/test_dRm3cw2h18TT70H7AOes030",
+  "wab-bundle-daily-miles": "https://buy.stripe.com/test_aFa14o8Fpda94Sz4oCes032",
   "everyday-carry-bundle": "https://buy.stripe.com/test_6oUbJ28Fpeed3Ov08mes002",
   "hat-camo": "https://buy.stripe.com/test_6oU3cwdZJ8TT98P2gues004",
   "hat-black": "https://buy.stripe.com/test_3cI6oI8Fp1rr84Lf3ges005",

@@ -27,6 +27,54 @@
   ],
   "products": [
     {
+      "slug": "wab-bundle-night-miles",
+      "title": "NIGHT MILES REFLECTIVE KIT",
+      "price": "$96.00",
+      "note": "Reflective Heavyweight Hoodie + Reflective 5-Panel Hat · Save $10 · Free US shipping · Sizes S-2XL",
+      "description": "Reflective Heavyweight Hoodie + Reflective 5-Panel Hat. Retro-reflective silver What a Blessing logos that light up in headlights for early mornings and late miles. Save $10 vs buying separately.",
+      "garment": "Sizes S-2XL",
+      "image": "/images/shop/wab-bundle-night-miles.png",
+      "alt": "Night Miles Reflective Kit with reflective hoodie and reflective 5-panel hat",
+      "button": "GET THE KIT",
+      "collection": "bundles"
+    },
+    {
+      "slug": "wab-bundle-reflective-full",
+      "title": "FULL REFLECTIVE CAPSULE (4-PIECE)",
+      "price": "$178.00",
+      "note": "Reflective 5-Panel Hat + Reflective Performance Tee + Reflective Heavyweight Hoodie + Reflective 5\" Running Shorts · Save $24 · Free US shipping · Sizes S-2XL",
+      "description": "The complete Reflective Capsule: Reflective 5-Panel Hat, Reflective Performance Tee, Reflective Heavyweight Hoodie, and Reflective 5\" Running Shorts, all with retro-reflective silver What a Blessing logos. Save $24 vs buying separately.",
+      "garment": "Sizes S-2XL",
+      "image": "/images/shop/wab-bundle-reflective-full.png",
+      "alt": "Full Reflective Capsule 4-piece kit with hat, tee, hoodie, and shorts",
+      "button": "GET THE KIT",
+      "collection": "bundles"
+    },
+    {
+      "slug": "wab-bundle-outdoor-essentials",
+      "title": "OUTDOOR ESSENTIALS KIT",
+      "price": "$90.00",
+      "note": "Stealth Heavyweight Hoodie in matte black + Fly Mesh Runner Cap in Cream / Khaki · Save $10 · Free US shipping · Sizes S-2XL",
+      "description": "Stealth Heavyweight Hoodie in matte black + Fly Mesh Runner Cap in Cream / Khaki. Easy layers for trails, the course, cold mornings, and everyday wear outside. Save $10 vs buying separately.",
+      "garment": "Sizes S-2XL",
+      "image": "/images/shop/wab-bundle-outdoor-essentials.png",
+      "alt": "Outdoor Essentials Kit with stealth hoodie and cream khaki fly mesh runner cap",
+      "button": "GET THE KIT",
+      "collection": "bundles"
+    },
+    {
+      "slug": "wab-bundle-daily-miles",
+      "title": "DAILY MILES TRAINING KIT",
+      "price": "$112.00",
+      "note": "Heavyweight Tee in washed black + Fly Mesh Runner Cap in Black / Gold + Reflective 5\" Running Shorts · Save $16 · Free US shipping · Sizes S-2XL",
+      "description": "Heavyweight Tee in washed black + Fly Mesh Runner Cap in Black / Gold + Reflective 5\" Running Shorts. A daily training rotation built for outside. Save $16 vs buying separately.",
+      "garment": "Sizes S-2XL",
+      "image": "/images/shop/wab-bundle-daily-miles.png",
+      "alt": "Daily Miles Training Kit with heavyweight tee, fly mesh runner cap, and reflective shorts",
+      "button": "GET THE KIT",
+      "collection": "bundles"
+    },
+    {
       "slug": "everyday-carry-bundle",
       "title": "THE EVERYDAY CARRY BUNDLE",
       "price": "$118.00",
