@@ -30,20 +30,6 @@
       "tier": "tier_b"
     },
     {
-      "slug": "runner-hat-stone",
-      "title": "RUNNER HAT - STONE",
-      "price": "$32.00",
-      "note": "Quick-dry 5-panel nylon with red marker embroidery",
-      "description": "Low-profile, lightweight, quick-dry 5-panel nylon that won't hold sweat. Bold red hand-drawn \"WHAT A / BLESSING\" embroidery on the front.",
-      "garment": "",
-      "image": "/images/shop/wab-hat-stone.png",
-      "alt": "Stone 5-panel runner hat with red What a Blessing embroidery",
-      "button": "BUY NOW",
-      "collection": "hats",
-      "paymentLink": "https://buy.stripe.com/test_5kQcN66xh7PP98Pg7kes003",
-      "tier": "tier_b"
-    },
-    {
       "slug": "hat-twotone",
       "title": "TWO-TONE CLOTH SNAPBACK",
       "price": "$34.00",
@@ -212,76 +198,6 @@
       "tier": "tier_b"
     },
     {
-      "slug": "hat-5p-forest-marker",
-      "title": "OG 5-PANEL RUNNER HAT - FOREST",
-      "price": "$34.00",
-      "note": "Unstructured forest green 5-panel nylon with white marker embroidery",
-      "description": "Unstructured OG 5-panel nylon running cap in deep forest green with crisp white hand-drawn marker embroidery.",
-      "garment": "",
-      "image": "/images/shop/wab-hat-5p-forest-marker.png",
-      "alt": "Forest green OG 5-panel runner hat with white What a Blessing marker embroidery",
-      "button": "BUY NOW",
-      "collection": "hats",
-      "paymentLink": "https://buy.stripe.com/test_6oU9AU6xh9XXbgX3kyes00q",
-      "tier": "tier_b"
-    },
-    {
-      "slug": "hat-5p-rust-block",
-      "title": "OG 5-PANEL RUNNER HAT - RUST",
-      "price": "$34.00",
-      "note": "Unstructured rust terracotta 5-panel nylon with cream block embroidery",
-      "description": "Unstructured OG 5-panel nylon running cap in warm rust terracotta with cream raised all-caps embroidery.",
-      "garment": "",
-      "image": "/images/shop/wab-hat-5p-rust-block.png",
-      "alt": "Rust terracotta OG 5-panel runner hat with cream What a Blessing block embroidery",
-      "button": "BUY NOW",
-      "collection": "hats",
-      "paymentLink": "https://buy.stripe.com/test_4gMeVeaNxda9bgXcV8es00t",
-      "tier": "tier_b"
-    },
-    {
-      "slug": "hat-5p-cream-forest-2tone",
-      "title": "TWO-TONE 5-PANEL RUNNER - CREAM / FOREST",
-      "price": "$35.00",
-      "note": "Cream crown, forest brim, and forest marker embroidery",
-      "description": "Two-tone OG 5-panel nylon running cap with a warm cream crown, deep forest green brim, and matching forest embroidery.",
-      "garment": "",
-      "image": "/images/shop/wab-hat-5p-cream-forest-2tone.png",
-      "alt": "Cream and forest two-tone 5-panel runner hat with forest What a Blessing embroidery",
-      "button": "BUY NOW",
-      "collection": "hats",
-      "paymentLink": "https://buy.stripe.com/test_9B66oIbRB1rr4Sz5sGes00u",
-      "tier": "tier_b"
-    },
-    {
-      "slug": "hat-5p-burgundy-serif",
-      "title": "OG 5-PANEL RUNNER HAT - BURGUNDY",
-      "price": "$34.00",
-      "note": "Deep burgundy 5-panel nylon with bone marker embroidery",
-      "description": "Unstructured OG 5-panel nylon running cap in rich deep burgundy with warm bone raised embroidery.",
-      "garment": "",
-      "image": "/images/shop/wab-hat-5p-burgundy-serif.png",
-      "alt": "Deep burgundy OG 5-panel runner hat with bone What a Blessing embroidery",
-      "button": "BUY NOW",
-      "collection": "hats",
-      "paymentLink": "https://buy.stripe.com/test_9B64gA9JtgmlgBh08mes00y",
-      "tier": "tier_b"
-    },
-    {
-      "slug": "hat-5p-white-black-vented",
-      "title": "VENTED 5-PANEL RUNNER HAT - CRISP WHITE",
-      "price": "$36.00",
-      "note": "Crisp white laser-vented 5-panel nylon with black marker embroidery",
-      "description": "Technical crisp white 5-panel nylon running cap with laser-perforated side ventilation panels and bold black marker embroidery.",
-      "garment": "",
-      "image": "/images/shop/wab-hat-5p-white-black-vented.png",
-      "alt": "Crisp white vented 5-panel runner hat with black What a Blessing marker embroidery",
-      "button": "BUY NOW",
-      "collection": "hats",
-      "paymentLink": "https://buy.stripe.com/test_cNi28sg7Rgmlcl16wKes00z",
-      "tier": "tier_b"
-    },
-    {
       "slug": "hat-5p-cobalt-rise",
       "title": "OG 5-PANEL RUNNER HAT - COBALT RISE",
       "price": "$35.00",
@@ -294,62 +210,6 @@
       "collection": "hats",
       "paymentLink": "https://buy.stripe.com/test_cNi3cw2h16LL1Gn6wKes00A",
       "tier": "tier_a"
-    },
-    {
-      "slug": "hat-5p-ochre-marker",
-      "title": "OG 5-PANEL RUNNER HAT - OCHRE GOLD",
-      "price": "$34.00",
-      "note": "Ochre gold 5-panel nylon with black marker embroidery",
-      "description": "Warm ochre gold OG 5-panel nylon running cap with bold matte black hand-drawn marker embroidery.",
-      "garment": "",
-      "image": "/images/shop/wab-hat-5p-ochre-marker.png",
-      "alt": "Ochre gold OG 5-panel runner hat with black What a Blessing marker embroidery",
-      "button": "BUY NOW",
-      "collection": "hats",
-      "paymentLink": "https://buy.stripe.com/test_bJe8wQ2h1b2184L6wKes00C",
-      "tier": "tier_b"
-    },
-    {
-      "slug": "hat-5p-black-rust-vented",
-      "title": "VENTED 5-PANEL RUNNER HAT - BLACK / RUST",
-      "price": "$36.00",
-      "note": "Matte black laser-vented 5-panel nylon with rust-orange embroidery",
-      "description": "Matte black technical 5-panel nylon running cap with laser-perforated side panels and bold rust-orange embroidery.",
-      "garment": "",
-      "image": "/images/shop/wab-hat-5p-black-rust-vented.png",
-      "alt": "Matte black vented 5-panel runner hat with rust-orange What a Blessing embroidery",
-      "button": "BUY NOW",
-      "collection": "hats",
-      "paymentLink": "https://buy.stripe.com/test_5kQaEYg7R9XXgBh08mes00F",
-      "tier": "tier_b"
-    },
-    {
-      "slug": "hat-5p-stone-navy-2tone",
-      "title": "TWO-TONE 5-PANEL RUNNER - STONE / NAVY",
-      "price": "$35.00",
-      "note": "Stone crown, navy brim, and navy marker embroidery",
-      "description": "Two-tone OG 5-panel nylon running cap with a light stone grey crown, deep navy brim, and matching navy embroidery.",
-      "garment": "",
-      "image": "/images/shop/wab-hat-5p-stone-navy-2tone.png",
-      "alt": "Stone and navy two-tone 5-panel runner hat with navy What a Blessing embroidery",
-      "button": "BUY NOW",
-      "collection": "hats",
-      "paymentLink": "https://buy.stripe.com/test_cNi14o6xh4DD70Hg7kes00G",
-      "tier": "tier_b"
-    },
-    {
-      "slug": "bundle-hat-3pack",
-      "title": "THE RUNNER'S 3-HAT ROTATION",
-      "price": "$88.00",
-      "note": "Forest, Cream/Forest, and Black Vented runner hats · Save $16 · Free US shipping",
-      "description": "Three OG 5-panel nylon running hats built for daily mileage: Forest Green, Cream/Forest Two-Tone, and Matte Black Laser-Vented.",
-      "garment": "",
-      "image": "/images/shop/wab-bundle-hat-3pack.png",
-      "alt": "The Runner's 3-Hat Rotation: forest, cream and forest, and black vented hats",
-      "button": "GET THE KIT",
-      "collection": "bundles",
-      "paymentLink": "https://buy.stripe.com/test_00wfZi5td1rrdp5aN0es00I",
-      "tier": "tier_b"
     },
     {
       "slug": "bundle-race-day",
@@ -492,20 +352,6 @@
       "tier": "tier_b"
     },
     {
-      "slug": "hat-5p-teal-marker",
-      "title": "OG 5-PANEL RUNNER HAT - DEEP TEAL",
-      "price": "$34.00",
-      "note": "Deep teal 5-panel nylon with white marker embroidery",
-      "description": "Unstructured OG 5-panel nylon running cap in deep teal with crisp white hand-drawn marker 'WHAT A BLESSING' embroidery.",
-      "garment": "",
-      "image": "/images/shop/wab-hat-5p-teal-marker.png",
-      "alt": "Deep teal OG 5-panel runner hat with white What a Blessing marker embroidery",
-      "button": "BUY NOW",
-      "collection": "hats",
-      "paymentLink": "https://buy.stripe.com/test_aFa8wQ7Bl1rracT1cqes01e",
-      "tier": "tier_b"
-    },
-    {
       "slug": "hat-5p-olive-orange-vented",
       "title": "VENTED 5-PANEL RUNNER HAT - OLIVE / RUST",
       "price": "$36.00",
@@ -517,20 +363,6 @@
       "button": "BUY NOW",
       "collection": "hats",
       "paymentLink": "https://buy.stripe.com/test_5kQeVe4p9b21cl19IWes01g",
-      "tier": "tier_b"
-    },
-    {
-      "slug": "hat-corduroy-espresso",
-      "title": "5-PANEL CORDUROY CAP - ESPRESSO BROWN",
-      "price": "$36.00",
-      "note": "Espresso corduroy 5-panel cap with cream embroidery",
-      "description": "Unstructured 5-panel corduroy cap in rich espresso brown with cream stitched 'WHAT A BLESSING' embroidery.",
-      "garment": "",
-      "image": "/images/shop/wab-hat-corduroy-espresso.png",
-      "alt": "Espresso brown 5-panel corduroy cap with cream What a Blessing embroidery",
-      "button": "BUY NOW",
-      "collection": "hats",
-      "paymentLink": "https://buy.stripe.com/test_28E3cwf3N9XXacT6wKes01j",
       "tier": "tier_b"
     },
     {
@@ -643,20 +475,6 @@
       "button": "GET THE KIT",
       "collection": "bundles",
       "paymentLink": "https://buy.stripe.com/test_7sY4gAf3N6LL0CjdZces01B",
-      "tier": "tier_b"
-    },
-    {
-      "slug": "hat-5p-clay-marker",
-      "title": "OG 5-PANEL RUNNER HAT - TERRACOTTA CLAY",
-      "price": "$34.00",
-      "note": "Terracotta clay 5-panel nylon with white marker embroidery",
-      "description": "Unstructured OG 5-panel nylon running cap in warm terracotta clay with crisp white hand-drawn marker 'WHAT A BLESSING' embroidery.",
-      "garment": "",
-      "image": "/images/shop/wab-hat-5p-clay-marker.png",
-      "alt": "Terracotta clay OG 5-panel runner hat with white What a Blessing marker embroidery",
-      "button": "BUY NOW",
-      "collection": "hats",
-      "paymentLink": "https://buy.stripe.com/test_eVqbJ24p92vvacT6wKes01F",
       "tier": "tier_b"
     },
     {
