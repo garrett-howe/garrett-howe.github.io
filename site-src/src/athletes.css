@@ -1060,6 +1060,12 @@ body.shop-modal-open {
     flex-direction: column;
   }
 
+  .athlete-lock-input {
+    flex: 0 0 auto;
+    width: 100%;
+    min-height: 46px;
+  }
+
   .athlete-lock-submit {
     width: 100%;
   }
