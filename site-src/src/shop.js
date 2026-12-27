@@ -93,6 +93,7 @@ const STRIPE_PAYMENT_LINKS = {
   "wab-fly-cap-navy-cream": "https://buy.stripe.com/test_aFaaEYdZJ6LLdp5aN0es01N",
   "wab-fly-cap-khaki-forest": "https://buy.stripe.com/test_eVq8wQ3l55HHacT08mes01O",
   "wab-fly-cap-all-black": "https://buy.stripe.com/test_9B67sMg7R1rret9cV8es01P",
+  "hoodie-tonal-puff-charcoal": "https://buy.stripe.com/test_28E00kdZJ3zz1Gn7AOes03l",
 };
 
 const COMING_SOON_LABEL = "Coming Soon";
@@ -104,6 +105,7 @@ const COMING_SOON_SLUGS = [
   "wab-bundle-night-miles",
   "wab-bundle-reflective-full",
   "wab-bundle-daily-miles",
+  "hoodie-tonal-puff-charcoal",
 ];
 
 const PRODUCTS = Object.fromEntries(catalog.products.map((product) => [product.slug, product]));
