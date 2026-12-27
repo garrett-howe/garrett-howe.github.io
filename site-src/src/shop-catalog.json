@@ -1095,6 +1095,20 @@
       "collection": "shirts",
       "preorder": true,
       "preorderNote": "Pre-order · Custom retro-reflective transfer run"
+    },
+    {
+      "slug": "hoodie-tonal-puff-charcoal",
+      "title": "TONAL PUFF HEAVYWEIGHT HOODIE - WASHED CHARCOAL",
+      "price": "$85.00",
+      "note": "Washed charcoal 13.5 oz hoodie with tonal 3D puff WHAT A BLESSING CO. lettering · Free US shipping · Sizes S-2XL",
+      "description": "Heavyweight 13.5 oz garment-dyed washed charcoal pullover hoodie with tonal 3D puff-printed WHAT A BLESSING CO. chest lettering. Structured no-drawcord hood, boxy fit. Small-batch pre-order drop.",
+      "garment": "Sizes S-2XL",
+      "image": "/images/shop/wab-hoodie-tonal-puff-charcoal.jpg",
+      "alt": "Washed charcoal heavyweight hoodie with tonal puff What a Blessing Co. chest lettering, folded beside a cup of coffee",
+      "button": "PRE-ORDER",
+      "collection": "hoodies",
+      "preorder": true,
+      "preorderNote": "Pre-order · Small-batch washed charcoal drop"
     }
   ]
 }
