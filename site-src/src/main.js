@@ -28,6 +28,12 @@ const MORE_PAGES = [
     summary:
       "Outdoor activewear and lifestyle brand built for early miles, mountain trails, morning rounds, and everyday time outside.",
   },
+  {
+    href: "/clairehoweevents/",
+    label: "Claire Howe Events",
+    kicker: "Wedding planning",
+    summary: "Wedding planning and coordination in Knoxville and East Tennessee.",
+  },
 ];
 
 const spaMorePages = MORE_PAGES.filter((page) => page.view);
@@ -226,8 +232,17 @@ function applyResolvedView(view, { replace = false } = {}) {
   document.body.classList.add("route-ready");
 }
 
+function isClaireHoweEventsPath(pathname = location.pathname) {
+  const path = normalizePathname(pathname);
+  return path === "/clairehoweevents" || path.startsWith("/clairehoweevents/");
+}
+
 function readRoute() {
   if (!document.querySelector("[data-view-panel]")) {
+    return;
+  }
+
+  if (isClaireHoweEventsPath()) {
     return;
   }
 

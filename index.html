@@ -25,7 +25,7 @@
       document.documentElement.classList.add("js-route");
     </script>
     <script type="module" crossorigin src="/assets/modulepreload-polyfill-B5Qt9EMX.js"></script>
-    <script type="module" crossorigin src="/assets/main-CdHJCa43.js"></script>
+    <script type="module" crossorigin src="/assets/main-DZzPWebk.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/main-6FjPVb46.css">
   </head>
   <body class="is-links-view">
@@ -97,6 +97,7 @@
               <button class="view-dropdown-item" type="button" role="menuitem" data-view="saveknoxmuni">#SaveKnoxMuni</button>
               <button class="view-dropdown-item" type="button" role="menuitem" data-view="familypromise">Family Promise of Knoxville</button>
               <a class="view-dropdown-item" role="menuitem" href="/whatablessing">What a Blessing Co</a>
+              <a class="view-dropdown-item" role="menuitem" href="/clairehoweevents/">Claire Howe Events</a>
             </div>
           </div>
         </nav>
@@ -1455,6 +1456,7 @@
             <button class="goals-subnav-pill" type="button" data-view="saveknoxmuni">#SaveKnoxMuni</button>
             <button class="goals-subnav-pill" type="button" data-view="familypromise">Family Promise of Knoxville</button>
             <a class="goals-subnav-pill" href="/whatablessing">What a Blessing Co</a>
+            <a class="goals-subnav-pill" href="/clairehoweevents/">Claire Howe Events</a>
           </nav>
           <p class="eyebrow">Goals</p>
           <h1 id="goals-title">What I'm working towards</h1>
@@ -1641,6 +1643,7 @@
             <button class="goals-subnav-pill" type="button" data-view="saveknoxmuni">#SaveKnoxMuni</button>
             <button class="goals-subnav-pill" type="button" data-view="familypromise">Family Promise of Knoxville</button>
             <a class="goals-subnav-pill" href="/whatablessing">What a Blessing Co</a>
+            <a class="goals-subnav-pill" href="/clairehoweevents/">Claire Howe Events</a>
           </nav>
           <p class="eyebrow">Community Advocacy</p>
           <h1 id="saveknoxmuni-title">#SaveKnoxMuni</h1>
@@ -1779,6 +1782,7 @@
             <button class="goals-subnav-pill" type="button" data-view="saveknoxmuni">#SaveKnoxMuni</button>
             <button class="goals-subnav-pill" type="button" data-view="familypromise">Family Promise of Knoxville</button>
             <a class="goals-subnav-pill" href="/whatablessing">What a Blessing Co</a>
+            <a class="goals-subnav-pill" href="/clairehoweevents/">Claire Howe Events</a>
           </nav>
           <p class="eyebrow">Nonprofit Board Leadership</p>
           <h1 id="familypromise-title">Family Promise of Knoxville</h1>
@@ -1832,6 +1836,7 @@
             <button class="goals-subnav-pill" type="button" data-view="saveknoxmuni">#SaveKnoxMuni</button>
             <button class="goals-subnav-pill" type="button" data-view="familypromise">Family Promise of Knoxville</button>
             <a class="goals-subnav-pill" href="/whatablessing">What a Blessing Co</a>
+            <a class="goals-subnav-pill" href="/clairehoweevents/">Claire Howe Events</a>
           </nav>
           <p class="eyebrow">More</p>
           <h1 id="more-title">More</h1>
@@ -1862,6 +1867,12 @@
               <span class="goal-kicker">Outdoor activewear and lifestyle</span>
               <span class="more-hub-title">What a Blessing Co</span>
               <span class="more-hub-summary">Outdoor activewear and lifestyle brand built for early miles, mountain trails, morning rounds, and everyday time outside.</span>
+              <span class="more-hub-cta">Open page</span>
+            </a>
+            <a class="more-hub-card" href="/clairehoweevents/">
+              <span class="goal-kicker">Wedding planning</span>
+              <span class="more-hub-title">Claire Howe Events</span>
+              <span class="more-hub-summary">Wedding planning and coordination in Knoxville and East Tennessee.</span>
               <span class="more-hub-cta">Open page</span>
             </a>
           </div>
@@ -2038,6 +2049,9 @@
           };
           var parked = { resume: 1, "media-kit": 1, pitch: 1 };
           var path = (location.pathname || "/").replace(/\/index\.html$/i, "").replace(/\/+$/, "") || "/";
+          if (path === "/clairehoweevents" || path.indexOf("/clairehoweevents/") === 0) {
+            return;
+          }
           var segment = path === "/" ? "" : path.replace(/^\//, "").split("/")[0];
           var hash = (location.hash || "").replace(/^#/, "").split("/")[0];
           var tab = new URLSearchParams(location.search).get("tab") || "";
