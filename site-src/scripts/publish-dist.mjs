@@ -10,6 +10,7 @@ const KEEP = new Set([
   ".git",
   ".gitignore",
   "README.md",
+  "clairehoweevents",
   "site-src",
   "uploads",
   "urbangate.html",

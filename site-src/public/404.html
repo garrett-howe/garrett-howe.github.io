@@ -62,6 +62,9 @@
     <script>
       (function () {
         var path = (location.pathname || "/").replace(/\/+$/, "") || "/";
+        if (path === "/clairehoweevents" || path.indexOf("/clairehoweevents/") === 0) {
+          return;
+        }
         var hash = (location.hash || "").replace(/^#/, "").split("/")[0];
         var routes = {
           lending: 1,

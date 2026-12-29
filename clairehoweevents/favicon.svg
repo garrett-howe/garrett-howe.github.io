@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Claire Howe Events">
+  <rect width="64" height="64" rx="32" fill="#2a2420"/>
+  <path d="M32 14c6 8 14 12 14 22a14 14 0 1 1-28 0c0-10 8-14 14-22z" fill="none" stroke="#e8d3c4" stroke-width="2"/>
+  <circle cx="32" cy="36" r="3.2" fill="#c4a090"/>
+</svg>
