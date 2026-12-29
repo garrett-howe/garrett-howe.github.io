@@ -40,15 +40,21 @@
           "addressRegion": "TN",
           "addressCountry": "US"
         },
-        "email": "hello@example.com",
+        "email": "garretthowetn@gmail.com",
         "sameAs": ["https://www.instagram.com/clairecoffeycreative/"]
       }
     </script>
-    <script type="module" crossorigin src="/clairehoweevents/assets/main-B1LO8jEY.js"></script>
-    <link rel="stylesheet" crossorigin href="/clairehoweevents/assets/styles-C1RvxJXa.css">
+    <script type="module" crossorigin src="/clairehoweevents/assets/main-B5k2eheQ.js"></script>
+    <link rel="stylesheet" crossorigin href="/clairehoweevents/assets/styles-BcE3TVo8.css">
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
+
+    <div class="inquiry-banner" data-inquiry-banner hidden>
+      <div class="wrap">
+        <p><strong>Thank you.</strong> Your inquiry is on its way. Claire will be in touch soon.</p>
+      </div>
+    </div>
 
     <header class="site-header" data-header>
       <div class="wrap header-inner">
@@ -331,23 +337,49 @@
         </div>
       </section>
 
+      <section class="cta-band" aria-labelledby="cta-title">
+        <div class="wrap cta-band-inner">
+          <p class="eyebrow">Your wedding</p>
+          <h2 id="cta-title">Claire would love to help</h2>
+          <p>
+            If you or someone you know is getting married, please consider having
+            Claire help plan and coordinate it. If you want the best, most
+            beautiful wedding possible, she would love to help.
+          </p>
+          <a class="btn btn-primary" href="#inquire">Start planning</a>
+        </div>
+      </section>
+
       <section class="section contact" id="inquire" aria-labelledby="inquire-title">
         <div class="wrap contact-grid">
           <div class="contact-aside">
             <p class="eyebrow">Inquire</p>
             <h2 id="inquire-title">Start planning</h2>
             <p>
-              Share a few details about your wedding. This form opens an email
-              to hello@example.com so you can send the note from your own inbox.
-            </p>
-            <p>
-              Prefer to write directly?
-              <a href="mailto:hello@example.com">hello@example.com</a>
+              Share a few details about your wedding. Claire will receive your
+              note by email and follow up with you.
             </p>
           </div>
 
           <div>
-            <form class="inquiry-form" data-inquiry-form novalidate>
+            <form
+              class="inquiry-form"
+              data-inquiry-form
+              action="https://formsubmit.co/garretthowetn@gmail.com"
+              method="POST"
+              novalidate
+            >
+              <input type="hidden" name="_subject" value="New wedding inquiry from Claire Howe Events site" />
+              <input type="hidden" name="_template" value="table" />
+              <input type="hidden" name="_next" value="https://garretthowe.co/clairehoweevents/?inquiry=sent" />
+              <input
+                class="hp-field"
+                type="text"
+                name="_honey"
+                tabindex="-1"
+                autocomplete="off"
+                aria-hidden="true"
+              />
               <div class="form-grid">
                 <div class="field">
                   <label for="names">Names</label>
@@ -361,8 +393,8 @@
                 </div>
                 <div class="field">
                   <label for="date">Wedding date</label>
-                  <input id="date" name="date" type="date" />
-                  <span class="field-error" data-error-for="date"></span>
+                  <input id="date" name="wedding_date" type="date" />
+                  <span class="field-error" data-error-for="wedding_date"></span>
                 </div>
                 <div class="field">
                   <label for="venue">Venue</label>
@@ -371,8 +403,8 @@
                 </div>
                 <div class="field field-full">
                   <label for="guests">Guest count</label>
-                  <input id="guests" name="guests" type="number" min="1" inputmode="numeric" />
-                  <span class="field-error" data-error-for="guests"></span>
+                  <input id="guests" name="guest_count" type="number" min="1" inputmode="numeric" />
+                  <span class="field-error" data-error-for="guest_count"></span>
                 </div>
                 <div class="field field-full">
                   <label for="message">Message</label>
@@ -382,29 +414,22 @@
               </div>
               <div class="form-actions">
                 <button class="btn btn-primary" type="submit">Send inquiry</button>
-                <p class="form-hint">Opens your email app with the details filled in.</p>
+                <p class="form-hint">Claire receives this note by email.</p>
               </div>
             </form>
-
-            <div class="success-panel" data-success>
-              <h3 tabindex="-1">Thank you</h3>
-              <p>
-                Your email app should open with the inquiry ready to send. If it
-                does not, write to
-                <a href="mailto:hello@example.com">hello@example.com</a>.
-              </p>
-              <p style="margin-top: 1.2rem">
-                <button class="btn btn-outline" type="button" data-reset-form>
-                  Send another note
-                </button>
-              </p>
-            </div>
           </div>
         </div>
       </section>
     </main>
 
     <footer class="site-footer">
+      <div class="wrap footer-cta">
+        <p>
+          If you or someone you know is getting married, please consider having
+          Claire help plan and coordinate it.
+        </p>
+        <a class="btn btn-primary" href="#inquire">Start planning</a>
+      </div>
       <div class="wrap footer-grid">
         <div>
           <p class="footer-brand">Claire Howe Events</p>
